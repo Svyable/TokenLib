@@ -1,0 +1,14 @@
+name = "tokenlib"
+version = "0.1.0"
+description = "Typed composable semantic tokens and finite interaction weights"
+defaultTargets = ["TokenLib", "TokenLibTest"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "TokenLib"
+
+[[lean_lib]]
+name = "TokenLibTest"
