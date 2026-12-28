@@ -1,0 +1,431 @@
+[
+  {
+    "id": "T001",
+    "token": "TRILOCK",
+    "display": "Trilock",
+    "category": "interaction",
+    "definition": "For a Boolean predicate f on subsets of a specified three-element set A, f(A)=true and f(B)=false for every proper B⊂A. This is an inclusion-minimal successful triple, not a claim that all interactions elsewhere are three-way.",
+    "example": "Three independent required keys a,b,c: f(S) is true exactly when all three keys are present.",
+    "falsifier": "f({a,b})=true already: the triple is not a Trilock, even if the third key improves a numeric score.",
+    "priorArt": "Minimal winning coalitions in Boolean functions; Boolean lattice Möbius/inclusion-exclusion. The label is proposed, not a theorem priority claim.",
+    "source": "https://leanprover-community.github.io/100.html#principle-of-inclusionexclusion",
+    "status": "proposed",
+    "related": [
+      "T002",
+      "T003",
+      "T006"
+    ]
+  },
+  {
+    "id": "T002",
+    "token": "HINGECUT",
+    "display": "Hingecut",
+    "category": "interaction",
+    "definition": "For monotone Boolean f with f(U)=true, a removal set C⊆U is minimal disabling when f(U∖C)=false and every proper C'⊂C leaves f(U∖C')=true.",
+    "example": "Two independent routes a→b and c→d, with success requiring both vertices of at least one route. Deleting a and c is a minimal disabling cut.",
+    "falsifier": "If deleting a alone disables the target, {a,c} is not minimal.",
+    "priorArt": "Hypergraph transversal / minimal cut sets.",
+    "source": "https://digital.library.unt.edu/ark:/67531/metadc784317/m1/101/",
+    "status": "proposed",
+    "related": [
+      "T001",
+      "T009",
+      "T014"
+    ]
+  },
+  {
+    "id": "T003",
+    "token": "PAIRSHADOW",
+    "display": "Pairshadow",
+    "category": "observation",
+    "definition": "Two different joint laws have identical every two-coordinate marginal on a fixed three-coordinate product. Their full joint laws remain distinguishable.",
+    "example": "Uniform even parity on three bits versus uniform odd parity: each pair has law uniform on four values.",
+    "falsifier": "One pair has mass 1/2 at (0,0) under the first law but 1/4 under the second: the pair shadows differ.",
+    "priorArt": "Marginal distributions; higher-order interactions, Fourier on Boolean cube.",
+    "source": "https://arxiv.org/abs/2105.10386",
+    "status": "proposed",
+    "related": [
+      "T001",
+      "T005",
+      "T012",
+      "T013"
+    ]
+  },
+  {
+    "id": "T004",
+    "token": "CONTEXTPIVOT",
+    "display": "Pivot trace",
+    "category": "interaction",
+    "definition": "Given monotone f and a context S not containing i, an input i is pivotal at S precisely if f(S)=false and f(S∪{i})=true. Record the context, not a global indispensability claim.",
+    "example": "For f(S)= [a∈S or b∈S], a is pivotal at the empty context.",
+    "falsifier": "a is not pivotal at {b}; the same input can be redundant elsewhere.",
+    "priorArt": "Pivotal events; Banzhaf/Shapley marginal contributions.",
+    "source": "https://arxiv.org/abs/2105.10386",
+    "status": "proposed",
+    "related": [
+      "T001",
+      "T002",
+      "T006"
+    ]
+  },
+  {
+    "id": "T005",
+    "token": "FIBERCLASH",
+    "display": "Fiberclash",
+    "category": "identification",
+    "definition": "For an observation map o:X→Y and target map q:X→Z, an identified target fails exactly when x,x' share o(x)=o(x') but q(x)≠q(x'). Store the witness pair.",
+    "example": "Observation o(x,y)=x+y: (1,0) and (0,1) yield 1, but q(x,y)=x differs.",
+    "falsifier": "If q(x,y)=2(x+y), every observation fiber has constant q; no collision of this kind exists.",
+    "priorArt": "Identifiability as factorization through equivalence classes.",
+    "source": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Quot.html",
+    "status": "proposed",
+    "related": [
+      "T003",
+      "T007",
+      "T018"
+    ]
+  },
+  {
+    "id": "T006",
+    "token": "MOBIUSLIFT",
+    "display": "Möbius lift",
+    "category": "interaction",
+    "definition": "For f:2^U→ℝ, define interaction coefficient μ_f(A)=Σ_{B⊆A}(-1)^(|A|-|B|) f(B). The coefficient of A is recoverable from finite subset values; no stochastic or causal meaning is automatic.",
+    "example": "For f(S)=1 if {a,b,c}⊆S and 0 otherwise, μ_f({a,b,c})=1.",
+    "falsifier": "For additive f(S)=Σ_{i∈S}v_i, all coefficients with |A|≥2 vanish.",
+    "priorArt": "Möbius inversion on the Boolean lattice, equivalently signed inclusion-exclusion.",
+    "source": "https://leanprover-community.github.io/100.html#principle-of-inclusionexclusion",
+    "status": "proposed",
+    "related": [
+      "T001",
+      "T003",
+      "T004",
+      "T022"
+    ]
+  },
+  {
+    "id": "T007",
+    "token": "QUOTSEAM",
+    "display": "Quotseam",
+    "category": "equivalence",
+    "definition": "Given an equivalence relation ~ on X and readout q:X→Y, q descends to X/~ iff q(x)=q(x') whenever x~x'. This is a checker for a proposed abstraction boundary.",
+    "example": "Integer parity classes support q(n)=n mod 2.",
+    "falsifier": "The integer readout q(n)=n does not descend to parity classes: 0~2 but 0≠2.",
+    "priorArt": "Universal property of quotients; invariant functions.",
+    "source": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Quot.html",
+    "status": "proposed",
+    "related": [
+      "T005",
+      "T018",
+      "T019"
+    ]
+  },
+  {
+    "id": "T008",
+    "token": "CLOSURECORE",
+    "display": "Closure core",
+    "category": "composition",
+    "definition": "For a monotone extensive idempotent operator c:2^U→2^U, c(S) is the least c-closed superset of S. A claimed closure output C must be closed, contain S, and be contained in every closed superset.",
+    "example": "Rules a⇒b and b⇒c yield closure of {a} equal to {a,b,c}.",
+    "falsifier": "A single rule pass returns {a,b}; applying the operator again adds c, so that pass is not idempotent.",
+    "priorArt": "Closure operators, least fixed point and Horn-rule saturation.",
+    "source": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Closure.html",
+    "status": "proposed",
+    "related": [
+      "T009",
+      "T010",
+      "T011"
+    ]
+  },
+  {
+    "id": "T009",
+    "token": "BACKCONE",
+    "display": "Backcone",
+    "category": "composition",
+    "definition": "For a finite dependency DAG, the backward cone of a target set R is R plus all vertices reaching R along prerequisite→consumer paths. Under deterministic local dependency rules this suffices for evaluating R.",
+    "example": "a→b→r and unrelated z; the requested root r only needs {a,b,r}.",
+    "falsifier": "Omitting a in the chain is not a valid universal evaluation reduction: each rule can copy a forward.",
+    "priorArt": "Transitive closure, backward program slicing.",
+    "source": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Relation.html",
+    "status": "proposed",
+    "related": [
+      "T002",
+      "T008",
+      "T010",
+      "T023"
+    ]
+  },
+  {
+    "id": "T010",
+    "token": "CHANGEFRONT",
+    "display": "Changefront",
+    "category": "composition",
+    "definition": "In a finite acyclic deterministic dependency program, recompute the forward cone of changed source inputs and keep cached values elsewhere. Structural reachability is a conservative condition; concrete outputs may remain equal.",
+    "example": "a→b→r and z isolated: edit a, recompute a,b,r, keep z.",
+    "falsifier": "A path a→b→r with each rule copying its predecessor makes retaining the old r after flipping a unsound.",
+    "priorArt": "Dependency-based incremental computation and transitive closure.",
+    "source": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Relation.html",
+    "status": "proposed",
+    "related": [
+      "T008",
+      "T009",
+      "T023"
+    ]
+  },
+  {
+    "id": "T011",
+    "token": "LOOPBLOCK",
+    "display": "Loopblock",
+    "category": "composition",
+    "definition": "A finite directed cycle with strict increasing ranks along every dependency edge contradicts the existence of such a rank function. The witness is the actual cycle, not a generic claim that feedback is impossible.",
+    "example": "a→b→c→a with ranks demanded to increase at every arrow leads to rank(a)<rank(a).",
+    "falsifier": "A directed chain admits increasing ranks; a cyclic graph with non-strict ranks may also satisfy those weaker inequalities.",
+    "priorArt": "Acyclic directed graphs and well-founded relations.",
+    "source": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/WellFounded.html",
+    "status": "proposed",
+    "related": [
+      "T008",
+      "T009",
+      "T010"
+    ]
+  },
+  {
+    "id": "T012",
+    "token": "SEPARATORJOIN",
+    "display": "Separatorjoin",
+    "category": "composition",
+    "definition": "Finite probability laws on X×S and S×Y with the same S-marginal admit a joint law on X×S×Y. For s with positive mass use p(x,s)q(s,y)/m(s); set the joint entries to zero on null fibers.",
+    "example": "Both laws place separator mass 1/2 at each bit; conditional distributions in their matching separator fibers can be combined.",
+    "falsifier": "If one law forces S=0 and the other forces S=1, no joint law has both marginals.",
+    "priorArt": "Conditional product coupling; gluing lemma.",
+    "source": "https://www.math.ucla.edu/~wgangbo/Cedric-Villani.pdf#page=222",
+    "status": "proposed",
+    "related": [
+      "T003",
+      "T013",
+      "T014"
+    ]
+  },
+  {
+    "id": "T013",
+    "token": "PARITYKNOT",
+    "display": "Parityknot",
+    "category": "composition",
+    "definition": "Pairwise consistent local constraints on a cycle can be globally impossible. For binary equality/inequality edge constraints, an odd number of inequality edges around a cycle yields an explicit contradiction.",
+    "example": "Three bits must be pairwise unequal around a triangle; every edge individually works, never all three.",
+    "falsifier": "On a four-cycle with four inequality edges, alternating 0 and 1 satisfies all constraints.",
+    "priorArt": "Signed graph balance; parity consistency; cycle obstruction.",
+    "source": "https://doi.org/10.1307/mmj/1028989917",
+    "status": "proposed",
+    "related": [
+      "T003",
+      "T011",
+      "T012"
+    ]
+  },
+  {
+    "id": "T014",
+    "token": "CUTDEFICIT",
+    "display": "Cutdeficit",
+    "category": "certification",
+    "definition": "For a bipartite allocation with nonnegative supply s_j and demand d_i, a subset I of demand vertices with Σ_{i∈I}d_i>Σ_{j∈N(I)}s_j is a certificate that no allocation respecting adjacency meets all demands.",
+    "example": "Two demand units both have sole neighbor with capacity one; choosing both gives deficit one.",
+    "falsifier": "If there is an extra connected supply unit, that same cut may cease to be deficient; verify all neighborhoods before declaring feasibility.",
+    "priorArt": "Hall-type capacity condition and max-flow/min-cut.",
+    "source": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Hall/Basic.html",
+    "status": "proposed",
+    "related": [
+      "T002",
+      "T012",
+      "T015"
+    ]
+  },
+  {
+    "id": "T015",
+    "token": "DUALPIN",
+    "display": "Dualpin",
+    "category": "certification",
+    "definition": "For a primal maximization LP and its dual minimization LP, a feasible primal x and feasible dual y with equal objective values certify global optimality by weak duality.",
+    "example": "Maximize x subject to 0≤x≤2: x=2 and dual multiplier y=1 have objective 2.",
+    "falsifier": "A feasible x=1 and dual y=1 give a gap of one; feasibility alone is not an optimality certificate.",
+    "priorArt": "Linear programming weak duality and complementary slackness.",
+    "source": "https://web.mit.edu/15.053/www/AMP-Chapter-04.pdf",
+    "status": "proposed",
+    "related": [
+      "T014",
+      "T016",
+      "T020",
+      "T025"
+    ]
+  },
+  {
+    "id": "T016",
+    "token": "CHAMBEREDGE",
+    "display": "Chamber edge",
+    "category": "certification",
+    "definition": "For a finite family of affine scores f_a(t), the parameter region in ℝ where a specified a₀ is optimal is the intersection of the linear inequalities f_a(t)≤f_a₀(t). A finite boundary where it loses optimality contains a tie.",
+    "example": "f_A(t)=t, f_B(t)=2: A is optimal at t≥2, with a tie at 2.",
+    "falsifier": "With arbitrary non-affine scores f_A(t)=t² and f_B(t)=1, the optimal region may be disconnected; the affine interval claim fails.",
+    "priorArt": "Parametric linear optimization; convex polyhedra.",
+    "source": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+    "status": "proposed",
+    "related": [
+      "T015",
+      "T017",
+      "T020"
+    ]
+  },
+  {
+    "id": "T017",
+    "token": "GAUGECENTER",
+    "display": "Gaugecenter",
+    "category": "equivalence",
+    "definition": "For a finite discounted MDP with fixed dynamics and 0≤β<1, transform reward by r'(s,a)=r(s,a)+βE[v(s')|s,a]−v(s). The Bellman operator conjugates by value translation, leaving action gaps invariant. The welfare level need not be invariant.",
+    "example": "A constant potential v=c shifts every reward by (β−1)c and every policy value by −c; rankings of actions agree.",
+    "falsifier": "Changing reward by an action-specific bonus not representable by any such potential can change optimal actions.",
+    "priorArt": "Potential-based reward shaping; Bellman operator.",
+    "source": "https://people.eecs.berkeley.edu/~russell/papers/icml99-shaping.pdf",
+    "status": "proposed",
+    "related": [
+      "T007",
+      "T016",
+      "T018"
+    ]
+  },
+  {
+    "id": "T018",
+    "token": "READOUTKEY",
+    "display": "Readout key",
+    "category": "identification",
+    "definition": "Given finite states X, possible observation coordinates (o_i) indexed by I, and target q, a readout key is an inclusion-minimal subset J⊆I such that for all x,x', agreement on every o_i with i∈J implies q(x)=q(x'). Minimality is checked by deleting each chosen coordinate separately.",
+    "example": "For states (x,y)∈{0,1}² and target x xor y, observing the two bits is a readout key: neither alone identifies parity.",
+    "falsifier": "If a third sensor directly reports x xor y, the singleton containing that sensor also suffices; the two-bit key is still inclusion-minimal but not smallest-cardinality.",
+    "priorArt": "Functional dependencies, distinguishing test sets and hitting sets of differently labeled state pairs.",
+    "source": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Quot.html",
+    "status": "proposed",
+    "related": [
+      "T003",
+      "T005",
+      "T007"
+    ]
+  },
+  {
+    "id": "T019",
+    "token": "PREMISEPROBE",
+    "display": "Premise probe",
+    "category": "falsification",
+    "definition": "For a theorem H₁∧…∧Hₙ⇒C, a premise probe for H_i is a model satisfying every H_j with j≠i while falsifying C. It shows that deleting this premise alone invalidates the universal implication.",
+    "example": "For the theorem (0≤x ∧ 1≤x)⇒x≤x², x=1/2 satisfies the first hypothesis and violates the conclusion; dropping 1≤x is unsafe.",
+    "falsifier": "A counterexample x=−1 fails the retained x≥0 premise and thus does not probe only x≥1.",
+    "priorArt": "Countermodel semantics, hypothesis independence.",
+    "source": "https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/",
+    "status": "proposed",
+    "related": [
+      "T007",
+      "T020",
+      "T021"
+    ]
+  },
+  {
+    "id": "T020",
+    "token": "ATTAINPIN",
+    "display": "Attainpin",
+    "category": "certification",
+    "definition": "A uniform inequality F(x)≤B over a domain D has an attainment pin when an actual x∈D satisfies F(x)=B. If equality is absent, sharpness requires a separate approaching sequence.",
+    "example": "On [0,1], F(x)=x≤1 and x=1 attains the bound.",
+    "falsifier": "On [0,1), the same supremum is 1 but no point attains it; sharpness is not attainment.",
+    "priorArt": "Suprema, maximum attainment, optimization certificates.",
+    "source": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Bounds/Basic.html",
+    "status": "proposed",
+    "related": [
+      "T015",
+      "T016",
+      "T019",
+      "T025"
+    ]
+  },
+  {
+    "id": "T021",
+    "token": "UNIFORMWALL",
+    "display": "Uniformwall",
+    "category": "falsification",
+    "definition": "For f_n:X→ℝ, pointwise convergence f_n(x)→0 does not imply sup_x|f_n(x)|→0. A uniform-wall witness is ε>0 and arbitrarily large n with some x_n giving |f_n(x_n)|≥ε.",
+    "example": "On [0,1), f_n(x)=x^n for n≥1; each fixed x tends to 0, but choosing x_n=2^(-1/n) gives value 1/2.",
+    "falsifier": "On [0,1/2], x^n converges uniformly by the bound (1/2)^n; no positive ε witness persists.",
+    "priorArt": "Uniform versus pointwise convergence, moving witnesses.",
+    "source": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/UniformSpace/UniformConvergence.html",
+    "status": "proposed",
+    "related": [
+      "T019",
+      "T020"
+    ]
+  },
+  {
+    "id": "T022",
+    "token": "OVERLAPLEDGER",
+    "display": "Overlap ledger",
+    "category": "interaction",
+    "definition": "For finite sets A,B, the exact duplicate correction is |A∪B|=|A|+|B|−|A∩B|. For multiple sets, use full inclusion-exclusion or explicitly count unique identities; pairwise subtraction alone may fail.",
+    "example": "A={x,y}, B={y,z}: reported counts sum to 4 but unique count is 3.",
+    "falsifier": "Three identical singleton sets: summing sizes minus pair intersections gives 0, while the actual union has size 1 (triple correction needed).",
+    "priorArt": "Inclusion-exclusion principle, finite-set cardinality.",
+    "source": "https://leanprover-community.github.io/100.html#principle-of-inclusionexclusion",
+    "status": "proposed",
+    "related": [
+      "T003",
+      "T006",
+      "T023"
+    ]
+  },
+  {
+    "id": "T023",
+    "token": "REACHUNION",
+    "display": "Reach union",
+    "category": "composition",
+    "definition": "For directed dependency graph G and root set R, count reachable descendants in ⋃_{r∈R}Reach⁺(r), excluding zero-length paths. Summing individual reach counts can count shared downstream consumers repeatedly.",
+    "example": "a→c, b→c gives individual positive reach 1+1, union 1.",
+    "falsifier": "Disjoint chains a→c and b→d have union size 2, equal to the sum.",
+    "priorArt": "Reachability, set union, transitive closure.",
+    "source": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Relation.html",
+    "status": "proposed",
+    "related": [
+      "T009",
+      "T010",
+      "T022"
+    ]
+  },
+  {
+    "id": "T024",
+    "token": "INVSPLIT",
+    "display": "Involution cancel",
+    "category": "composition",
+    "definition": "For finite X, an involution τ:X→X and weights w in an additive commutative group with w(τx)=−w(x), the total sum cancels when the group has no nonzero 2-torsion (or fixed points have zero weights and all other orbits are paired).",
+    "example": "X={−2,−1,0,1,2}, τ(x)=−x, w(x)=x; sum is zero.",
+    "falsifier": "X singleton with τ=id and weight 1 in ℤ/2ℤ satisfies antisymmetry but sum is nonzero; fixed-point/2-torsion condition matters.",
+    "priorArt": "Sign-reversing involution and finite sum reindexing.",
+    "source": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/BigOperators/Group/Finset/Basic.html",
+    "status": "proposed",
+    "related": [
+      "T006",
+      "T019",
+      "T022"
+    ]
+  },
+  {
+    "id": "T025",
+    "token": "TARIFFMIN",
+    "display": "Tariff minimum",
+    "category": "certification",
+    "definition": "When F(x)≤B₁(x) and F(x)≤B₂(x) hold on the same instance domain, F(x)≤min(B₁(x),B₂(x)). To remove an entire tariff globally, prove dominance; favorable samples do not establish it.",
+    "example": "For F(x)=0 and x∈[0,1], valid tariffs x and 1−x have smaller value on different parts of the domain.",
+    "falsifier": "If tariff B₂=−1 is invalid for F=0, selecting min(1,−1) destroys the bound.",
+    "priorArt": "Order-theoretic meet and instance-wise certificate selection.",
+    "source": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Lattice.html",
+    "status": "proposed",
+    "related": [
+      "T015",
+      "T016",
+      "T020"
+    ]
+  }
+]
