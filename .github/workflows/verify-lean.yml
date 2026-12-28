@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: 0BSD
+name: Exact semantic token verification
+on:
+  pull_request:
+    paths:
+      - 'TokenLib.lean'
+      - 'TokenLib/**'
+      - 'TokenLibTest.lean'
+      - 'TokenLibTest/**'
+      - 'checks/**'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - '.github/workflows/verify-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Install exact Lean release (no Mathlib dependency)
+        run: |
+          set -euo pipefail
+          curl -fL --retry 4 https://releases.lean-lang.org/lean4/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Verify exact source, axioms and independent module replays
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          bash checks/verify.sh
