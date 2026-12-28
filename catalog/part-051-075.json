@@ -1,0 +1,445 @@
+[
+  {
+    "id": "T051",
+    "token": "BYTE-RETRACE",
+    "display": "Byte retrace",
+    "category": "representation",
+    "definition": "Fix a codec c and error policy. For bytes b admitted by strict decode, byte retrace means encode_c(decode_c(b))=b; assert on an input set, not on every byte sequence or every encoding.",
+    "example": "Strict UTF-8 b=hex C3 A9 decodes as U+00E9 and re-encodes as exactly C3 A9.",
+    "falsifier": "Under UTF-8 replacement decoding, the invalid single byte FF yields U+FFFD, which re-encodes as EF BF BD; original byte identity is gone.",
+    "priorArt": "Codec round trips; strict versus replacement decoding.",
+    "source": "https://docs.python.org/3/library/codecs.html",
+    "status": "proposed",
+    "related": [
+      "T052",
+      "T054",
+      "T070"
+    ]
+  },
+  {
+    "id": "T052",
+    "token": "SCALAR-FENCE",
+    "display": "Scalar fence",
+    "category": "representation",
+    "definition": "Separate Unicode code points U+0000..U+10FFFF from Unicode scalar values, which exclude U+D800..U+DFFF. A scalar-fence checker accepts exactly the latter set.",
+    "example": "U+1F600 is a scalar value and encodes as UTF-8 F0 9F 98 80.",
+    "falsifier": "U+D800 is a code point and can occur in a Python str, but is not a Unicode scalar value and strict UTF-8 encoding rejects it.",
+    "priorArt": "Unicode scalar value definition; surrogate code points.",
+    "source": "https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3/",
+    "status": "proposed",
+    "related": [
+      "T051",
+      "T054",
+      "T069"
+    ]
+  },
+  {
+    "id": "T053",
+    "token": "ASCII-LOCK",
+    "display": "ASCII lock",
+    "category": "representation",
+    "definition": "For a text sequence, ASCII lock means every code point belongs to [0,127]. Exactly these texts admit the Python strict ASCII codec; UTF-8 returns the same bytes for them.",
+    "example": "'A+1' has code points 65,43,49 and identical ASCII and UTF-8 bytes.",
+    "falsifier": "'é' is outside ASCII even though it is one Unicode scalar and encodes successfully in UTF-8.",
+    "priorArt": "ASCII, first 128 Unicode code points; Python ASCII codec.",
+    "source": "https://docs.python.org/3/library/codecs.html",
+    "status": "proposed",
+    "related": [
+      "T051",
+      "T052",
+      "T054"
+    ]
+  },
+  {
+    "id": "T054",
+    "token": "LENGTH-LENS",
+    "display": "Length lens",
+    "category": "representation",
+    "definition": "Record a length metric and unit explicitly: for scalar text s, UTF-8 byte count |encode(s)|, Python str code point count len(s), and UAX29 extended-grapheme-cluster count are different functions. A measurement comparison is valid only under specified units and segmentation version.",
+    "example": "Text U+0065 U+0301 (e plus combining acute) has 3 UTF-8 bytes, 2 code points, 1 default extended grapheme cluster.",
+    "falsifier": "Reporting its length as 2 bytes confuses the code-point count with encoded bytes.",
+    "priorArt": "Python str semantics; Unicode segmentation.",
+    "source": "https://www.unicode.org/reports/tr29/",
+    "status": "proposed",
+    "related": [
+      "T051",
+      "T053",
+      "T057",
+      "T069"
+    ]
+  },
+  {
+    "id": "T055",
+    "token": "NFC-COLLISION",
+    "display": "NFC collision",
+    "category": "representation",
+    "definition": "For distinct code-point sequences x≠y, an NFC collision means NFC(x)=NFC(y). Store both originals or explicitly choose canonical identity; normalization does not reconstruct the original string.",
+    "example": "U+00E9 and U+0065 U+0301 normalize to the same NFC text é.",
+    "falsifier": "Plain ASCII e and é do not have equal NFC forms; accent stripping is a different operation.",
+    "priorArt": "Unicode canonical equivalence and normalization form C.",
+    "source": "https://www.unicode.org/reports/tr15/",
+    "status": "proposed",
+    "related": [
+      "T051",
+      "T056",
+      "T057",
+      "T062"
+    ]
+  },
+  {
+    "id": "T056",
+    "token": "COMPAT-FOLD",
+    "display": "Compatibility fold",
+    "category": "representation",
+    "definition": "A compatibility-only collision is a pair x,y with NFKC(x)=NFKC(y) but NFC(x)≠NFC(y). This records a strictly coarser normalization decision, not a universal semantic equivalence.",
+    "example": "U+FF21 FULLWIDTH LATIN CAPITAL LETTER A and ASCII A share NFKC form A but different NFC forms.",
+    "falsifier": "Composed and decomposed é have equal NFC, so they are not compatibility-only collisions.",
+    "priorArt": "Unicode compatibility equivalence and NFKC.",
+    "source": "https://www.unicode.org/reports/tr15/",
+    "status": "proposed",
+    "related": [
+      "T055",
+      "T058",
+      "T062"
+    ]
+  },
+  {
+    "id": "T057",
+    "token": "CLUSTER-SEAM",
+    "display": "Cluster seam",
+    "category": "representation",
+    "definition": "For a specified grapheme segmentation rule and Unicode version, a concatenation seam is unstable if segmentation of x+y differs from segmentation(x) followed by segmentation(y). No equality of code point sequences is asserted.",
+    "example": "x='e', y=U+0301. Each alone is an extended grapheme cluster, but the concatenation é is one cluster.",
+    "falsifier": "x='a', y='b' yields the two expected grapheme clusters; this seam is stable under the default rule.",
+    "priorArt": "Unicode UAX29 extended grapheme cluster segmentation.",
+    "source": "https://www.unicode.org/reports/tr29/",
+    "status": "proposed",
+    "related": [
+      "T054",
+      "T055",
+      "T071"
+    ]
+  },
+  {
+    "id": "T058",
+    "token": "CONFUSABLE-FIBER",
+    "display": "Confusable fiber",
+    "category": "representation",
+    "definition": "For a fixed UTS39 confusable-skeleton mapping, x≠y with the same skeleton form a confusable fiber. Skeleton equality is a screening signal, not proof of visual equality across fonts or equality of identifiers.",
+    "example": "Latin lowercase a U+0061 and Cyrillic lowercase а U+0430 have the same standard confusable skeleton but distinct code points.",
+    "falsifier": "Two distinct strings with distinct skeletons are not a collision by this test; do not infer an all-font visual theorem.",
+    "priorArt": "Unicode Technical Standard #39 security mechanisms and confusable skeletons.",
+    "source": "https://www.unicode.org/reports/tr39/",
+    "status": "proposed",
+    "related": [
+      "T052",
+      "T056",
+      "T062"
+    ]
+  },
+  {
+    "id": "T059",
+    "token": "BIDI-TRACE",
+    "display": "Bidi trace",
+    "category": "representation",
+    "definition": "For text and a specified paragraph base direction, compare the logical code-point order with the visual order computed by the Unicode Bidirectional Algorithm. Preserve the logical source sequence separately from any rendering.",
+    "example": "The two logical Hebrew letters U+05D0 U+05D1 are laid out in reversed left-to-right spatial order in a right-to-left paragraph.",
+    "falsifier": "ASCII 'abc' in a left-to-right paragraph has unchanged visual order; rendering is not always a reversal.",
+    "priorArt": "Unicode Bidirectional Algorithm (UAX9).",
+    "source": "https://www.unicode.org/reports/tr9/",
+    "status": "proposed",
+    "related": [
+      "T052",
+      "T054",
+      "T058"
+    ]
+  },
+  {
+    "id": "T060",
+    "token": "CASEFOLD-FIBER",
+    "display": "Casefold fiber",
+    "category": "representation",
+    "definition": "For a fixed Unicode version and locale-independent full case-fold function, x≠y with casefold(x)=casefold(y) form a casefold fiber. Case equivalence at this layer need not imply byte equality or identifier equality.",
+    "example": "Python 'Straße'.casefold() and 'STRASSE'.casefold() are both 'strasse'.",
+    "falsifier": "'Straße'.lower() and 'STRASSE'.lower() differ; lowercasing is not a substitute for the specified full case fold.",
+    "priorArt": "Python str.casefold; Unicode default case folding.",
+    "source": "https://docs.python.org/3/library/stdtypes.html",
+    "status": "proposed",
+    "related": [
+      "T055",
+      "T056",
+      "T062"
+    ]
+  },
+  {
+    "id": "T061",
+    "token": "LEXICAL-FENCE",
+    "display": "Lexical fence",
+    "category": "representation",
+    "definition": "Fix language version, syntactic position and lexer/parser settings. A string may satisfy a character-level identifier predicate yet be rejected as an identifier in that context; lexical-fence acceptance includes both lexical shape and grammatical permission.",
+    "example": "Python 'for'.isidentifier() is true, but 'for = 1' is invalid syntax in assignment position because for is a keyword.",
+    "falsifier": "'score = 1' is syntactically valid; rejecting every alphabetic sequence would be too strong.",
+    "priorArt": "Python lexical analysis, identifier and keyword distinction.",
+    "source": "https://docs.python.org/3/reference/lexical_analysis.html",
+    "status": "proposed",
+    "related": [
+      "T062",
+      "T063",
+      "T064"
+    ]
+  },
+  {
+    "id": "T062",
+    "token": "IDENTIFIER-FOLD",
+    "display": "Identifier fold",
+    "category": "representation",
+    "definition": "For source identifiers in a language with mandated normalization N, two distinct spellings identify the same name only in the same binding context when N(x)=N(y) and both are admissible identifiers. This does not imply all string literal values are normalized.",
+    "example": "Python identifiers with U+212A KELVIN SIGN and ASCII K normalize to K in the same scope; assignment to one name can be read through the other.",
+    "falsifier": "Python string literals 'K' and 'K' are distinct values; identifier normalization does not automatically normalize ordinary strings.",
+    "priorArt": "Python identifiers normalized using NFKC during parsing.",
+    "source": "https://docs.python.org/3/reference/lexical_analysis.html",
+    "status": "proposed",
+    "related": [
+      "T055",
+      "T056",
+      "T058",
+      "T061"
+    ]
+  },
+  {
+    "id": "T063",
+    "token": "LEXER-SEAM",
+    "display": "Lexer seam",
+    "category": "representation",
+    "definition": "For a pinned lexer with token spans, compare lex(x+y) with lex(x) followed by lex(y) after offset adjustment, ignoring explicitly specified end markers. A changed token type or boundary is a seam instability.",
+    "example": "In Python, lexing 'ab' concatenated with 'cd' gives NAME 'abcd', not two separate NAME tokens.",
+    "falsifier": "With a separating space in 'ab cd', the lexer emits two NAME tokens; the corresponding boundary is stable.",
+    "priorArt": "Python lexical analysis and longest-token rule; tokenize module.",
+    "source": "https://docs.python.org/3/reference/lexical_analysis.html",
+    "status": "proposed",
+    "related": [
+      "T061",
+      "T062",
+      "T064",
+      "T071"
+    ]
+  },
+  {
+    "id": "T064",
+    "token": "PARSE-PRECEDENCE",
+    "display": "Parse precedence pin",
+    "category": "representation",
+    "definition": "For fixed grammar, precedence and associativity, a parse-precedence pin includes a source string and its exact abstract syntax tree. Same character sequence under a changed precedence rule may have another tree.",
+    "example": "Python 2+3*4 parses as addition with the product on the right, yielding 14.",
+    "falsifier": "'(2+3)*4' parses as multiplication with the sum on the left, yielding 20; ignoring grouping fails.",
+    "priorArt": "Python expression grammar and operator precedence.",
+    "source": "https://docs.python.org/3/reference/expressions.html#operator-precedence",
+    "status": "proposed",
+    "related": [
+      "T061",
+      "T063",
+      "T065",
+      "T066"
+    ]
+  },
+  {
+    "id": "T065",
+    "token": "NOTATION-SCOPE",
+    "display": "Notation scope",
+    "category": "representation",
+    "definition": "A notation binding is recorded with its language, imports, local/scoped declarations and active scopes. A token string has a scope dependency when removing or changing that environment makes the intended parse unavailable or different.",
+    "example": "In Lean, a user-defined scoped notation is usable in contexts where its scope is open; a detached snippet may fail without the scope opening.",
+    "falsifier": "A global notation already available in an unchanged environment is not dependent on a particular local scope merely because it appears inside that scope.",
+    "priorArt": "Lean notation declarations and scoping.",
+    "source": "https://lean-lang.org/doc/reference/latest/Notations-and-Macros/",
+    "status": "proposed",
+    "related": [
+      "T061",
+      "T064",
+      "T066"
+    ]
+  },
+  {
+    "id": "T066",
+    "token": "ELABORATION-FORK",
+    "display": "Elaboration fork",
+    "category": "representation",
+    "definition": "A parsed term admits an elaboration fork when the same syntax under two specified type contexts elaborates to expressions with different typed meanings. Store both expected types and resolved operations; syntax equality alone is not semantic equality.",
+    "example": "In Lean, the syntax '1 + 1' expected as Nat uses natural-number addition; expected as Int uses integer addition.",
+    "falsifier": "A monomorphic term with an explicit Nat annotation cannot be reinterpreted as Int solely by claiming that the glyph '+' is overloaded.",
+    "priorArt": "Lean elaboration, type classes and overloaded notation.",
+    "source": "https://lean-lang.org/theorem_proving_in_lean4/Type-Classes/",
+    "status": "proposed",
+    "related": [
+      "T064",
+      "T065",
+      "T067"
+    ]
+  },
+  {
+    "id": "T067",
+    "token": "TOKENIZER-PIN",
+    "display": "Tokenizer pin",
+    "category": "tokenizer",
+    "definition": "A reproducible segmentation contract fixes the tokenizer implementation version, vocabulary/rank data, pretokenization pattern, special-token policy and input bytes/text normalization. Record an input→ID-sequence receipt with these pins.",
+    "example": "Toy BPE with rank for byte string 'ab' ahead of singleton a,b merges 'ab'; the same manifest reproduces that receipt.",
+    "falsifier": "A tokenizer name alone is insufficient if its vocabulary or normalization changes; another rank table can leave a,b separate.",
+    "priorArt": "Byte-pair encoding and explicit Encoding constructor parameters.",
+    "source": "https://github.com/openai/tiktoken/blob/79dc2c0533685b893616c78160b5d9e40876e724/tiktoken/core.py",
+    "status": "proposed",
+    "related": [
+      "T066",
+      "T068",
+      "T070",
+      "T071",
+      "T073",
+      "T074"
+    ]
+  },
+  {
+    "id": "T068",
+    "token": "IDSPACE-HOLE",
+    "display": "ID-space hole",
+    "category": "tokenizer",
+    "definition": "For finite assigned token-ID set V⊆ℕ with maximum M, assigned vocabulary size is |V| while the dense index span is M+1. A hole is an i∈[0,M] with i∉V; never equate span and assigned count without density.",
+    "example": "Toy assigned IDs {0,1,4} have vocabulary count 3, span 5, holes 2 and 3.",
+    "falsifier": "Assigned IDs {0,1,2} have no holes and vocabulary count equals span 3; the two metrics happen to coincide.",
+    "priorArt": "tiktoken max_token_value and n_vocab API; finite sets of assigned IDs.",
+    "source": "https://github.com/openai/tiktoken/blob/79dc2c0533685b893616c78160b5d9e40876e724/tiktoken/core.py",
+    "status": "proposed",
+    "related": [
+      "T067",
+      "T074",
+      "T075"
+    ]
+  },
+  {
+    "id": "T069",
+    "token": "UTF8-TOKEN-SEAM",
+    "display": "UTF-8 token seam",
+    "category": "tokenizer",
+    "definition": "A byte-oriented token sequence has an internal UTF-8 seam when a token boundary lies inside one multibyte scalar encoding. The concatenated bytes can be valid UTF-8 while an individual token is not decodable as strict UTF-8.",
+    "example": "Toy tokens bytes C3 and A9 separately cannot decode as strict UTF-8; their concatenation C3 A9 decodes as é.",
+    "falsifier": "A boundary between bytes 41 and 42 is a scalar boundary; both singleton tokens decode strictly.",
+    "priorArt": "Byte-level tokenization; tiktoken decode_single_token_bytes and strict UTF-8.",
+    "source": "https://github.com/openai/tiktoken/blob/79dc2c0533685b893616c78160b5d9e40876e724/tiktoken/core.py",
+    "status": "proposed",
+    "related": [
+      "T051",
+      "T052",
+      "T054",
+      "T070"
+    ]
+  },
+  {
+    "id": "T070",
+    "token": "TOKEN-RETRACE",
+    "display": "Token retrace",
+    "category": "tokenizer",
+    "definition": "With fixed byte-oriented tokenizer E and byte decoder D, test D(E(s))=UTF8(s) on admitted scalar text. The reverse E(D(t))=t is a separate property because multiple token lists can decode to the same bytes.",
+    "example": "Toy BPE vocabulary contains 'a','b','ab': encoding text ab canonically as one token decodes back to bytes 61 62.",
+    "falsifier": "The alternative token list ['a','b'] also decodes to ab, but re-encoding may return ['ab']; token-sequence round trip fails.",
+    "priorArt": "Byte-pair encoding; byte decoder versus textual replacement decoder.",
+    "source": "https://github.com/openai/tiktoken/blob/79dc2c0533685b893616c78160b5d9e40876e724/tiktoken/core.py",
+    "status": "proposed",
+    "related": [
+      "T051",
+      "T067",
+      "T069",
+      "T071",
+      "T074"
+    ]
+  },
+  {
+    "id": "T071",
+    "token": "MERGE-SEAM",
+    "display": "Merge seam",
+    "category": "tokenizer",
+    "definition": "For pinned tokenizer E with a fixed ordinary-text policy, the boundary x|y is merge-stable if E(x+y)=E(x)++E(y). A counterexample is a specific pair where these lists differ despite equivalent decoded bytes.",
+    "example": "Toy BPE with merged token 'ab': E('a')=[a], E('b')=[b], E('ab')=[ab], so the concatenation boundary is unstable.",
+    "falsifier": "At a pretokenization separator preventing cross-boundary merges, independently encoded pieces can agree with the joined stream; instability is not automatic.",
+    "priorArt": "BPE segmentation, pretokenization and byte concatenation.",
+    "source": "https://github.com/openai/tiktoken/blob/79dc2c0533685b893616c78160b5d9e40876e724/tiktoken/core.py",
+    "status": "proposed",
+    "related": [
+      "T057",
+      "T063",
+      "T067",
+      "T070",
+      "T072"
+    ]
+  },
+  {
+    "id": "T072",
+    "token": "PREFIX-HORIZON",
+    "display": "Prefix horizon",
+    "category": "tokenizer",
+    "definition": "For E pinned and specified suffix set H, k leading tokens are stable at prefix x iff E(x) has at least k tokens and each E(x+y), y∈H, begins with the same first k token IDs. A horizon claim must quantify the tested suffix set.",
+    "example": "Toy vocabulary singletons a,b plus ab, but no token longer than 2; with x='aa' and H={'','a','b'}, the first token a remains stable.",
+    "falsifier": "With x='a', H={'','b'} and an ab merge, its first token a is not stable because E('ab') begins with ab.",
+    "priorArt": "Incremental tokenization and stable prefix concepts; tiktoken encode_with_unstable is explicitly unstable API.",
+    "source": "https://github.com/openai/tiktoken/blob/79dc2c0533685b893616c78160b5d9e40876e724/tiktoken/core.py",
+    "status": "proposed",
+    "related": [
+      "T067",
+      "T070",
+      "T071",
+      "T073"
+    ]
+  },
+  {
+    "id": "T073",
+    "token": "SPECIAL-CHANNEL",
+    "display": "Special channel",
+    "category": "tokenizer",
+    "definition": "An encoding receipt specifies whether a reserved literal is ordinary text, recognized control token, or rejected by policy. The literal characters alone do not determine that result; the selected mode is part of the contract.",
+    "example": "A toy tokenizer reserves the string '<END>' and in one configuration rejects it as disallowed special input; ordinary-text configuration may encode the literal characters instead.",
+    "falsifier": "Treating every angle-bracket string as a model control token is wrong; only registered reserved strings and the active policy determine the behavior.",
+    "priorArt": "tiktoken encode allowed_special/disallowed_special API; separate special-token registry.",
+    "source": "https://github.com/openai/tiktoken/blob/79dc2c0533685b893616c78160b5d9e40876e724/tiktoken/core.py",
+    "status": "proposed",
+    "related": [
+      "T067",
+      "T068",
+      "T071",
+      "T072",
+      "T075"
+    ]
+  },
+  {
+    "id": "T074",
+    "token": "ID-LOCALITY",
+    "display": "ID locality",
+    "category": "tokenizer",
+    "definition": "A token ID denotes a vocabulary entry relative to a pinned tokenizer; cross-tokenizer equality of numeric IDs is insufficient to compare byte values. Compare decoded bytes under each manifest when mapping vocabularies.",
+    "example": "Toy tokenizer A assigns ID 7 to bytes 'cat'; tokenizer B assigns ID 7 to 'dog'. Same number, different entry.",
+    "falsifier": "If both manifests assign ID 7 to bytes 'cat', those byte values agree; even that does not establish identical model embeddings or contextual semantics.",
+    "priorArt": "Vocabulary maps, tokenizer-specific token IDs and decode_single_token_bytes.",
+    "source": "https://github.com/openai/tiktoken/blob/79dc2c0533685b893616c78160b5d9e40876e724/tiktoken/core.py",
+    "status": "proposed",
+    "related": [
+      "T067",
+      "T068",
+      "T070",
+      "T075"
+    ]
+  },
+  {
+    "id": "T075",
+    "token": "EMBEDDING-FENCE",
+    "display": "Embedding fence",
+    "category": "tokenizer",
+    "definition": "For an explicitly specified model input-ID interval/table and tokenizer assigned-ID set V, compatibility requires V⊆I and any additional model exclusions be respected. A table row's existence alone does not assign a tokenizer token or semantic meaning.",
+    "example": "Toy tokenizer assigned V={0,1,4}, toy model accepts I={0,1,2,3,4}; all assigned IDs fit, while 2,3 are not tokenizer-assigned.",
+    "falsifier": "If the model only accepts IDs 0 through 3, token 4 is out of range; matching names or counts do not prove compatibility.",
+    "priorArt": "Embedding lookup indices and tokenizer vocabulary/ID ranges.",
+    "source": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Embedding.html",
+    "status": "proposed",
+    "related": [
+      "T067",
+      "T068",
+      "T073",
+      "T074"
+    ]
+  }
+]
