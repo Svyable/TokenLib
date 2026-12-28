@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: 0BSD
+set -euo pipefail
+HERE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$HERE"
+lake build TokenLib TokenLibTest
+for file in TokenLib/Semantics/Trilock.lean TokenLibTest/Trilock.lean TokenLib.lean TokenLibTest.lean; do
+  lake env lean -DwarningAsError=true "$file"
+done
+out="$(mktemp)"
+trap 'rm -f "$out"' EXIT
+lake env lean -DwarningAsError=true checks/TrilockAudit.lean | tee "$out"
+python3 - "$out" <<'PY'
+import pathlib, re, sys
+text=pathlib.Path(sys.argv[1]).read_text()
+expected=sum(line.startswith("#print axioms ") for line in pathlib.Path("checks/TrilockAudit.lean").read_text().splitlines())
+groups=re.findall(r"depends on axioms: \[([^\]]*)\]",text)
+assert len(groups)+text.count("does not depend on any axioms")==expected, text
+for group in groups:
+    assert set(x.strip() for x in group.split(",")) <= {"propext","Classical.choice","Quot.sound"}, group
+print(f"Standard-only named audits: {expected}")
+PY
+lake env leanchecker --verbose TokenLib.Semantics.Trilock
+lake env leanchecker --verbose TokenLibTest.Trilock
