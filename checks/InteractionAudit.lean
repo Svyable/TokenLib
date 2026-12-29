@@ -48,3 +48,8 @@ import TokenLibTest.SetPositionalSeam
 #print axioms TokenLibTest.SetPositionalSeam.wrongTable
 #print axioms TokenLibTest.SetPositionalSeam.total_only_falsifier
 #print axioms TokenLibTest.SetPositionalSeam.reverse_reconstruction_control
+#print axioms TokenLib.mem_positionalSubsets_iff_sublist
+#print axioms TokenLib.positionalSubsets_support_distinct
+#print axioms TokenLib.support_representative_exists
+#print axioms TokenLib.support_class_exact
+#print axioms TokenLib.support_class_absent

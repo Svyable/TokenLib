@@ -127,7 +127,7 @@ theorem finiteWeight_neg {α : Type} (xs : List α) (v : List α → Int) :
     have he : directionalDifference x (fun s => -v s) =
         fun s => -directionalDifference x v s := by
       funext s
-      unfold directionalDifference
+      simp only [directionalDifference]
       omega
     rw [he, ih]
 
@@ -170,16 +170,16 @@ theorem finiteWeight_support_sign {α : Type} [DecidableEq α] (xs : List α)
     · have hlen := supportNormalForm_length_le xs
       have he : (x :: xs).length - (supportNormalForm (x :: xs)).length =
           (xs.length - (supportNormalForm xs).length) + 1 := by
-        simp only [supportNormalForm, if_pos hx, List.length_cons]
+        simp only [supportNormalForm, ite_eq_left hx, List.length_cons]
         omega
       rw [finiteWeight_repeat x xs v hv hx, ih v hv, he, Int.pow_succ]
       simp [supportWeight, supportNormalForm, hx, Int.neg_mul, Int.mul_neg]
     · have he : (x :: xs).length - (supportNormalForm (x :: xs)).length =
           xs.length - (supportNormalForm xs).length := by
-        simp only [supportNormalForm, if_neg hx, List.length_cons]
+        simp only [supportNormalForm, ite_eq_right hx, List.length_cons]
         omega
       rw [finiteWeight_cons_difference, ih _ (directionalDifference_supportInvariant x hv), he]
-      simp only [supportWeight, supportNormalForm, if_neg hx, finiteWeight_cons_difference]
+      simp only [supportWeight, supportNormalForm, ite_eq_right hx, finiteWeight_cons_difference]
 
 /-- Sum a function over all positional choices, retaining multiplicity. -/
 def positionalSum {α : Type} (xs : List α) (f : List α → Int) : Int :=
@@ -264,9 +264,9 @@ theorem positionalSum_normalForm {α : Type} [DecidableEq α] (xs : List α)
   | nil => rfl
   | cons x xs ih =>
     by_cases hx : x ∈ xs
-    · simp only [supportNormalForm, if_pos hx]
+    · simp only [supportNormalForm, ite_eq_left hx]
       rw [positionalSum_repeat_cancel x xs f hf h hx, ih f hf h]
-    · simp only [supportNormalForm, if_neg hx, positionalSum_cons]
+    · simp only [supportNormalForm, ite_eq_right hx, positionalSum_cons]
       rw [ih f hf h, ih _ (shifted_orderInvariant x hf) (shifted_repeat x f hf h)]
 
 /-- Contribution of one support class; all other positional subsets contribute zero. -/
@@ -293,8 +293,8 @@ theorem support_class_grouping {α : Type} [DecidableEq α] (xs target : List α
       · exact (sameSupport_repeat hx a).symm.trans (h a)
       · exact (sameSupport_repeat hx a).trans (h a)
     by_cases hs : SameSupport s target
-    · simp only [supportClassWeight, he, if_pos hs, finiteWeight_repeat x s v hv hx]
-    · simp only [supportClassWeight, he, if_neg hs, Int.neg_zero]
+    · simp only [supportClassWeight, he, ite_eq_left hs, finiteWeight_repeat x s v hv hx]
+    · simp only [supportClassWeight, he, ite_eq_right hs, Int.neg_zero]
 
 /-- Ordinary reconstruction may safely enumerate distinct supports after the
 duplicate sign cancellation has been established. -/
@@ -303,5 +303,135 @@ theorem reconstruct_support {α : Type} [DecidableEq α] (xs : List α)
     positionalSum (supportNormalForm xs) (fun s => finiteWeight s v) = v xs := by
   rw [positionalSum, reconstruct_positional]
   exact hv (mem_supportNormalForm xs)
+
+/-- The native list subsequence relation is exactly the positional subset enumeration. -/
+theorem mem_positionalSubsets_iff_sublist {α : Type} (s xs : List α) :
+    s ∈ positionalSubsets xs ↔ s.Sublist xs := by
+  constructor
+  · intro h
+    induction xs generalizing s with
+    | nil =>
+      simp [positionalSubsets] at h
+      subst s
+      exact .slnil
+    | cons x xs ih =>
+      simp only [positionalSubsets, List.mem_append, List.mem_map] at h
+      rcases h with h | ⟨t, ht, rfl⟩
+      · exact .cons x (ih _ h)
+      · exact .cons_cons x (ih _ ht)
+  · intro h
+    induction h with
+    | slnil => simp [positionalSubsets]
+    | cons x _ ih => exact List.mem_append_left _ ih
+    | cons_cons x _ ih => exact List.mem_append_right _ (List.mem_map_of_mem ih)
+
+/-- A duplicate-free input enumerates each support at most once, even when support
+is identified only by membership rather than list order. -/
+theorem positionalSubsets_support_distinct {α : Type} (xs : List α) (hn : xs.Nodup) :
+    (positionalSubsets xs).Pairwise (fun s t => ¬ SameSupport s t) := by
+  induction xs with
+  | nil => simp [positionalSubsets]
+  | cons x xs ih =>
+    obtain ⟨hx, hxs⟩ := List.nodup_cons.mp hn
+    have hnot (s : List α) (hs : s ∈ positionalSubsets xs) : x ∉ s :=
+      fun h => hx ((mem_positionalSubsets_iff_sublist s xs).mp hs |>.subset h)
+    have hp := ih hxs
+    simp only [positionalSubsets, List.pairwise_append, List.pairwise_map]
+    refine ⟨hp, ?_, ?_⟩
+    · apply List.Pairwise.imp_of_mem ?_ hp
+      intro s t hs ht hst he
+      apply hst
+      intro a
+      constructor
+      · intro ha
+        rcases List.mem_cons.mp ((he a).mp (List.mem_cons_of_mem x ha)) with h | h
+        · subst a
+          exact False.elim (hnot s hs ha)
+        · exact h
+      · intro ha
+        rcases List.mem_cons.mp ((he a).mpr (List.mem_cons_of_mem x ha)) with h | h
+        · subst a
+          exact False.elim (hnot t ht ha)
+        · exact h
+    · intro s hs t ht he
+      rcases List.mem_map.mp ht with ⟨z, _, rfl⟩
+      exact hnot s hs ((he x).mpr List.mem_cons_self)
+
+/-- Every support contained in the input is represented in the normalized enumeration. -/
+theorem support_representative_exists {α : Type} [DecidableEq α] (xs target : List α)
+    (h : ∀ a, a ∈ target → a ∈ xs) :
+    ∃ s ∈ positionalSubsets (supportNormalForm xs), SameSupport s target := by
+  let p : α → Bool := fun a => decide (a ∈ target)
+  refine ⟨(supportNormalForm xs).filter p, ?_, ?_⟩
+  · exact (mem_positionalSubsets_iff_sublist _ _).mpr (List.filter_sublist _)
+  · intro a
+    simp only [List.mem_filter, p, decide_eq_true_eq, mem_supportNormalForm]
+    exact ⟨fun ht => ht.2, fun ht => ⟨h a ht, ht⟩⟩
+
+private theorem class_sum_zero {α : Type} [DecidableEq α] (ls : List (List α))
+    (target : List α) (v : List α → Int)
+    (h : ∀ s, s ∈ ls → ¬ SameSupport s target) :
+    (ls.map (supportClassWeight target v)).sum = 0 := by
+  induction ls with
+  | nil => rfl
+  | cons x xs ih =>
+    have hx := h x List.mem_cons_self
+    simp only [List.map_cons, List.sum_cons, supportClassWeight, ite_eq_right hx]
+    have hs := ih (fun s hs => h s (List.mem_cons_of_mem x hs))
+    -- The remaining map is definitionally the same masked summand.
+    change 0 + (xs.map (supportClassWeight target v)).sum = 0
+    rw [hs, Int.add_zero]
+
+private theorem class_sum_unique {α : Type} [DecidableEq α] (ls : List (List α))
+    (target : List α) (v : List α → Int)
+    (hp : ls.Pairwise (fun s t => ¬ SameSupport s t))
+    (s : List α) (hs : s ∈ ls) (he : SameSupport s target) :
+    (ls.map (supportClassWeight target v)).sum = finiteWeight s v := by
+  induction ls with
+  | nil => simp at hs
+  | cons x xs ih =>
+    obtain ⟨hx, hxs⟩ := List.pairwise_cons.mp hp
+    rcases List.mem_cons.mp hs with h | h
+    · subst x
+      have hzero := class_sum_zero xs target v (fun t ht ht' =>
+        hx t ht (fun a => (he a).trans (ht' a).symm))
+      simp only [List.map_cons, List.sum_cons, supportClassWeight, ite_eq_left he]
+      change finiteWeight s v + (xs.map (supportClassWeight target v)).sum = finiteWeight s v
+      rw [hzero, Int.add_zero]
+    · have hn : ¬ SameSupport x target := fun hh =>
+        hx s h (fun a => (hh a).trans (he a).symm)
+      have hit := ih hxs h
+      simp only [List.map_cons, List.sum_cons, supportClassWeight, ite_eq_right hn]
+      change 0 + (xs.map (supportClassWeight target v)).sum = finiteWeight s v
+      rw [hit, Int.zero_add]
+
+/-- The entire positional contribution from a contained support class is exactly
+its one distinct-symbol Möbius coefficient. No duplicate coefficient is counted twice. -/
+theorem support_class_exact {α : Type} [DecidableEq α] (xs target : List α)
+    (v : List α → Int) (hv : SupportInvariant v)
+    (h : ∀ a, a ∈ target → a ∈ xs) :
+    positionalSum xs (supportClassWeight target v) = supportWeight target v := by
+  rw [support_class_grouping xs target v hv]
+  obtain ⟨s, hs, he⟩ := support_representative_exists xs target h
+  have hnodup : s.Nodup :=
+    ((mem_positionalSubsets_iff_sublist s _).mp hs).nodup (supportNormalForm_nodup xs)
+  have hw := class_sum_unique _ target v
+    (positionalSubsets_support_distinct _ (supportNormalForm_nodup xs)) s hs he
+  unfold positionalSum
+  rw [hw]
+  apply finiteWeight_perm _ v hv.orderInvariant
+  apply (List.perm_ext_iff_of_nodup hnodup (supportNormalForm_nodup target)).mpr
+  intro a
+  rw [mem_supportNormalForm]
+  exact he a
+
+/-- A class containing an absent symbol contributes exactly zero. -/
+theorem support_class_absent {α : Type} [DecidableEq α] (xs target : List α)
+    (v : List α → Int) (a : α) (ht : a ∈ target) (hx : a ∉ xs) :
+    positionalSum xs (supportClassWeight target v) = 0 := by
+  unfold positionalSum
+  apply class_sum_zero
+  intro s hs he
+  exact hx ((mem_positionalSubsets_iff_sublist s xs).mp hs |>.subset ((he a).mpr ht))
 
 end TokenLib

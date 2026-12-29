@@ -4,6 +4,7 @@ set -euo pipefail
 HERE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$HERE"
 if grep -En '\b(sorry|admit|native_decide|sorryAx)\b|^[[:space:]]*axiom[[:space:]]' TokenLib/Semantics/SetPositionalSeam.lean TokenLib/Semantics/InteractionAudit.lean TokenLibTest/SetPositionalSeam.lean; then exit 1; fi
+node --test scripts/catalog.test.mjs
 lake build TokenLib TokenLibTest
 for file in TokenLib/Semantics/Trilock.lean TokenLibTest/Trilock.lean TokenLib/Semantics/OrderInvariant.lean TokenLibTest/OrderInvariant.lean TokenLib/Semantics/SetPositionalSeam.lean TokenLib/Semantics/InteractionAudit.lean TokenLibTest/SetPositionalSeam.lean TokenLib.lean TokenLibTest.lean; do
   lake env lean -DwarningAsError=true "$file"
