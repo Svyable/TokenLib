@@ -16,7 +16,7 @@ PAGES = ['', 'contribute.html']
 
 def check_page(page, url, path, width):
     errors = []
-    page.on("pageerror", errors.append)
+    page.on("pageerror", lambda error: errors.append(error))
     page.goto(url + path)
     page.wait_for_load_state("networkidle")
     assert page.evaluate("document.documentElement.clientWidth") == width
