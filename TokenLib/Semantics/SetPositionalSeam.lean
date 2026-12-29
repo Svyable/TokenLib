@@ -363,7 +363,7 @@ theorem support_representative_exists {α : Type} [DecidableEq α] (xs target : 
     ∃ s ∈ positionalSubsets (supportNormalForm xs), SameSupport s target := by
   let p : α → Bool := fun a => decide (a ∈ target)
   refine ⟨(supportNormalForm xs).filter p, ?_, ?_⟩
-  · exact (mem_positionalSubsets_iff_sublist _ _).mpr (List.filter_sublist _)
+  · exact (mem_positionalSubsets_iff_sublist _ _).mpr List.filter_sublist
   · intro a
     simp only [List.mem_filter, p, decide_eq_true_eq, mem_supportNormalForm]
     exact ⟨fun ht => ht.2, fun ht => ⟨h a ht, ht⟩⟩
