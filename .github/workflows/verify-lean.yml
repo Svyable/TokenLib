@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: 0BSD
 name: Exact semantic token verification
 on:
+  push:
+    branches: [research/set-positional-seam]
   pull_request:
     paths:
       - 'TokenLib.lean'
