@@ -34,6 +34,11 @@ jobs:
           mkdir _site
           cp -R docs/. _site/
           rm -rf _site/tests
+      - name: Check mobile and desktop Pages controls
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 -m pip install --quiet playwright==1.62.0
+          python3 scripts/mobile_site_test.py docs
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
       - uses: actions/upload-pages-artifact@v3
