@@ -1,3 +1,11 @@
+# Historical founding verification note
+
+The candidate note below records the initial pre-verification state, not the current status. Both founding and extension modules passed the exact [source a69a34ef](https://github.com/Svyable/TokenLib/tree/a69a34ef0db2ffa66a2feb1c17f71bf65667fb64) [verification run](https://github.com/Svyable/TokenLib/actions/runs/52431531174/job/162191990003): 21 build jobs, 116 named standard-axiom audits and seven independent module replays, including three new interaction modules. The count covers named definitions, theorem statements and synthetic controls; it is not a count of new theorems or accepted model-tokenizer identifiers.
+
+The new endpoint statements are `finiteWeight_support_sign`, `support_class_exact`, `support_class_absent`, `nullRole_iff_zero_interactions`, `finiteWeight_fromInteractions`, and `reconstruction_audit_iff`. Exact support equality and order invariance remain separate hypotheses. See T101–T103 for scoped evidence.
+
+---
+
 # TRILOCK semantic token — unverified held source
 
 Base 03b0b5bc66cbd5f4778990d56c2e8881309eaafc. Lean 4.36.0 bundled Std and core integer `omega` tactic; no Mathlib or third-party dependency. TRILOCK is a proposed TokenLib semantic word, **not a tokenizer ID** and not a claim of novel underlying mathematics.
