@@ -1,0 +1,20 @@
+import TokenLibTest.OrderInvariant
+#print axioms TokenLib.OrderInvariant
+#print axioms TokenLib.directionalDifference
+#print axioms TokenLib.finiteWeight_cons_difference
+#print axioms TokenLib.directionalDifference_orderInvariant
+#print axioms TokenLib.directionalDifference_commute
+#print axioms TokenLib.finiteWeight_perm
+#print axioms TokenLib.finiteWeight_orderInvariant
+#print axioms TokenLib.positionalSubsets
+#print axioms TokenLib.reconstruct_positional
+#print axioms TokenLibTest.OrderInvariant.orderedPairValue
+#print axioms TokenLibTest.OrderInvariant.ordered_weight_falsifier
+#print axioms TokenLibTest.OrderInvariant.ordered_not_invariant
+#print axioms TokenLibTest.OrderInvariant.membershipValue
+#print axioms TokenLibTest.OrderInvariant.membership_invariant
+#print axioms TokenLibTest.OrderInvariant.repeated_permutation
+#print axioms TokenLibTest.OrderInvariant.duplicate_collapse_falsifier
+#print axioms TokenLibTest.OrderInvariant.duplicate_subsets_retained
+#print axioms TokenLibTest.OrderInvariant.duplicate_reconstruction
+#print axioms TokenLibTest.OrderInvariant.ordered_reconstruction
