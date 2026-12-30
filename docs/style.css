@@ -23,3 +23,17 @@ footer .liblib-link{display:inline-flex;align-items:center;min-height:44px;borde
   footer{justify-content:flex-start;gap:.5rem 1rem}
   footer a{display:inline-flex;align-items:center;min-height:44px}
 }
+
+.atlasLink{display:flex;align-items:center;min-height:44px;margin:.5rem 0 0}
+.atlasStrip,.atlasIntro{display:flex;align-items:center;gap:1rem}
+.atlasStrip{justify-content:space-between;padding:1.3rem;background:var(--cream);border-block:1px solid var(--line);margin-bottom:2.6rem}
+.atlasIntro>span{font-size:3.2rem}
+.atlasIntro strong{font:500 clamp(1.55rem,2.2vw,2rem)/1.25 Georgia,serif;letter-spacing:-.03em}
+.atlasIntro p{color:var(--muted);font-size:.91rem;margin:.25rem 0}
+.atlasActions a{display:flex;align-items:center;min-height:44px;font-size:.95rem}
+@media(max-width:820px){
+  .atlasStrip{display:block;padding:1rem}
+  .atlasIntro{gap:.75rem;align-items:flex-start}
+  .atlasIntro>span{font-size:2rem}
+  .atlasActions{display:flex;gap:0 1rem;flex-wrap:wrap}
+}

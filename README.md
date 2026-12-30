@@ -4,9 +4,21 @@
 
 TokenLib is an open dictionary of reusable knowledge tokens. A semantic token is a stable identifier plus a precise meaning in a supplied context, not necessarily one ID in an existing LLM tokenizer. New identifiers should express testable concepts, not simply rename familiar words or claim mathematical priority.
 
+**Character Atlas** · [Inspect text](https://svyable.github.io/TokenLib/atlas.html#inspect) · [Explore Unicode and token IDs](https://svyable.github.io/TokenLib/atlas.html#browse) · [Invent a symbol](https://svyable.github.io/TokenLib/atlas.html#studio)
+
+Try `A👩‍🔬!` with a budget of six tokens per encoding. The longest whole-grapheme prefix keeps `A👩‍🔬` in `o200k_base` and only `A` in `cl100k_base`. Raise the budget to nine and both can keep the scientist. [See the exact byte cuts](TokenLibTest/TokenBoundaries.lean).
+
 [Open Query Lab](https://svyable.github.io/TokenLib/query.html) · [Explore the sharp binary separation](https://svyable.github.io/TokenLib/query.html#cutoff)
 
 Compare up to 4,096 priced plans, recover multiple totals and export the two supporting tables. The browser uses exact integers. Its synthetic controls are separate from the Lean verification of the underlying theorems.
+
+## Character Atlas
+
+Inspect aligns graphemes, Unicode scalars, UTF-8 bytes and two token streams in your browser. Export a JSON trace or compare keeping the original tokens with re-encoding a prefix. The inspector accepts up to 4,096 UTF-16 units. To compare re-encoded prefixes, use at most 100 graphemes and 500 UTF-16 units. Counts cover ordinary text without chat formatting or special-token interpretation.
+
+Explore searches Unicode 18.0, emoji sequences and both vocabularies. Invent lets you sketch a glyph, choose a private-use slot, export examples and simulate replacing an exact run of IDs with one tagged symbol. Savings count symbols only. The simulation leaves deployed vocabularies unchanged and says nothing about model comprehension.
+
+Lean proves [strict UTF-16 reads and the 137,468-slot bijection](TokenLib/Semantics/ScalarAtlas.lean), [optimal shared cuts for supplied byte streams](TokenLib/Semantics/TokenBoundaries.lean) and [shortest reversible macro encodings and lossless pruning](TokenLib/Semantics/TokenExtension.lean). The browser implementation, segmentation and vocabulary data have separate tests. [Build locally and check the data pins and licenses](CONTRIBUTING.md#character-atlas).
 
 ## Four layers
 

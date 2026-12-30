@@ -13,27 +13,35 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
       contents: read
       pages: read
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify dictionary schema and interaction controls
+      - name: Build pinned Unicode and tokenizer tables
         run: |
-          node --test scripts/catalog.test.mjs docs/tests/math.cjs
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+      - name: Verify dictionary, Unicode, tokenizer and interaction controls
+        run: |
+          npm test
           node --check docs/app.js
+          node --check docs/atlas.js
       - name: Prepare static artifact
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
           mkdir _site
           cp -R docs/. _site/
           rm -rf _site/tests
+          rm -f _site/data/grapheme-tests.json
       - name: Check mobile and desktop Pages controls
         if: github.event_name == 'pull_request'
         run: |

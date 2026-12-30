@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f5ee">
+<title>Character Atlas · TokenLib</title>
+<link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./atlas.css">
+<script defer src="./unicode-data.js"></script><script defer src="./atlas-core.js"></script><script defer src="./atlas.js"></script>
+</head>
+<body>
+<a class="skip" href="#text">Skip to inspector</a>
+<header><a class="brand" href="./"><img src="./mark.svg" alt="">TokenLib <small>ATLAS</small></a>
+<nav><a href="./#dictionary">Dictionary</a><a href="./query.html">Query Lab</a><a href="#sources">Sources</a><a href="https://github.com/Svyable/TokenLib">GitHub ↗</a></nav></header>
+<main>
+<div class="mast"><div><div class="kicker">Unicode 18.0 · Two tokenizer vocabularies</div><h1>Character <em>Atlas</em></h1></div>
+<p>Follow a symbol from your keyboard to its bytes and token IDs. Everything you enter stays in this browser.</p></div>
+<nav class="tabs" aria-label="Atlas tools">
+<a href="#inspect" data-view="inspect">Inspect</a><a href="#browse" data-view="browse">Explore</a><a href="#studio" data-view="studio">Invent</a></nav>
+<noscript>Enable JavaScript to use the Atlas.</noscript>
+<p id="loading" role="status">Opening the Unicode tables…</p>
+<p id="workerError" role="alert"></p>
+<section id="inspect" class="view">
+  <div class="panel inputPanel">
+    <div class="line"><label for="text">Your text</label><button id="clearText">Clear</button></div>
+    <textarea id="text" rows="2" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" dir="auto" placeholder="Paste any text, emoji or symbol…">A👩‍🔬!</textarea>
+    <div class="sample" id="samples"></div>
+    <p id="inspectStatus" class="muted" role="status"></p>
+  </div>
+  <div id="anatomy" hidden>
+    <div id="meters"></div>
+    <div class="panel layers">
+      <div class="line"><h2>Inside the text</h2><button id="saveTrace">Export JSON</button></div>
+      <p>Each column is one byte. Swipe across the rows or tap any piece to see what it contains.</p>
+      <div id="matrix" tabindex="0" aria-label="Aligned byte and token ranges"></div>
+      <div class="line"><button id="earlier">← Earlier</button><span id="byteRange"></span><button id="later">Later →</button></div>
+      <div id="pick" aria-live="polite"></div>
+      <div class="line"><button id="usePick">Use selection in Invent →</button><button id="copyPick">Copy selection</button></div>
+    </div>
+    <div class="duo">
+      <section class="panel"><h2>Safe cuts</h2>
+        <label for="budget">Token budget per encoding</label>
+        <input id="budget" type="number" min="0" max="20000" inputmode="numeric" value="6">
+        <div id="cuts"></div>
+        <p class="muted">A stream cut retains the original tokens. Re-encoding a shorter string can change earlier tokens. Both tests require whole graphemes.</p>
+      </section>
+      <section class="panel"><h2>Same appearance?</h2><p>Compare your device’s normalization forms. Counts show o200k_base / cl100k_base. Tap a form to inspect its exact text.</p>
+        <div id="forms"></div><p class="muted">NFC composes where possible. NFD decomposes. Compatibility forms can also change distinctions such as ① versus 1.</p>
+      </section>
+    </div>
+    <section class="panel"><h2>What does the model know?</h2>
+      <p id="meaning"></p><p>Token IDs select entries in a model’s learned vocabulary. Context changes the interpretation. A token count cannot reveal the model’s thoughts, familiarity or accuracy. To test understanding, compare its answers with and without a definition.</p>
+      <button id="probe">Build a meaning test →</button>
+    </section>
+  </div>
+</section>
+<section class="view" id="browse" hidden>
+  <section class="panel">
+    <div class="line"><h2>Explore the repertoire</h2><button id="random">Surprise me</button></div>
+    <div class="pair">
+      <label>Collection<select id="kind"><option value="unicode">Unicode code points</option><option value="emoji">Emoji &amp; sequences</option><option value="o200k_base">o200k_base vocabulary</option><option value="cl100k_base">cl100k_base vocabulary</option></select></label>
+      <label id="filterWrap">Range<select id="filter"></select></label>
+    </div>
+    <label id="lookupLabel" for="lookup">Find a character</label>
+    <input id="lookup" type="search" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="128">
+    <p id="lookupHelp" class="muted"></p><div id="shortcuts" class="sample"></div>
+  </section>
+  <div class="catalogue">
+    <div class="panel">
+      <div class="line pager"><button id="prevPage" aria-label="Previous page">←</button><span id="count" role="status"></span><button id="nextPage" aria-label="Next page">→</button></div>
+      <div id="tiles"></div>
+      <div class="line pager"><button id="prevBottom">← Back</button><button id="nextBottom">More →</button></div>
+    </div>
+    <aside class="panel" id="record" tabindex="-1" aria-label="Selected entry"></aside>
+  </div>
+</section>
+<section class="view" id="studio" hidden>
+  <div class="line studioHead"><h2>Invent a symbol</h2><button id="newIdea">New draft</button><button id="sampleIdea">Load example</button></div>
+  <p>Define a new meaning for a sequence, or reserve a private slot in your own project. A drawing is a design reference. Other devices need your font or a text fallback.</p>
+  <div class="duo">
+    <div class="panel">
+      <div class="kicker">01 / Sign and fallback</div>
+      <label>Surface text<input id="surface" dir="auto" spellcheck="false" autocorrect="off" autocapitalize="off" value="⟦3∧⟧"></label>
+      <div class="line"><label>Private slot<input type="number" id="slot" value="82" min="0" max="137467"></label>
+      <button id="applySlot">Use slot</button></div>
+      <p class="muted">Choose 0–137467. Private-use meanings can collide across projects. Keep your fallback with the glyph.</p>
+      <label>Fallback name<input id="alias" value="TRILOCK" maxlength="64" autocapitalize="characters" spellcheck="false"></label>
+      <label for="sketch">Optional sketch</label>
+      <canvas width="512" height="512" id="sketch" aria-label="Optional glyph sketch pad">Use the text fallback to describe your design.</canvas>
+      <div class="line"><button id="undo">Undo</button><button id="erase">Erase</button><button id="svg">Export SVG</button></div>
+    </div>
+    <div class="panel" id="definition">
+      <div class="kicker">02 / Teach the distinction</div>
+      <label>Definition<textarea id="definitionText" rows="3" maxlength="1200"></textarea></label>
+      <label>Positive examples · one per line<textarea id="yes" rows="4" maxlength="2000"></textarea></label>
+      <label>Counterexamples · one per line<textarea id="no" rows="4" maxlength="2000"></textarea></label>
+      <label>Held-out test case<textarea id="hold" rows="2" maxlength="500"></textarea></label>
+      <label>Expected answer<select id="truth"><option>Yes</option><option>No</option></select></label>
+      <p class="muted">The JSONL file contains labeled examples only. The proposal keeps the definition and held-out test. Use examples you have the right to share. Review wording and labels before training. Nothing is uploaded or saved automatically.</p>
+    </div>
+  </div>
+  <div class="panel"><div class="kicker">03 / Simulate a candidate</div>
+    <div id="idea" role="status"></div>
+    <label>Test old token IDs in real context<textarea id="corpus" rows="2" maxlength="2048" spellcheck="false"></textarea></label>
+    <div id="impact"></div>
+    <p>One tagged macro replaces each exact matching run of existing IDs. Spaces and neighbors can change the run. This reversible simulation never changes a deployed tokenizer, assigns a public Unicode character or trains a model.</p>
+    <div class="sample"><button class="primary" id="spec">Export proposal</button><button id="jsonl">Export JSONL examples</button><button id="copyTest">Copy blind test</button><button id="copyTeach">Copy taught test</button></div>
+    <p id="ideaError" role="alert"></p>
+    <p>Try the two tests in separate, fresh conversations. Compare the answer to your held-out label. One correct answer is weak evidence. Repeat with new cases.</p>
+  </div>
+</section>
+<details id="sources"><summary>Data, limitations and proof receipts</summary>
+<p><a href="https://www.unicode.org/Public/18.0.0/">Unicode 18.0 data ↗</a> · <a href="https://www.unicode.org/reports/tr29/tr29-49.html">Default grapheme rules ↗</a> · <a href="https://github.com/Svyable/TokenLib/blob/main/scripts/unicode-sources.json">Source pins &amp; Unicode License v3 ↗</a></p>
+<p>Display depends on installed fonts. Unicode names and categories describe characters. Interpretation varies by reader and context. Keyboard substitutions and line endings may change before text reaches the inspector. The browser can use different normalization and segmentation data.</p>
+<p>Ordinary text only, without chat wrappers or special token interpretation. No encoding is assumed to match your current chat. Exact IDs and byte pieces come from <a href="https://github.com/dqbd/tiktoken">tiktoken 1.0.22 WebAssembly ↗</a>. <a href="./data/tokenizers.json">Build manifest</a> · <a href="./tiktoken-LICENSE.txt">MIT license</a></p>
+<p id="proofs">Lean proves properties of the underlying algorithms with supplied inputs. The browser code and Unicode tables are tested separately. <a href="https://github.com/Svyable/TokenLib/pull/10">Lean modules ↗</a> · <a href="https://github.com/Svyable/TokenLib/actions/runs/52776677430/job/163354840660">Exact verification ↗</a></p>
+</details>
+</main>
+<footer>TokenLib · Open semantic vocabulary <a href="./">Dictionary ↑</a><a class="liblib-link" href="https://svyable.github.io/LibLib/">Explore LibLib ↗</a></footer>
+<div id="toast" role="status"></div>
+</body></html>
