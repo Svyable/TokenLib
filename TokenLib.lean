@@ -10,3 +10,6 @@ import TokenLib.Semantics.Acquisition
 import TokenLib.Semantics.Correlated
 import TokenLib.Semantics.Multiplicity
 import TokenLib.Semantics.BinaryQueries
+import TokenLib.Semantics.ScalarAtlas
+import TokenLib.Semantics.TokenBoundaries
+import TokenLib.Semantics.TokenExtension
