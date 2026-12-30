@@ -490,14 +490,15 @@ $('jsonl').onclick=()=>attempt(d=>{
 });
 $('copyTest').onclick=()=>attempt(d=>copy(promptFor(d,d.evaluation.text,false)));
 $('copyTeach').onclick=()=>attempt(d=>copy(promptFor(d,d.evaluation.text,true)));
+const openMap=costMap({U,$,make,btn,fmt,glyph,u,showText});
 function navigate(){
   if(location.hash==='#sources'){$('sources').open=true;$('sources').scrollIntoView();if(!current)inspect();return;}
-  const view=['#browse','#studio'].includes(location.hash)?location.hash.slice(1):'inspect';
+  const view=['#browse','#studio','#map'].includes(location.hash)?location.hash.slice(1):'inspect';
   for(const section of document.querySelectorAll('.view'))section.hidden=section.id!==view;
   for(const a of document.querySelectorAll('[data-view]')){
     if(a.dataset.view===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   }
-  if(view==='inspect')inspect();else if(view==='browse')browse();else simulate();
+  if(view==='inspect')inspect();else if(view==='browse')browse();else if(view==='map')openMap();else simulate();
   if(location.hash)document.querySelector('.tabs').scrollIntoView();
 }
 resetIdea(true);

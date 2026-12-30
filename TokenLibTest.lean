@@ -12,3 +12,4 @@ import TokenLibTest.BinaryQueries
 import TokenLibTest.ScalarAtlas
 import TokenLibTest.TokenBoundaries
 import TokenLibTest.TokenExtension
+import TokenLibTest.VocabularyCapacity

@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#f8f5ee">
 <title>Character Atlas · TokenLib</title>
 <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./atlas.css">
-<script defer src="./unicode-data.js"></script><script defer src="./atlas-core.js"></script><script defer src="./atlas.js"></script>
+<script defer src="./unicode-data.js"></script><script defer src="./atlas-core.js"></script><script defer src="./cost-map.js"></script><script defer src="./atlas.js"></script>
 </head>
 <body>
 <a class="skip" href="#text">Skip to inspector</a>
@@ -15,7 +15,7 @@
 <div class="mast"><div><div class="kicker">Unicode 18.0 · Two tokenizer vocabularies</div><h1>Character <em>Atlas</em></h1></div>
 <p>Follow a symbol from your keyboard to its bytes and token IDs. Everything you enter stays in this browser.</p></div>
 <nav class="tabs" aria-label="Atlas tools">
-<a href="#inspect" data-view="inspect">Inspect</a><a href="#browse" data-view="browse">Explore</a><a href="#studio" data-view="studio">Invent</a></nav>
+<a href="#inspect" data-view="inspect">Inspect</a><a href="#browse" data-view="browse">Explore</a><a href="#map" data-view="map">Map</a><a href="#studio" data-view="studio">Invent</a></nav>
 <noscript>Enable JavaScript to use the Atlas.</noscript>
 <p id="loading" role="status">Opening the Unicode tables…</p>
 <p id="workerError" role="alert"></p>
@@ -72,6 +72,47 @@
     </div>
     <aside class="panel" id="record" tabindex="-1" aria-label="Selected entry"></aside>
   </div>
+</section>
+<section id="map" class="view" hidden>
+  <div class="mapHeading"><div><div class="kicker">Measured in isolation</div><h2>How many tokens?</h2></div>
+    <label>Collection<select id="region">
+      <option value="all">All Unicode scalars</option>
+      <option value="named">Named characters</option>
+      <option value="emoji">Emoji &amp; sequences</option>
+      <option value="private">Private use</option>
+    </select></label>
+  </div>
+  <p>Find characters that stay in one piece or split differently. A single glyph can span several IDs. Counts can change with surrounding text. A short encoding says little about meaning.</p>
+  <div class="sample" id="mapExamples">
+    <button data-scope="all" data-preset="reverse">One only in cl100k</button>
+    <button data-scope="named" data-preset="both">One in both</button>
+    <button data-scope="emoji" data-preset="high">Long emoji</button>
+    <button data-scope="private" data-preset="any">Private slots</button>
+  </div>
+  <p role="status" id="mapStatus"></p>
+  <div class="costLayout" id="costLayout" hidden>
+    <section class="panel">
+      <div class="kicker">Token counts · tap a cell</div>
+      <p class="axes">o200k_base ↓ &nbsp; cl100k_base →</p>
+      <div id="costMatrix" role="group" aria-label="Pairwise token lengths"></div>
+      <p class="muted">Darker cells contain more entries on a logarithmic scale. Tap for the exact count.</p>
+      <div id="oneCounts"></div>
+      <p id="mapNote"></p>
+      <button id="allPairs">Show all pairs</button>
+    </section>
+    <section class="panel">
+      <div class="kicker" id="pairName"></div>
+      <div class="line pager"><button id="mapPrev" aria-label="Previous matches">←</button>
+        <span id="mapCount" role="status"></span><button id="mapNext" aria-label="Next matches">→</button></div>
+      <p class="muted">Tap to inspect. Each pair gives the exact o200k / cl100k counts.</p>
+      <div id="mapList"></div>
+    </section>
+  </div>
+  <details><summary>How the map was measured</summary>
+    <p>Each Unicode scalar and listed emoji was encoded as ordinary text with no spaces added. Every sequence of ID bytes was checked against its input. For each vocabulary, a second pass in the opposite direction identified all ID byte strings that decode to exactly one scalar. Every such ID occurred in the forward scan.</p>
+    <p>The full scan includes private use, unassigned positions and noncharacters. Surrogates cannot stand alone, so they are excluded. Emoji counts include the exact selectors, joiners and components in Unicode’s list. The two collections can overlap.</p>
+    <p><a href="./data/costs.json">Counts and checksum</a> · <a href="./data/costs.bin">Packed scalar map</a> · <a href="https://github.com/Svyable/TokenLib/blob/main/scripts/build_costs.mjs">Reproduce the scan ↗</a> · <a href="https://github.com/Svyable/TokenLib/blob/main/TokenLib/Semantics/VocabularyCapacity.lean">Lean capacity bound ↗</a></p>
+  </details>
 </section>
 <section class="view" id="studio" hidden>
   <div class="line studioHead"><h2>Invent a symbol</h2><button id="newIdea">New draft</button><button id="sampleIdea">Load example</button></div>

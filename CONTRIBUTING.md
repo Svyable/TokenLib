@@ -2,7 +2,7 @@
 
 TokenLib is a proposed semantic dictionary and a small Lean library for typed meanings and finite interactions. **A semantic identifier is not an LLM tokenizer ID.** A proposed label, an example, an elaborated definition, a theorem, a kernel replay, a model experiment and independent adoption are distinct evidence levels. No name or score implies novelty or intrinsic model weight.
 
-**Character Atlas** · [Inspect text](https://svyable.github.io/TokenLib/atlas.html#inspect) · [Explore Unicode and token IDs](https://svyable.github.io/TokenLib/atlas.html#browse) · [Invent a symbol](https://svyable.github.io/TokenLib/atlas.html#studio)
+**Character Atlas** · [Inspect text](https://svyable.github.io/TokenLib/atlas.html#inspect) · [Explore Unicode and token IDs](https://svyable.github.io/TokenLib/atlas.html#browse) · [Compare token counts](https://svyable.github.io/TokenLib/atlas.html#map) · [Invent a symbol](https://svyable.github.io/TokenLib/atlas.html#studio)
 
 [Public contributor tasks](https://svyable.github.io/TokenLib/contribute.html) · [Task page source](docs/contribute.html) · [Dictionary and interaction lab](https://svyable.github.io/TokenLib/) · [Lightcone research cohort](https://svyable.github.io/lightcone/elements/cohort/) · [Field Desk](https://svyable.github.io/lightcone/libs/field/)
 
@@ -32,6 +32,16 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory docs
 Open [the local inspector](http://127.0.0.1:4173/atlas.html#inspect). Check `A👩‍🔬!` at six and nine tokens per encoding. The shared stream cut should advance from byte offset 1 to 12. Record the browser version for normalization comparisons. A browser may use different Unicode data.
 
 Keep the [Unicode 18.0.0 pins and Unicode License v3](scripts/unicode-sources.json) and the [tiktoken 1.0.22 MIT notice](docs/tiktoken-LICENSE.txt) with their respective assets. The [tokenizer build](scripts/build_tokenizers.mjs) reconstructs the rank files and checks their SHA-256 digests. The files contain 199,998 ordinary `o200k_base` entries and 100,256 ordinary `cl100k_base` entries. The build writes the hashes and special-token maps to `docs/data/tokenizers.json`. Leave generated files out of commits.
+
+The [map builder](scripts/build_costs.mjs) checks every round trip, then compares singleton coverage against the reverse inventory. Reproduce every scalar and emoji cost independently with Python 3 in a temporary environment after the build.
+
+```sh
+python3 -m venv /tmp/tokenlib-replay
+/tmp/tokenlib-replay/bin/python -m pip install tiktoken==0.12.0
+/tmp/tokenlib-replay/bin/python scripts/replay_costs.py
+```
+
+The Python package may fetch both official rank files on the first run. The packed scalar file uses one byte per position, with the `o200k_base` count in the high nibble, `cl100k_base` in the low nibble and zero for surrogates. Emoji costs are indexed by Unicode emoji list order and can exceed four bits.
 
 For proof changes, pair the browser regression with the corresponding Lean controls for [scalar reads](TokenLibTest/ScalarAtlas.lean), [shared cuts](TokenLibTest/TokenBoundaries.lean) or [reversible macros](TokenLibTest/TokenExtension.lean). Run the native checks below.
 
