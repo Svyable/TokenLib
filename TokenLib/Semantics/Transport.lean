@@ -59,7 +59,7 @@ theorem lossless_iff_decoder (f : α → β) (u : List α → Int) :
     intro xs
     have h : ∃ zs : List α, zs.map f = xs.map f := ⟨xs, rfl⟩
     unfold v
-    rw [dif_pos h]
+    rw [dite_eq_left h]
     exact hu xs (Classical.choose h) (Classical.choose_spec h).symm
   · rintro ⟨v, h⟩ xs ys he
     rw [h xs, h ys, he]
@@ -126,9 +126,9 @@ theorem normalForm_map [DecidableEq α] [DecidableEq β] (f : α → β)
         exact (hf y x he) ▸ hy
       · exact fun h => List.mem_map.mpr ⟨x, h, rfl⟩
     by_cases hx : x ∈ xs
-    · simp only [List.map_cons, supportNormalForm, if_pos hx, if_pos (hm.mpr hx), ih]
+    · simp only [List.map_cons, supportNormalForm, ite_eq_left hx, ite_eq_left (hm.mpr hx), ih]
     · have hn : f x ∉ xs.map f := fun h => hx (hm.mp h)
-      simp only [List.map_cons, supportNormalForm, if_neg hx, if_neg hn, ih]
+      simp only [List.map_cons, supportNormalForm, ite_eq_right hx, ite_eq_right hn, ih]
 
 theorem supportWeight_pull [DecidableEq α] [DecidableEq β] (f : α → β)
     (hf : ∀ x y, f x = f y → x = y) (v : List β → Int) (xs : List α) :

@@ -71,7 +71,7 @@ theorem indicator_certificate (v : TripleValuation) (t : Int) :
       have hbad : v s < t := by
         simp only [properPeak, peak_lt] at h
         cases s <;> first | contradiction | omega
-      exact if_neg (show ¬ t ≤ v s by omega)
+      exact ite_eq_right (show ¬ t ≤ v s by omega)
     have cap : ¬ Trilock (indicator v t) 2 := by
       intro hlock
       have hf := hlock.1
@@ -111,7 +111,7 @@ theorem robust_iff (v : TripleValuation) (t : Int) (r : Nat) :
     have up := h (fun s => v s + (r : Int)) (by intro s; omega)
     have down := h (fun s => v s - (r : Int)) (by intro s; omega)
     have strict : properPeak v < t - (r : Int) := by
-      unfold Trilock at up
+      simp only [Trilock] at up
       simp only [properPeak, peak_lt]
       omega
     exact ⟨by omega, down.1⟩

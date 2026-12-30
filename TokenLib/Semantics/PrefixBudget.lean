@@ -50,9 +50,9 @@ theorem positive_attained (cost : Nat → Nat) (b : Nat) (xs : List Nat)
   | cons k ks ih =>
     simp only [longest] at hp ⊢
     by_cases h : cost k ≤ b ∧ longest cost b ks ≤ k
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       exact ⟨List.mem_cons_self, h.1⟩
-    · rw [if_neg h] at hp ⊢
+    · rw [ite_eq_right h] at hp ⊢
       exact ⟨List.mem_cons_of_mem k (ih hp).1, (ih hp).2⟩
 
 /-- The answer belongs to the allowed cuts and respects the budget. -/
