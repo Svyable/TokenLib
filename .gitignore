@@ -1,0 +1,6 @@
+.lake/
+lake-manifest.json
+node_modules/
+docs/data/
+_site/
+__pycache__/

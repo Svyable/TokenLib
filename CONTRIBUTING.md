@@ -2,6 +2,8 @@
 
 TokenLib is a proposed semantic dictionary and a small Lean library for typed meanings and finite interactions. **A semantic identifier is not an LLM tokenizer ID.** A proposed label, an example, an elaborated definition, a theorem, a kernel replay, a model experiment and independent adoption are distinct evidence levels. No name or score implies novelty or intrinsic model weight.
 
+**Character Atlas** · [Inspect text](https://svyable.github.io/TokenLib/atlas.html#inspect) · [Explore Unicode and token IDs](https://svyable.github.io/TokenLib/atlas.html#browse) · [Invent a symbol](https://svyable.github.io/TokenLib/atlas.html#studio)
+
 [Public contributor tasks](https://svyable.github.io/TokenLib/contribute.html) · [Task page source](docs/contribute.html) · [Dictionary and interaction lab](https://svyable.github.io/TokenLib/) · [Lightcone research cohort](https://svyable.github.io/lightcone/elements/cohort/) · [Field Desk](https://svyable.github.io/lightcone/libs/field/)
 
 ## Completed roadmap work
@@ -16,9 +18,26 @@ Read the [seed sources](SEED-SOURCES.md), [calibration note](catalog/CALIBRATION
 - **Interface and reproducibility:** test a dictionary/interaction-lab user flow on narrow mobile and desktop, make one bounded improvement with a regression, or reproduce a pinned character/tokenizer experiment. Distinguish UTF-8 bytes, scalar values, grapheme clusters, lexical kinds, model-token IDs and semantic names. A tokenizer experiment requires implementation/version, exact vocabulary/rank data, input encoding and special-token/normalization policy.
 - **Lean:** use the actual native typed `SemanticToken`, `TripleContext`, `checkTrilock_iff`, positional `finiteWeight`, `OrderInvariant`, `SupportInvariant`, `supportWeight`, `NullRole` and reconstruction APIs where appropriate. Read existing theorems first; T101–T103 already have the set/position sign and grouping, null-role iff and two-sided reconstruction results. Do not reprove these just to count them again. Propose precise statement, assumptions, native consumer, attaining example or falsifier; distinguish classical mathematics from new formalization and do not infer novelty.
 
+## Character Atlas
+
+Use Node.js 22 with npm, Python 3 and curl. From the repository root, install the locked dependency and generate the static assets in `docs/data/`. The build downloads the pinned Unicode files and verifies their hashes. Serve the result over HTTP so the browser can load the worker and WebAssembly.
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm run build
+npm test
+python3 -m http.server 4173 --bind 127.0.0.1 --directory docs
+```
+
+Open [the local inspector](http://127.0.0.1:4173/atlas.html#inspect). Check `A👩‍🔬!` at six and nine tokens per encoding. The shared stream cut should advance from byte offset 1 to 12. Record the browser version for normalization comparisons. A browser may use different Unicode data.
+
+Keep the [Unicode 18.0.0 pins and Unicode License v3](scripts/unicode-sources.json) and the [tiktoken 1.0.22 MIT notice](docs/tiktoken-LICENSE.txt) with their respective assets. The [tokenizer build](scripts/build_tokenizers.mjs) reconstructs the rank files and checks their SHA-256 digests. The files contain 199,998 ordinary `o200k_base` entries and 100,256 ordinary `cl100k_base` entries. The build writes the hashes and special-token maps to `docs/data/tokenizers.json`. Leave generated files out of commits.
+
+For proof changes, pair the browser regression with the corresponding Lean controls for [scalar reads](TokenLibTest/ScalarAtlas.lean), [shared cuts](TokenLibTest/TokenBoundaries.lean) or [reversible macros](TokenLibTest/TokenExtension.lean). Run the native checks below.
+
 ## Native checks
 
-Node.js 22 (as used by TokenLib's public site workflow) and Git are enough for editorial or interface contributions. No external tokenizer model or Lean build is required for these:
+For dictionary and Query Lab changes, run the lightweight checks with Node.js 22 and serve the site with Python 3.
 
 ```sh
 node --test scripts/catalog.test.mjs docs/tests/math.cjs

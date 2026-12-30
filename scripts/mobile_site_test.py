@@ -8,11 +8,12 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
+import json
 import shutil
 import sys
 from playwright.sync_api import sync_playwright, expect
 
-PAGES = ['', 'contribute.html', 'query.html']
+PAGES = ['', 'contribute.html', 'query.html', 'atlas.html']
 
 def check_page(page, url, path, width):
     errors = []
@@ -33,6 +34,7 @@ def check_page(page, url, path, width):
         if width < 500:
             assert link.bounding_box()["height"] >= 43, link.inner_text()
     if path == "":
+        expect(page.locator('header a[href="./atlas.html"]')).to_be_visible()
         expect(page.locator("#entries .entry").first).to_be_visible()
         page.locator("#search").fill("T101")
         expect(page.locator("#entries .entry").first).to_be_visible()
@@ -46,6 +48,63 @@ def check_page(page, url, path, width):
         expect(page.locator("#subset")).to_have_text("AB")
         page.locator("#reset").click()
         expect(page.locator("#subset")).to_have_text("ABC")
+    elif path == "atlas.html":
+        meters = page.locator("#meters b")
+        expect(meters).to_have_text(["3", "5", "7", "13", "7", "10"], timeout=30000)
+        expect(page.locator("#pick")).to_contain_text("ZERO WIDTH JOINER")
+        page.locator(".r3 button").nth(1).click()
+        expect(page.locator("#pick")).to_contain_text("Partial UTF-8")
+        expect(page.locator("#cuts dd").nth(2)).to_contain_text("1 byte")
+        page.locator("#budget").fill("9")
+        expect(page.locator("#cuts dd").nth(2)).to_contain_text("12 bytes")
+        page.locator("#text").fill("👩‍🔬")
+        expect(meters).to_have_text(["1", "3", "5", "11", "5", "8"])
+        with page.expect_download() as export:
+            page.locator("#saveTrace").click()
+        trace = json.loads(export.value.path().read_text())
+        assert trace["text"] == "👩‍🔬"
+        assert [x["id"] for x in trace["models"]["o200k_base"]["tokens"]] == [28823,102,2524,51843,105]
+        assert [x["id"] for x in trace["models"]["cl100k_base"]["tokens"]] == [9468,239,102,378,235,9468,242,105]
+        page.locator('[data-view="browse"]').click()
+        query, record = page.locator("#lookup"), page.locator("#record")
+        query.fill("U+D800")
+        expect(record).to_contain_text("never a standalone Unicode scalar")
+        query.fill("U+10FFFF")
+        expect(record).to_contain_text("noncharacter")
+        page.locator("#kind").select_option("emoji")
+        expect(page.locator("#count")).to_contain_text("3,972")
+        query.fill("👩‍🔬")
+        expect(record).to_contain_text("U+1F469 U+200D U+1F52C")
+        page.locator("#kind").select_option("o200k_base")
+        expect(page.locator("#count")).to_contain_text("200,000", timeout=20000)
+        query.fill("#28823")
+        expect(record).to_contain_text("Byte fragment")
+        expect(record).to_contain_text("F0 9F 91")
+        page.locator("#kind").select_option("cl100k_base")
+        expect(page.locator("#count")).to_contain_text("100,261", timeout=20000)
+        query.fill("#100257")
+        expect(record).to_contain_text("Special entry")
+        page.locator('[data-view="studio"]').click()
+        page.locator("#applySlot").click()
+        expect(page.locator("#idea")).to_contain_text("U+E052")
+        expect(page.locator("#impact .measure")).to_have_count(2)
+        page.locator("#sketch").click(position={"x":40,"y":40})
+        with page.expect_download() as export:
+            page.locator("#svg").click()
+        assert "<polyline" in export.value.path().read_text()
+        with page.expect_download() as export:
+            page.locator("#spec").click()
+        proposal = json.loads(export.value.path().read_text())
+        assert proposal["surface"] == chr(0xE052) and proposal["sketch"]["strokes"]
+        with page.expect_download() as export:
+            page.locator("#jsonl").click()
+        training = export.value.path().read_text()
+        assert proposal["evaluation"]["text"] not in training
+        labels = [json.loads(line)["messages"][1]["content"] for line in training.splitlines()]
+        assert labels == ["Yes", "Yes", "No", "No"]
+        page.locator("#hold").fill(proposal["positive"][0])
+        page.locator("#jsonl").click()
+        expect(page.locator("#ideaError")).to_contain_text("distinct")
     elif path == "query.html":
         expect(page.locator("#choice")).to_have_text("B")
         expect(page.locator("#radius")).to_have_text("±5")
