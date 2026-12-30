@@ -293,8 +293,9 @@ theorem boundary_facet (j : α) : Maximal Boundary (omitProject j) := by
   rintro G ⟨k, hk⟩ hsub
   have hkj : k = j := by
     classical
-    by_contra hne
-    exact hk (hsub k hne)
+    by_cases heq : k = j
+    · exact heq
+    · exact False.elim (hk (hsub k heq))
   subst k
   apply subface_antisymm
   · intro i hi heq
@@ -304,10 +305,11 @@ theorem boundary_facet (j : α) : Maximal Boundary (omitProject j) := by
 
 theorem omit_injective {a b : α} (heq : omitProject a = omitProject b) : a = b := by
   classical
-  by_contra hne
-  have hb : omitProject b a := hne
-  rw [← heq] at hb
-  exact hb rfl
+  by_cases hab : a = b
+  · exact hab
+  · have hb : omitProject b a := hab
+    rw [← heq] at hb
+    exact False.elim (hb rfl)
 
 /-- A full enumeration of projects realizes exactly the simplex boundary,
 so all proper subcoalitions have zero gap and the whole set does not. -/
