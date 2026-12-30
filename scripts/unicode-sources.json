@@ -2,6 +2,7 @@
   "version": "18.0.0",
   "base": "https://www.unicode.org/Public/18.0.0/",
   "sha256": {
+    "ucd/UnicodeData.txt": "0736451de439ae7baf1425136617da495e09ee5afbe6e394374db7009ea08950",
     "ucd/extracted/DerivedName.txt": "ac6cf808ea4ee29323031d5ba9449de13da51398a3f5ce401546d8fceb976df7",
     "ucd/extracted/DerivedGeneralCategory.txt": "d6b151d2d40ee9b1876d26f417980f45ffae47b6055ccf7203cb31f07a030f94",
     "ucd/Blocks.txt": "a58f8d322f3c5e254f9f97b1cbf76a454a7e02de6ac35619a5e4f27aaabfd553",

@@ -10,7 +10,7 @@
 <body>
 <a class="skip" href="#text">Skip to inspector</a>
 <header><a class="brand" href="./"><img src="./mark.svg" alt="">TokenLib <small>ATLAS</small></a>
-<nav><a href="./#dictionary">Dictionary</a><a href="./query.html">Query Lab</a><a href="#sources">Sources</a><a href="https://github.com/Svyable/TokenLib">GitHub ↗</a></nav></header>
+<nav><a href="./#dictionary">Dictionary</a><a href="./notation.html">Notation Lab</a><a href="./query.html">Query Lab</a><a href="#sources">Sources</a><a href="https://github.com/Svyable/TokenLib">GitHub ↗</a></nav></header>
 <main>
 <div class="mast"><div><div class="kicker">Unicode 18.0 · Two tokenizer vocabularies</div><h1>Character <em>Atlas</em></h1></div>
 <p>Follow a symbol from your keyboard to its bytes and token IDs. Everything you enter stays in this browser.</p></div>
@@ -23,7 +23,7 @@
   <div class="panel inputPanel">
     <div class="line"><label for="text">Your text</label><button id="clearText">Clear</button></div>
     <textarea id="text" rows="2" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" dir="auto" placeholder="Paste any text, emoji or symbol…">A👩‍🔬!</textarea>
-    <div class="sample" id="samples"></div>
+    <div class="sample" id="samples"><button id="toNotation" class="primary">Open in Notation Lab →</button></div>
     <p id="inspectStatus" class="muted" role="status"></p>
   </div>
   <div id="anatomy" hidden>

@@ -13,7 +13,7 @@ import shutil
 import sys
 from playwright.sync_api import sync_playwright, expect
 
-PAGES = ['', 'contribute.html', 'query.html', 'atlas.html']
+PAGES = ['', 'contribute.html', 'query.html', 'atlas.html', 'notation.html']
 
 def check_page(page, url, path, width):
     errors = []
@@ -119,6 +119,53 @@ def check_page(page, url, path, width):
         page.locator("#hold").fill(proposal["positive"][0])
         page.locator("#jsonl").click()
         expect(page.locator("#ideaError")).to_contain_text("distinct")
+    elif path == "notation.html":
+        source = page.locator("#source")
+        expect(page.locator("#meters b")).to_have_text(["16","19","19","20","12","13"], timeout=30000)
+        expect(page.locator("#detail")).to_contain_text("TokenLib v1 IDs")
+        source.fill(r"x^{y_i}²")
+        page.locator("#stream button").nth(5).click()
+        expect(page.locator("#detail")).to_contain_text("Subscript")
+        with page.expect_download() as export:
+            page.locator("#export").click()
+        cert = json.loads(export.value.path().read_text())
+        assert cert["source"] == "x^{y_i}²" and cert["tokens"][-1] == ["supGlyph","²",7,8,7,9,0,"sup"]
+        assert cert["ids"][-1] == 178
+        page.locator("#plain").click()
+        page.locator("#stream button").nth(1).click()
+        expect(page.locator("#detail")).to_contain_text("LITERAL SCALAR")
+        page.locator("#latex").click()
+        source.fill(r"\alpha")
+        page.locator("#idPanel summary").click()
+        expect(page.locator("#idList")).to_have_value("1114132")
+        page.locator("#decodeIds").click()
+        expect(page.locator("#decoded")).to_have_text(r"\alpha")
+        page.locator("#idList").fill("92,97,108,112,104,97")
+        page.locator("#decodeIds").click()
+        expect(page.locator("#idMessage")).to_contain_text("different IDs")
+        page.locator("#idList").fill("55296")
+        page.locator("#decodeIds").click()
+        expect(page.locator("#useDecoded")).to_be_disabled()
+        page.locator("#scriptLevel").select_option("sub")
+        expect(page.locator("#scriptResult")).to_have_text("ₙ₊₁")
+        page.locator("#reverse").click()
+        expect(page.locator("#scriptResult")).to_have_text("n+1")
+        page.locator("#scriptInput").fill("₀²")
+        expect(page.locator("#scriptWarning")).to_contain_text("U+00B2")
+        page.locator("#bits summary").click()
+        expect(page.locator("#bitResult")).to_contain_text("4,835,703,278,458,516,698,824,704")
+        page.locator("#search").fill(r"\sum")
+        expect(page.locator("#context")).to_contain_text("Summation")
+        page.locator("#collection").select_option("Equation")
+        page.locator("#search").fill("")
+        expect(page.locator("#refCount")).to_contain_text("of 29")
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+        source.fill("H₂O")
+        page.locator("#atlas").click()
+        expect(page.locator("#text")).to_have_value("H₂O")
+        page.locator("#text").fill("SO₄²⁻")
+        page.locator("#toNotation").click()
+        expect(page.locator("#source")).to_have_value("SO₄²⁻")
     elif path == "query.html":
         expect(page.locator("#choice")).to_have_text("B")
         expect(page.locator("#radius")).to_have_text("±5")

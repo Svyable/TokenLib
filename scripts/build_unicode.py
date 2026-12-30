@@ -16,6 +16,11 @@ import json
 from pathlib import Path
 import subprocess
 
+if __package__:
+    from . import build_notation
+else:
+    import build_notation
+
 HERE = Path(__file__).resolve().parent
 PINS = json.loads((HERE / "unicode-sources.json").read_text(encoding="utf-8"))
 OUTPUT = HERE.parent / "docs/data/unicode.json"
@@ -169,6 +174,7 @@ def main():
         args.cache.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(max_workers=4) as workers:
         files = dict(workers.map(lambda path: read_file(path, args.cache), PINS["sha256"]))
+    build_notation.generate(files["UnicodeData.txt"], check=True)
     data = bundle(files)
     tests = grapheme_tests(files["GraphemeBreakTest.txt"])
     args.output.parent.mkdir(parents=True, exist_ok=True)
