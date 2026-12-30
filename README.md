@@ -28,3 +28,18 @@ The checkable boundary is that support invariance (not merely order invariance) 
 ## Contribute without Lean
 
 The [public roadmap](https://svyable.github.io/TokenLib/contribute.html) has 20 concrete tasks spanning editorial precision, provenance, accessible dictionary/interaction-lab testing, reproducible representation experiments and narrowly scoped native theorem clients. Start with [CONTRIBUTING.md](CONTRIBUTING.md); review active work, choose a bounded contribution and include a checkable example and falsifier. These tasks are not extra proposed semantic labels or completed proofs. The [Lightcone research cohort](https://svyable.github.io/lightcone/elements/cohort/) and [Field Desk](https://svyable.github.io/lightcone/libs/field/) describe separate work and browser instruments.
+
+## How much information can we discard?
+
+| Question | Lean result | Boundary test |
+|---|---|---|
+| [V16 · Omit interactions](TokenLib/Semantics/Sparse.lean) | Exact signed error, attainable endpoints and optimal integer tolerance | [A hidden three-part assembly and a gap between attainable totals](TokenLibTest/Sparse.lean) |
+| [V17 · Merge labels](TokenLib/Semantics/Transport.lean) | A merge preserves a valuation iff colliding symbols are interchangeable in every two-sided context. The same criterion holds for its full positional interaction table. | [Two roles collapsing into one can destroy minimality](TokenLibTest/Transport.lean) |
+| [V18 · Prune prefix costs](TokenLib/Semantics/PrefixBudget.lean) | A subtable answers every budget exactly iff it keeps all positive offsets that win at their own cost. Zero is the fallback. | [Synthetic grapheme cuts and a cheaper longer prefix](TokenLibTest/PrefixBudget.lean) |
+| [V15 / V19 · Check a target under error](TokenLib/Semantics/Threshold.lean) | Compose two typed checks to decide robustness. With proper maximum P, full value F and integer radius r, the target range is P + r < t ≤ F − r. | [A negative raw coefficient and a unit threshold coefficient](TokenLibTest/Threshold.lean) |
+
+Supply inclusive integer bounds on each interaction coefficient of an ordered sublist. Set equal bounds for exact observations. Sum each endpoint over positional choices to get L and U. Both totals are attainable by reversing the interaction transform. The integer midpoint minimizes worst-case absolute error, with optimal radius ⌈(U − L)/2⌉. A threshold is guaranteed through L and possible through U. These statements assume no cross-coefficient constraints.
+
+For three copies of a symbol with a single unknown singleton coefficient in [0, 5] and all other coefficients zero, the extrema are 0 and 15. The optimal radius is 8. A total of 1 is impossible because the same key contributes three times.
+
+The prefix example supplies scalar boundaries explicitly. The robustness result concerns independent errors on coalition values, a different uncertainty model from coefficient bounds. No learned tokenizer, empirical weight or new dictionary ID is assumed. Run `bash checks/verify.sh` for the build, named axiom audits and independent module replays.

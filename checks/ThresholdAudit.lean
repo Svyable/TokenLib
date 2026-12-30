@@ -1,0 +1,27 @@
+import TokenLibTest.Threshold
+#print axioms TokenLib.Threshold.pull
+#print axioms TokenLib.Threshold.both
+#print axioms TokenLib.Threshold.both_iff
+#print axioms TokenLib.Threshold.peak
+#print axioms TokenLib.Threshold.peak_lt
+#print axioms TokenLib.Threshold.properPeak
+#print axioms TokenLib.Threshold.lock_iff
+#print axioms TokenLib.Threshold.indicator
+#print axioms TokenLib.Threshold.indicator_lock_iff
+#print axioms TokenLib.Threshold.indicator_certificate
+#print axioms TokenLib.Threshold.indicatorToken
+#print axioms TokenLib.Threshold.Robust
+#print axioms TokenLib.Threshold.robust_iff
+#print axioms TokenLib.Threshold.shift
+#print axioms TokenLib.Threshold.robustToken
+#print axioms TokenLib.Threshold.robustToken_iff
+#print axioms TokenLib.Threshold.robust_exists_iff
+#print axioms TokenLib.Threshold.bestRadius
+#print axioms TokenLib.Threshold.center
+#print axioms TokenLib.Threshold.sharp_radius
+#print axioms TokenLibTest.Threshold.demo
+#print axioms TokenLibTest.Threshold.raw_negative_indicator_unit
+#print axioms TokenLibTest.Threshold.endpoint_controls
+#print axioms TokenLibTest.Threshold.attained
+#print axioms TokenLibTest.Threshold.no_retargeting
+#print axioms TokenLibTest.Threshold.indicator_alone_fails
