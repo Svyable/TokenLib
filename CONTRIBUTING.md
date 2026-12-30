@@ -4,6 +4,10 @@ TokenLib is a proposed semantic dictionary and a small Lean library for typed me
 
 [Public contributor tasks](https://svyable.github.io/TokenLib/contribute.html) · [Task page source](docs/contribute.html) · [Dictionary and interaction lab](https://svyable.github.io/TokenLib/) · [Lightcone research cohort](https://svyable.github.io/lightcone/elements/cohort/) · [Field Desk](https://svyable.github.io/lightcone/libs/field/)
 
+## Completed roadmap work
+
+V15–V19 have [native implementations](https://github.com/Svyable/TokenLib/pull/6). Further results on [adaptive policies](https://github.com/Svyable/TokenLib/pull/7) and [binary queries](https://github.com/Svyable/TokenLib/pull/8) are linked in [Query Lab](https://svyable.github.io/TokenLib/query.html). For a new contribution, audit an assumption or supply a different counterexample. Keep the distinction between independent coefficient intervals, correlated families and independent errors on coalition values.
+
 ## Choose a bounded contribution
 
 Read the [seed sources](SEED-SOURCES.md), [calibration note](catalog/CALIBRATION.md) and [current native source](TokenLib/Semantics/). Find one task, inspect open PRs and coordinate in an existing relevant discussion if needed. Claim-first is advisory, not a reservation or permission to publish. Do not open an issue per task, or duplicate an active proof. The 20 work items on the contributor page are tasks, not 20 newly verified concepts.
@@ -19,6 +23,7 @@ Node.js 22 (as used by TokenLib's public site workflow) and Git are enough for e
 ```sh
 node --test scripts/catalog.test.mjs docs/tests/math.cjs
 node --check docs/app.js
+node --check docs/query.js
 python3 -m http.server 4173 --directory docs
 ```
 

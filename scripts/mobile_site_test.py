@@ -12,7 +12,7 @@ import shutil
 import sys
 from playwright.sync_api import sync_playwright, expect
 
-PAGES = ['', 'contribute.html']
+PAGES = ['', 'contribute.html', 'query.html']
 
 def check_page(page, url, path, width):
     errors = []
@@ -46,6 +46,42 @@ def check_page(page, url, path, width):
         expect(page.locator("#subset")).to_have_text("AB")
         page.locator("#reset").click()
         expect(page.locator("#subset")).to_have_text("ABC")
+    elif path == "query.html":
+        expect(page.locator("#choice")).to_have_text("B")
+        expect(page.locator("#radius")).to_have_text("±5")
+        with page.expect_download() as export:
+            page.locator("#savePlan").click()
+        assert export.value.suggested_filename == "TokenLib-QueryLab.json"
+        assert '"radius": "5"' in export.value.path().read_text()
+        page.locator("#frontier button").last.click()
+        expect(page.locator("#radius")).to_have_text("±0")
+        expect(page.locator("#budget")).to_have_value("3")
+        page.locator("#budget").fill("-1")
+        expect(page.locator("#message")).to_contain_text("budget")
+        expect(page.locator("#results")).to_be_hidden()
+        page.locator('[data-case="priced"]').click()
+        expect(page.locator("#choice")).to_have_text("B + C")
+        page.locator("#add").click()
+        expect(page.get_by_label("Key row 7", exact=True)).to_be_focused()
+        page.get_by_label("Key row 7", exact=True).fill("A")
+        expect(page.locator("#message")).to_contain_text("only once")
+        page.get_by_label("Remove row 7", exact=True).click()
+        expect(page.locator("#radius")).to_have_text("±8")
+        page.locator('[data-case="large"]').click()
+        expect(page.locator("#radius")).to_have_text("±606298174300842802539010")
+        page.locator(".trade summary").click()
+        expect(page.locator("#ledger")).to_contain_text("100891344545564193334812497256")
+        expect(page.locator("#adaptive")).to_have_text("20")
+        expect(page.locator("#fixed")).to_have_text("1,048,575")
+        page.locator("#depth").press("Home")
+        expect(page.locator("#adaptive")).to_have_text("1")
+        page.locator("#hiddenCut").fill("2")
+        expect(page.locator("#cutResult")).to_be_hidden()
+        page.locator("#depth").press("End")
+        page.locator("#lastCut").click()
+        expect(page.locator("#fixed")).to_have_text("1,152,921,504,606,846,975")
+        page.locator("#cutResult summary").click()
+        expect(page.locator("#cutSteps li")).to_have_count(60)
     else:
         expect(page.locator("#V10")).to_be_visible()
         expect(page.locator("nav[aria-label='Task levels'] a").first).to_be_visible()
