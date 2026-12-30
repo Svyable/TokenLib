@@ -3,15 +3,18 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
+import '../docs/lexicon-core.js';
 import { Tiktoken } from 'tiktoken/lite';
 const path = file => new URL('../docs/data/' + file, import.meta.url);
 const read = file => JSON.parse(readFileSync(path(file)));
 const unicode = read('unicode.json'), manifest = read('tokenizers.json');
 const names = ['o200k_base','cl100k_base'];
+const inventory=JSON.parse(readFileSync(new URL('../docs/language-data.json',import.meta.url)));
+const sequences=new Set(inventory.sets.join(' ').split(' ').filter(s=>Array.from(s).length>1));
 const packed = Buffer.alloc(0x110000);
 const report = {version:unicode.version, names, policy:'ordinary isolated raw strings',
   encoding:'high nibble o200k_base, low nibble cl100k_base, zero at surrogates',
-  audits:{}, emoji:unicode.emoji.map(()=>[])};
+  sequences:Object.fromEntries(Array.from(sequences,s=>[s,[]])), audits:{}, emoji:unicode.emoji.map(()=>[])};
 const decoder = new TextDecoder('utf-8', {fatal:true,ignoreBOM:true});
 for (const name of names) {
   const cfg=read(name+'.json');
@@ -29,8 +32,12 @@ for (const name of names) {
     if (Array.from(s).length===1) singles.set(s,id);
   }
   assert.equal(invalidByte,128);
+  const ranks=new Map(pieces.map((bs,id)=>[bs.toString('latin1'),id]));
   function cost(s){
     const ids=enc.encode_ordinary(s);
+    const trace=Lexicon.trace(s,ranks);
+    if (trace.ids.length!==ids.length || trace.ids.some((id,i)=>ids[i]!==id))
+      throw Error('Ranked merge mismatch at U+'+s.codePointAt(0).toString(16));
     const input=Buffer.from(s);
     let offset=0;
     for(const id of ids){
@@ -52,6 +59,11 @@ for (const name of names) {
     packed[cp]=(packed[cp]<<4)|length;
     histogram[length]++;
   }
+  const named=[0,0,0,0,0];
+  for (const [lo,hi] of unicode.names)
+    for (let cp=lo;cp<=hi;cp++) named[packed[cp]&15]++;
+  for (const text of sequences) report.sequences[text].push(enc.encode_ordinary(text).length);
+  console.log(name,'all scalar traces agree, named histogram',named);
   const unreachable=Array.from(singles,([s,id])=>[s.codePointAt(0),id]);
   assert.equal(decodable,histogram[1]+unreachable.length);
   // Emoji can have many IDs. Their costs are stored independently of scalar pairs.
@@ -60,7 +72,7 @@ for (const name of names) {
     assert.deepEqual(Buffer.concat(Array.from(ids,id=>pieces[id])),Buffer.from(s));
     report.emoji[i].push(ids.length);
   }
-  report.audits[name]={histogram,decodable,unreachable,invalidByte,ordinary:pieces.length,
+  report.audits[name]={histogram,named,decodable,unreachable,invalidByte,ordinary:pieces.length,
     rankFileSHA256:manifest.encodings[name].rankFileSHA256};
   console.log(name,histogram,decodable,'scalar entries,',unreachable.length,'unused');
   enc.free();

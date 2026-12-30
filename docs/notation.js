@@ -32,9 +32,10 @@
 
   // The worker encodes the entire input, since token counts are context-sensitive.
   const models = ['o200k_base','cl100k_base'];
-  let worker, seq = 0, timer;
+  let lab, worker, seq = 0, timer;
   function countsUnavailable() {
     $('countNote').textContent = 'Model counts unavailable. Source analysis still works.';
+    lab?.offline();
     worker?.terminate();
     worker = null;
   }
@@ -42,6 +43,7 @@
     worker = new Worker('./atlas-worker.js', {type:'module'});
     worker.onerror = countsUnavailable;
     worker.onmessage = ({data}) => {
+      if (data.op === 'bpe') return lab?.receive(data);
       if (data.seq !== seq) return;
       if (data.error) return countsUnavailable();
       for (const name of models) $(name).textContent = data.value[name][0].length;
@@ -152,6 +154,7 @@
   }
   function inspect() {
     const text = raw();
+    lab?.clearTrace();
     $('error').textContent = '';
     $('results').hidden = true;
     result = null;
@@ -210,16 +213,17 @@
       location.href = './atlas.html#inspect';
     } catch { tell('Browser storage unavailable. Copy the text to the Atlas instead.'); }
   };
-  $('export').onclick = () => {
-    const file = new Blob([JSON.stringify(result.certificate)], {type:'application/json'});
+  function download(packet,name) {
+    const file = new Blob([JSON.stringify(packet)], {type:'application/json'});
     const a = el('a');
     a.href = URL.createObjectURL(file);
-    a.download = 'TokenLib-Notation.json';
+    a.download = 'TokenLib-'+name+'.json';
     document.body.append(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href),10000);
-  };
+  }
+  $('export').onclick = () => download(result.certificate,'Notation');
   for (const [label,text,dialect='latex'] of [
     ['Three spellings','x²   x^2   x^{2}'], ['Scope','x^12   x^{12}   x_{a^{2}}'],
     ['Sum',source.value], ['Chemistry','H₂O   SO₄²⁻   H_2O   SO_4^{2-}'],
@@ -435,6 +439,15 @@
     initial = sessionStorage.getItem('tokenlib.notation.text');
     sessionStorage.removeItem('tokenlib.notation.text');
   } catch { /* Typed inputs still work when storage is blocked. */ }
+  lab = initLexicon({$,el,button,select,visible,clip,raw,setSource,download,worker:()=>worker});
+  initLanguages($('languages'), text=>{
+    setSource(text,'text');
+    source.scrollIntoView({block:'center'});
+  }, text=>{
+    setSource(text,'text');
+    lab.run();
+    $('bpe').scrollIntoView();
+  });
   setSource(initial ?? source.value,mode);
   mappings();
   U.load().then(() => {

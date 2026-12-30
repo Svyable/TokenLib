@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: 0BSD
 // All user strings stay in the browser. No remote inference or special-token parsing.
+import './lexicon-core.js';
 import * as wasm from './data/tiktoken_bg.js';
 const encoders = new Map();
 const bytes = new TextEncoder();
@@ -71,7 +72,8 @@ self.onmessage=async({data})=>{
   try{
     await ready;
     let value;
-    if(op==='lookup') value=lookup(data);
+    if(op==='bpe') value=Lexicon.bpe(data.text,encoders);
+    else if(op==='lookup') value=lookup(data);
     else if(op==='inspect') {
       value=Object.fromEntries(names.map(name=>{
         const {enc}=encoders.get(name);
@@ -84,6 +86,6 @@ self.onmessage=async({data})=>{
       value=Object.fromEntries(names.map(name=>[name,
         data.texts.map(s=>Array.from(encoders.get(name).enc.encode_ordinary(s)))]));
     } else throw Error('Unexpected operation');
-    postMessage({seq,value});
-  } catch(e) { postMessage({seq,error:e.message||'Tokenizer unavailable'}); }
+    postMessage({op,seq,value});
+  } catch(e) { postMessage({op,seq,error:e.message||'Tokenizer unavailable'}); }
 };

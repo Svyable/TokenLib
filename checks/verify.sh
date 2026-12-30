@@ -6,7 +6,10 @@ cd "$HERE"
 mapfile -t sources < <(find TokenLib TokenLibTest -type f -name '*.lean' | LC_ALL=C sort)
 audits=(checks/*Audit.lean)
 if grep -En '\b(sorry|admit|native_decide|sorryAx)\b|^[[:space:]]*axiom[[:space:]]' \
-    "${sources[@]}" TokenLib.lean TokenLibTest.lean "${audits[@]}" checks/ReplayNotation.lean; then exit 1; fi
+    "${sources[@]}" TokenLib.lean TokenLibTest.lean "${audits[@]}" checks/ReplayNotation.lean checks/ReplayLexicon.lean; then exit 1; fi
+if [[ ! -f node_modules/tiktoken/package.json ]]; then
+  npm ci --ignore-scripts --no-audit --no-fund
+fi
 node --test scripts/catalog.test.mjs docs/tests/notation.cjs
 lake build TokenLib TokenLibTest
 cases="$(mktemp)"
@@ -15,6 +18,7 @@ node checks/notation-cases.cjs "$cases"
 lake env lean -DwarningAsError=true --run checks/ReplayNotation.lean --test-batch "$cases"
 rm -f "$cases"
 trap - EXIT
+node checks/replay-lexicon.cjs --test
 for file in "${sources[@]}" TokenLib.lean TokenLibTest.lean; do
   lake env lean -DwarningAsError=true "$file"
 done

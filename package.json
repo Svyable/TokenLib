@@ -4,7 +4,7 @@
   "private":true,
   "scripts":{
     "build":"python3 scripts/build_unicode.py && node scripts/build_tokenizers.mjs && node scripts/build_costs.mjs",
-    "test":"node --test scripts/catalog.test.mjs scripts/unicode.test.cjs docs/tests/math.cjs docs/tests/atlas.cjs docs/tests/costs.cjs docs/tests/geek.cjs docs/tests/notation.cjs"
+    "test":"node --test scripts/catalog.test.mjs scripts/unicode.test.cjs docs/tests/math.cjs docs/tests/atlas.cjs docs/tests/costs.cjs docs/tests/geek.cjs docs/tests/notation.cjs docs/tests/languages.cjs docs/tests/lexicon.cjs"
   },
   "dependencies":{"tiktoken":"1.0.22"}
 }

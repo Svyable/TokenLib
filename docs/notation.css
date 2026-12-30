@@ -84,3 +84,25 @@ pre{white-space:pre-wrap}
 #decoded:empty{display:none}
 #bits input{padding:.25rem 0;accent-color:var(--green)}
 #bitResult{font-weight:650;color:var(--green);font-variant-numeric:tabular-nums}
+.labIndex{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:.3rem;margin:0 0 1rem}
+.labIndex a{display:inline-flex;align-items:center;padding:.5rem .8rem;min-height:44px;background:#edf1e9;color:var(--navy);border-radius:9px;font-size:.85rem}
+.labIndex a:hover{background:#d5eae2}
+.experiment,#replay{scroll-margin-top:1rem}
+.sample button.primary{color:white;background:var(--green)}
+.experiment textarea{font:1.1rem/1.45 var(--mono);resize:vertical}
+.experiment .sample{margin:.6rem 0}
+.experiment .paper{min-width:0;overflow-wrap:anywhere}
+.experiment .paper p,.experiment .paper ol{font-size:.88rem;margin:.55rem 0}
+.experiment .paper ol{max-height:16rem;overflow:auto;padding-left:2rem}
+.experiment .paper li{margin:.3rem 0}
+.experiment .paper code{white-space:pre-wrap;unicode-bidi:isolate}
+.experiment .paper strong,.summaryLine{color:var(--green);font-size:1.12rem}
+.chips{display:flex;flex-wrap:wrap;gap:.3rem;overflow:auto;max-height:11rem;padding:.25rem 0}
+.chips code,.chips button{padding:.28rem .5rem;background:#fff;border:1px solid var(--line);border-radius:6px;font:1rem/1.5 var(--mono)}
+.chips code.macro{background:#cce7df;border-color:#a1c7bb}
+.chips button[aria-pressed=true]{color:white;background:var(--navy)}
+#bpeDetail{max-height:32rem;overflow:auto}
+#bpeIds{font:1rem var(--mono);max-height:7rem;overflow:auto}
+#menuList{margin-bottom:1rem}
+#designResult{max-height:28rem;overflow:auto}
+@media(max-width:520px){.labIndex a{padding:.32rem .5rem;font-size:.78rem}}
