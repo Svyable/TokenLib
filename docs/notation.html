@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f5ee"><title>Notation Lab · TokenLib</title>
+<link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./atlas.css"><link rel="stylesheet" href="./notation.css">
+<script defer src="./unicode-data.js"></script><script defer src="./atlas-core.js"></script>
+<script defer src="./notation-data.js"></script><script defer src="./notation-core.js"></script><script defer src="./notation.js"></script>
+</head>
+<body>
+<a class="skip" href="#source">Skip to input</a>
+<header><a class="brand" href="./"><img src="./mark.svg" alt="">TokenLib <small>ATLAS</small></a>
+<nav><a href="./atlas.html">Character Atlas</a><a href="#scripts">Scripts</a><a href="#reference">Reference</a><a href="#proof">Proof</a></nav></header>
+<main>
+<div class="mast">
+  <div><div class="kicker">CHARACTER ATLAS &nbsp; / &nbsp; SOURCE &amp; SCOPE</div><h1>Notation <em>Lab</em></h1></div>
+  <p>Compare <code>x²</code>, <code>x^2</code> and <code>x^{2}</code>. Follow each spelling from Unicode characters to a token stream you can check in Lean.</p>
+</div>
+<noscript>Enable JavaScript to use the lab.</noscript>
+<section class="panel" id="editor">
+  <div class="line">
+    <label for="source">Source</label>
+    <div class="switch" role="group" aria-label="Tokenization mode">
+      <button id="plain" aria-pressed="false">Plain text</button><button id="latex" aria-pressed="true">LaTeX subset</button>
+    </div>
+  </div>
+  <textarea id="source" rows="2" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" dir="auto" aria-describedby="modeHint">\sum_{i=1}^{n} x_i²</textarea>
+  <div class="line">
+    <div id="examples" class="sample" role="group" aria-label="Load an example"></div>
+    <div class="sample"><button id="copy">Copy</button><button id="clear">Clear</button></div>
+  </div>
+  <p id="modeHint"></p>
+  <details id="palette">
+    <summary>Insert a symbol</summary>
+    <label>Keyboard<select id="layout"></select></label>
+    <div id="keyboard" class="sample"></div>
+  </details>
+  <p class="warning" role="alert" id="error"></p>
+</section>
+<section id="results" aria-label="Analysis">
+  <div id="meters">
+    <div><b id="lexCount">–</b><span>Source tokens</span></div>
+    <div><b id="pointCount">–</b><span>Code points</span></div>
+    <div><b id="clusterCount">–</b><span>Graphemes</span></div>
+    <div><b id="byteCount">–</b><span>UTF-8 bytes</span></div>
+    <div><b id="o200k_base">–</b><span>o200k_base</span></div>
+    <div><b id="cl100k_base">–</b><span>cl100k_base</span></div>
+  </div>
+  <div class="line" id="notes"><p class="muted" id="roundtrip" role="status"></p><p class="muted" id="countNote"></p></div>
+  <div id="diagnostics" role="status"></div>
+  <div class="catalogue" id="anatomy">
+    <section class="panel">
+      <div class="line"><h2>Source tokens</h2><button id="atlas">Inspect bytes &amp; IDs →</button></div>
+      <p>Choose a token to inspect its spelling and scope. Ranges start at zero and exclude the end offset.</p>
+      <div id="stream" role="group" aria-label="Source tokens in order"></div>
+      <div class="line pager" id="pages" hidden>
+        <button id="prev" aria-label="Previous tokens">←</button><span id="range"></span><button id="next" aria-label="Next tokens">→</button>
+      </div>
+      <div class="legend"><span class="command">Command</span><span class="sub">Subscript</span><span class="sup">Superscript</span><span class="syntax">Syntax</span><span class="other">Text</span></div>
+      <div class="line export"><button id="export" class="primary">Export certificate</button><a href="#proof">How to replay in Lean ↓</a></div>
+    </section>
+    <aside class="panel" id="detail" aria-label="Selected source token" aria-live="polite"></aside>
+  </div>
+</section>
+<details id="idPanel" class="panel">
+  <summary>TokenLib v1 · <span id="idCount"></span> · Decode IDs</summary>
+  <p>Each Unicode scalar keeps its decimal value. In LaTeX mode, 307 whole control words have their own IDs starting at 1114112. For example, <code>\alpha</code> gets one ID and <code>\alphax</code> falls back to seven. These IDs belong to TokenLib alone.</p>
+  <label for="idList">Decimal TokenLib IDs, separated by spaces or commas</label>
+  <textarea id="idList" rows="3" spellcheck="false" inputmode="text"></textarea>
+  <div class="sample"><button id="decodeIds">Decode</button><button id="copyIds">Copy IDs</button><button id="useDecoded" disabled>Load decoded text ↑</button></div>
+  <p id="idMessage" role="status"></p><pre id="decoded" dir="auto"></pre>
+</details>
+<section id="scripts" class="panel">
+  <div class="kicker">SCRIPT CONVERTER</div>
+  <h2>Above and below the line</h2>
+  <p>Convert a run of characters, then reverse it. Unsupported letters stop the entire conversion. Use the mathematical minus sign <code>−</code> in place of a hyphen.</p>
+  <div class="duo">
+    <div>
+      <div class="pair">
+        <label>Direction<select id="scriptDirection"><option value="raise">Baseline → script</option><option value="lower">Script → baseline</option></select></label>
+        <label>Position<select id="scriptLevel"><option value="sup">Superscript</option><option value="sub">Subscript</option></select></label>
+      </div>
+      <label for="scriptInput">Characters</label>
+      <input id="scriptInput" value="n+1" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false">
+      <div class="sample" id="scriptExamples"></div>
+    </div>
+    <div class="paper">
+      <div class="kicker">RESULT</div>
+      <output id="scriptResult" for="scriptInput scriptLevel scriptDirection"></output>
+      <p id="scriptWarning" class="warning" role="alert"></p>
+      <p id="scriptInfo"></p>
+      <div class="sample"><button id="reverse">Reverse</button><button id="copyScript">Copy</button><button id="insertScript">Insert in source ↑</button></div>
+      <div id="markup" hidden>
+        <p>LaTeX-style source with the same baseline characters</p>
+        <code id="marked"></code>
+        <div class="sample"><button id="copyMarked">Copy source</button><button id="insertMarked">Insert as LaTeX ↑</button></div>
+        <small>Font and engine support vary. No characters are substituted.</small>
+      </div>
+    </div>
+  </div>
+  <details><summary id="supported">Available mappings</summary><p>Tap to append a character to the converter. Modifier letters can also have phonetic uses. A compatibility tag alone cannot tell you what the writer meant.</p><div id="mappings"></div></details>
+  <details id="bits"><summary>What does flattening a script cost?</summary>
+    <p>Choose a row of twos. Each character can be ₂ or ². Flattening every one to 2 makes all the spellings indistinguishable. Lean proves that even with the baseline in hand, exact recovery needs one bit per character in the worst case.</p>
+    <label for="runLength">Run length · <output id="runSize" for="runLength"></output></label>
+    <input type="range" id="runLength" min="0" max="128" value="82">
+    <p id="bitResult" role="status"></p><a href="https://github.com/Svyable/TokenLib/blob/main/TokenLib/Semantics/ScriptCodec.lean">Read metadata_budget_iff ↗</a>
+  </details>
+</section>
+<section id="reference">
+  <div class="kicker">GEEK TO ME &nbsp; / &nbsp; NOTATION INDEX</div>
+  <h2>What can a symbol mean?</h2>
+  <p>Explore different uses, then insert a spelling at the cursor in your source. These readings depend on context.</p>
+  <div class="catalogue">
+    <div class="panel">
+      <div class="bar">
+        <label>Search<input type="search" id="search" placeholder="Try ∂, alpha, \sum or heat" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+        <label>Collection<select id="collection"><option value="">All notation</option><option>Greek</option><option>Latin</option><option>Symbol</option><option>Equation</option><option>Lean</option></select></label>
+      </div>
+      <div class="line pager">
+        <button id="previous" aria-label="Previous results">←</button><span id="refCount" role="status">Loading reference…</span><button id="more" aria-label="Next results">→</button>
+      </div>
+      <div id="matches" role="group" aria-label="Notation results"></div>
+    </div>
+    <aside id="context" class="panel" aria-live="polite" aria-label="Notation reference"></aside>
+  </div>
+</section>
+<section class="panel" id="proof">
+  <div class="kicker">VERIFICATION</div><h2>Replay the certificate</h2>
+  <p>Export the JSON file, then run these commands from a TokenLib checkout with the pinned Lean toolchain. Replace <code>file.json</code> with the path to your download.</p>
+  <pre><code>lake build TokenLib
+lake env lean --run checks/ReplayNotation.lean file.json</code></pre>
+  <p>Lean checks the spelling, lexical kinds, scalar and byte offsets, depth, script tags and TokenLib IDs against the source and mode in the file. Append the path to your original UTF-8 file to check those bytes independently. A successful replay does not authenticate the author or certify that an equation is valid.</p>
+  <p>The browser shows script scope and structural hints. It never runs TeX, expands macros or renders your input. Clipboard and textarea handling may change line endings before scanning. All input stays in this browser.</p>
+  <p>Graphemes use the Atlas Unicode 18.0 tables. Model counts use ordinary text in two pinned vocabularies, without chat wrappers. Model IDs, diagnostics, graphemes and editorial interpretations are outside the Lean check.</p>
+  <p><a href="https://github.com/Svyable/TokenLib/blob/main/TokenLib/Semantics/Notation.lean">Lean tokenizer ↗</a> · <a href="https://github.com/Svyable/TokenLib/blob/main/TokenLib/Semantics/NotationIds.lean">Numeric IDs ↗</a> · <a href="https://github.com/Svyable/TokenLib/blob/main/checks/ReplayNotation.lean">File checker ↗</a> · <a href="https://github.com/Svyable/TokenLib/blob/main/TokenLib/Semantics/ScriptCodec.lean">Script codec ↗</a> · <a href="./atlas.html#sources">Atlas sources</a> · <a id="geekSource" href="https://github.com/Svyable/geek-to-me">Geek to Me ↗</a> · <a href="./geek-LICENSE.txt">Reference license</a> · <a href="./propose.html">Propose notation →</a></p>
+</section>
+</main>
+<footer>TokenLib · Open semantic vocabulary <a href="./">Dictionary ↑</a><a class="liblib-link" href="https://svyable.github.io/LibLib/">Explore LibLib ↗</a></footer>
+<div id="toast" role="status"></div>
+</body></html>

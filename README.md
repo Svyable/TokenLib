@@ -12,6 +12,28 @@ Try `A👩‍🔬!` with a budget of six tokens per encoding. The longest whole-
 
 Compare up to 4,096 priced plans, recover multiple totals and export the two supporting tables. The browser uses exact integers. Its synthetic controls are separate from the Lean verification of the underlying theorems.
 
+## [Notation Lab](https://svyable.github.io/TokenLib/notation.html)
+
+Try `\alpha_i²`, switch between plain text and the LaTeX subset, then export a certificate. In LaTeX mode the four TokenLib v1 IDs are `1114132 95 105 178`. Decode them without the source. Compare the independent model counts and open Character Atlas to see which bytes those models actually group.
+
+| Source | TokenLib v1 IDs | What survives |
+|---|---|---|
+| `x²` | `120 178` | The encoded superscript |
+| `x^2` | `120 94 50` | The caret and a single argument |
+| `x^{2}` | `120 94 123 50 125` | Both braces as well |
+| `H₂O` | `72 8322 79` | The literal subscript |
+
+[Lean proves](TokenLib/Semantics/NotationIds.lean) that every scalar sequence round-trips and that a certificate passes exactly for the canonical trace and ID stream in its declared mode. Append the path to an independent UTF-8 file to check the source bytes too.
+
+```sh
+lake build TokenLib
+lake env lean --run checks/ReplayNotation.lean TokenLib-Notation.json
+```
+
+The reversible [script converter](TokenLib/Semantics/ScriptCodec.lean) covers 68 subscript and 300 superscript pairs. Flattening a run of n script characters can cost exactly n bits in the worst case, even when the baseline is known. Every one of the 2ⁿ choices of ₂ versus ² produces the same baseline. The proof gives a matching recovery procedure for every supported run.
+
+Browse 406 contextual [Geek to Me](https://github.com/Svyable/geek-to-me/tree/ad00a85e4a35d1ca4ab0ea082b631bfab72e70f5) records, seven keyboards, 29 equations with 134 annotated parts and ten Lean input hints. These readings are editorial. The tokenizer preserves spelling without evaluating TeX. [Format, proof scope and reproduction](design/notation-v1.md) · [Propose a notation](https://svyable.github.io/TokenLib/propose.html)
+
 ## Character Atlas
 
 Inspect aligns graphemes, Unicode scalars, UTF-8 bytes and two token streams in your browser. Export a JSON trace or compare keeping the original tokens with re-encoding a prefix. The inspector accepts up to 4,096 UTF-16 units. To compare re-encoded prefixes, use at most 100 graphemes and 500 UTF-16 units. Counts cover ordinary text without chat formatting or special-token interpretation.

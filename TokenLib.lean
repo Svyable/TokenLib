@@ -16,3 +16,5 @@ import TokenLib.Semantics.TokenExtension
 import TokenLib.Semantics.VocabularyCapacity
 import TokenLib.Semantics.NotationCodec
 import TokenLib.Semantics.RankedMerge
+import TokenLib.Semantics.ScriptCodec
+import TokenLib.Semantics.NotationBridge

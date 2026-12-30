@@ -71,6 +71,20 @@ function showText(s) {
   $('text').scrollIntoView({block:'center'});
 }
 for(const [label,s] of examples)$('samples').append(btn(label,()=>showText(s)));
+try {
+  const raw = sessionStorage.getItem('tokenlib.atlas.text');
+  sessionStorage.removeItem('tokenlib.atlas.text');
+  if(raw!==null){
+    $('text').value=safeText(raw);
+    verbatim=$('text').value===raw ? null : raw;
+  }
+} catch { /* The inspector still works without transfers between tools. */ }
+$('toNotation').onclick=()=>{
+  try {
+    sessionStorage.setItem('tokenlib.notation.text',safeText(verbatim??$('text').value));
+    location.href='./notation.html';
+  } catch (e) {tell(e.message);}
+};
 $('clearText').onclick=()=>{showText('');$('text').focus();};
 const scheduleInspect=delayed(()=>inspect());
 $('text').oninput=()=>{verbatim=null;inspectRev++;$('anatomy').hidden=true;scheduleInspect();};

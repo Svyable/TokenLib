@@ -16,4 +16,4 @@ The exact 10 bounded Geek to Me [Notation Lab](https://github.com/Svyable/geek-t
 
 No semantic interpretation, TeX macro expansion, variable binding, catcode changes, brace balancing, math-mode detection, grapheme segmentation, or model vocabulary is claimed. The same lexer operates on every scalar list, even broken surface syntax.
 
-Integration plan: optionally add this as a separate Character Atlas **notation source layer**, displaying tag, raw spelling, scalar start/end and UTF-8 start/end alongside (not replacing) Unicode scalar/byte/grapheme/LLM token rows. Keep advisory hint chips separate from identity and show unknown hints. Compare a future browser implementation against Lean fixtures before claiming parity. Existing Atlas and live maps remain unchanged.
+The [Notation Lab v1 format](notation-v1.md) extends this work with two explicit modes and a checked browser export. The [interoperability proofs](../TokenLib/Semantics/NotationBridge.lean) convert canonical streams by exact spelling. The LaTeX mode of the new scanner also collects comments, so token boundaries can differ.

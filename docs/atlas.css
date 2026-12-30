@@ -147,3 +147,4 @@ summary{color:var(--green);font-weight:650;cursor:pointer;padding:.8rem 0;min-he
  #mapList button{grid-template-columns:2.8rem 1fr auto}
  .tabs a{font-size:.92rem}
 }
+#toNotation{color:white}
