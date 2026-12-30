@@ -21,3 +21,4 @@ import TokenLib.Semantics.NotationBridge
 import TokenLib.Semantics.VerifiedBPE
 import TokenLib.Semantics.MathSpelling
 import TokenLib.Semantics.VocabularyDesign
+import TokenLib.Semantics.Recovery
