@@ -13,3 +13,5 @@ import TokenLibTest.ScalarAtlas
 import TokenLibTest.TokenBoundaries
 import TokenLibTest.TokenExtension
 import TokenLibTest.VocabularyCapacity
+import TokenLibTest.NotationCodec
+import TokenLibTest.RankedMerge
