@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f5ee"><title>Symbol Workshop · TokenLib</title>
+<link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./workshop.css">
+<script defer src="./unicode-data.js"></script><script defer src="./atlas-core.js"></script>
+<script defer src="./notation-data.js"></script><script defer src="./notation-core.js"></script>
+<script defer src="./languages.js"></script><script defer src="./portable-core.js"></script><script defer src="./workshop.js"></script>
+</head>
+<body>
+<a class="skip" href="#source">Skip to composer</a>
+<header><a class="brand" href="./"><img src="./mark.svg" alt="">TokenLib <small>CREATE</small></a>
+<nav><a href="./atlas.html">Character Atlas</a><a href="./notation.html">Notation Lab</a><a href="#custom">Private symbols</a><a href="#proof">Lean proof</a></nav></header>
+<main>
+<div class="intro">
+  <div><div class="kicker">TEXT &amp; TYPE &nbsp; / &nbsp; UNICODE 18.0</div><h1>Symbol <em>Workshop</em></h1></div>
+  <p>Build a string across scripts. See its exact bytes and token IDs, then carry it through a plain ASCII channel and back.</p>
+</div>
+<div class="desk">
+<div class="left">
+<section class="card">
+  <div class="row"><h2><label for="source">Compose</label></h2>
+    <div class="actions"><input id="loadFile" type="file" hidden><button class="ghost" id="openFile">Open UTF-8</button><button class="ghost" id="clear">Clear</button><button class="primary" id="copyText">Copy text</button></div></div>
+  <textarea id="source" rows="2" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" dir="auto" placeholder="Paste text or choose a character below.">π₂ + 👩🏽‍🔬</textarea>
+  <div id="samples" class="actions"></div>
+  <div id="sourceNotice" class="alert" role="status"></div>
+  <div class="row statrow"><strong id="stats"></strong><button class="ghost" id="inspect">View in Atlas ↗</button></div>
+  <div id="pieces" aria-label="Select a grapheme to inspect"></div>
+  <div id="facts" aria-live="polite"></div>
+</section>
+<section class="card" id="keys">
+  <div class="row"><h2>Character tray</h2><span class="mini">Tap to insert</span></div>
+  <div class="actions" id="families" aria-label="Character collections"></div>
+  <div id="filters" class="actions">
+    <select id="locale" aria-label="Locale" hidden></select>
+    <select id="group" aria-label="Exemplar set" hidden></select>
+    <input id="search" type="search" aria-label="Filter characters" placeholder="Name, character or U+ code" spellcheck="false">
+  </div>
+  <div id="tray" aria-label="Insert at the cursor"></div>
+  <div class="row"><span class="mini" id="count"></span>
+    <div class="actions"><button id="prev" aria-label="Previous characters">←</button><button id="next" aria-label="Next characters">→</button></div></div>
+  <p class="note" id="trayNote"></p>
+</section>
+</div>
+<div class="right">
+<section class="card ink">
+  <div class="row"><h2><label for="ascii">Printable ASCII</label></h2><span class="stamp" id="exact">Checking</span></div>
+  <textarea rows="3" id="ascii" autocapitalize="off" spellcheck="false" autocomplete="off" autocorrect="off" dir="ltr" aria-describedby="readHint"></textarea>
+  <div class="row"><span class="mini" id="length"></span><div class="actions">
+    <button id="decode">Decode</button><button id="copyAscii">Copy ASCII</button></div></div>
+  <div id="readError" class="alert" role="status"></div>
+  <p class="note" id="readHint">Edit this spelling and choose Decode to replace the source. A literal backslash doubles. Other escapes use <code>\u{HEX}</code> with short uppercase digits.</p>
+</section>
+<section class="card">
+  <div class="row"><h2>Token comparison</h2><span class="mini">Ordinary text</span></div>
+  <div id="ids" aria-live="polite">Loading local vocabularies…</div>
+  <p class="note">Counts include spaces and punctuation. Tap a vocabulary to see the IDs for each spelling. No chat formatting is added.</p>
+</section>
+<section class="card export">
+  <div class="row"><h2>Take it with you</h2></div>
+  <div class="actions"><button id="saveText">Save UTF-8</button><button id="saveCert">Lean certificate ↓</button></div>
+  <p class="note">Files keep the exact scalar order. <a href="#proof">Replay instructions ↓</a></p>
+</section>
+</div>
+</div>
+<section id="custom" class="card">
+  <div class="row"><div><div class="kicker">PRIVATE USE &nbsp; / &nbsp; 137,468 SLOTS</div>
+    <h2>Give a symbol a role</h2></div><a href="./atlas.html#studio">Sketch a glyph ↗</a></div>
+  <p>Assemble a message from literal text and private symbols. A slot is a shared convention. Its shape and meaning travel separately.</p>
+  <div class="twocol">
+    <div>
+      <label for="slot" class="mini">Private slot · zero-based</label>
+      <div class="actions"><input type="number" id="slot" value="82" min="0" max="137467" step="1"><strong id="slotCp"></strong></div>
+      <div class="actions"><button id="macro" class="primary">Add as symbol</button><button id="literal">Add as literal</button><button id="append">Add composer text</button></div>
+      <div id="message" aria-label="Message parts"></div>
+      <div class="row"><span class="mini" id="atomCount"></span><div class="actions"><button id="undo">Undo last</button><button id="reset">Clear</button></div></div>
+    </div>
+    <div>
+      <label for="packet" class="mini">Tagged ASCII · TokenLib v1</label>
+      <textarea id="packet" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" dir="ltr"></textarea>
+      <div class="actions"><button id="restore">Restore parts</button><button id="copyPacket">Copy tagged ASCII</button><button id="savePacket">Certificate ↓</button></div>
+      <div id="wireError" role="status" class="alert"></div>
+      <p class="note">Try the same slot both ways. In the tagged format a private literal has an extra backslash before ASCII conversion. A symbol uses the bare private character.</p>
+    </div>
+  </div>
+</section>
+<details id="proof" class="card">
+  <summary>What Lean verifies &amp; how to replay</summary>
+  <p>Each certificate pairs a numeric source with its printable spelling. The checker recomputes both directions. Plain text uses scalar values. Tagged messages use scalar or slot indices with explicit tags.</p>
+  <pre>lake build TokenLib
+lake env lean --run checks/ReplayPortable.lean file.json</pre>
+  <p>Run these commands from the <a href="https://github.com/Svyable/TokenLib">TokenLib checkout</a>. <a href="https://github.com/Svyable/TokenLib/blob/main/design/portable.md">Format and proof guide ↗</a></p>
+  <p>Lean proves exact recovery and unique spelling. The browser, clipboard, fonts, tokenizer data, character names and grapheme boundaries have separate checks. The browser limits each source to 4,096 UTF-16 units and each tagged message to 4,096 atoms. Open a UTF-8 file to preserve an initial BOM and original line endings. Pasting may change them. No Unicode normalization is applied.</p>
+  <p><a href="./notation.html#languages">Language coverage</a> · <a href="./atlas.html#sources">Unicode sources</a> · <a href="./languages-LICENSE.txt">Locale data</a> · <a href="./tiktoken-LICENSE.txt">Tokenizer license</a></p>
+</details>
+</main>
+<footer>TokenLib · Symbol Workshop <a href="./">Dictionary ↑</a><a class="liblib-link" href="https://svyable.github.io/LibLib/">Explore LibLib ↗</a></footer>
+<div id="toast" role="status"></div>
+</body></html>

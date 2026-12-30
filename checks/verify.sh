@@ -6,16 +6,19 @@ cd "$HERE"
 mapfile -t sources < <(find TokenLib TokenLibTest -type f -name '*.lean' | LC_ALL=C sort)
 audits=(checks/*Audit.lean)
 if grep -En '\b(sorry|admit|native_decide|sorryAx)\b|^[[:space:]]*axiom[[:space:]]' \
-    "${sources[@]}" TokenLib.lean TokenLibTest.lean "${audits[@]}" checks/ReplayNotation.lean checks/ReplayLexicon.lean; then exit 1; fi
+    "${sources[@]}" TokenLib.lean TokenLibTest.lean "${audits[@]}" checks/ReplayNotation.lean checks/ReplayLexicon.lean checks/ReplayPortable.lean; then exit 1; fi
 if [[ ! -f node_modules/tiktoken/package.json ]]; then
   npm ci --ignore-scripts --no-audit --no-fund
 fi
-node --test scripts/catalog.test.mjs docs/tests/notation.cjs
+node --test scripts/catalog.test.mjs docs/tests/notation.cjs docs/tests/portable.cjs
+node --check docs/workshop.js
 lake build TokenLib TokenLibTest
 cases="$(mktemp)"
 trap 'rm -f "$cases"' EXIT
 node checks/notation-cases.cjs "$cases"
 lake env lean -DwarningAsError=true --run checks/ReplayNotation.lean --test-batch "$cases"
+node checks/portable-cases.cjs "$cases"
+lake env lean -DwarningAsError=true --run checks/ReplayPortable.lean --test-batch "$cases"
 rm -f "$cases"
 trap - EXIT
 node checks/replay-lexicon.cjs --test
@@ -39,6 +42,7 @@ for group in groups:
     assert set(x.strip() for x in group.split(",")) <= {"propext","Classical.choice","Quot.sound"}, group
 print(f"Standard-only named audits: {expected}")
 PY
+lake env leanchecker --fresh --verbose TokenLib.Semantics.Portable
 for file in "${sources[@]}"; do
   module="${file%.lean}"
   lake env leanchecker --verbose "${module//\//.}"

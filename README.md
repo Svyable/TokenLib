@@ -4,6 +4,8 @@
 
 TokenLib is an open dictionary of reusable knowledge tokens. A semantic token is a stable identifier plus a precise meaning in a supplied context, not necessarily one ID in an existing LLM tokenizer. New identifiers should express testable concepts, not simply rename familiar words or claim mathematical priority.
 
+**[Symbol Workshop](https://svyable.github.io/TokenLib/workshop.html)** · Compose across writing systems, inspect the bytes behind a grapheme, compare token IDs and export a [Lean-checkable ASCII spelling](design/portable.md). Try `π` beside the seven characters `\u{3C0}`, then give slot 82 two different roles. The tagged format recovers exactly which occurrence was a private symbol and which was ordinary text.
+
 **Character Atlas** · [Inspect text](https://svyable.github.io/TokenLib/atlas.html#inspect) · [Explore Unicode and token IDs](https://svyable.github.io/TokenLib/atlas.html#browse) · [Compare token counts](https://svyable.github.io/TokenLib/atlas.html#map) · [Invent a symbol](https://svyable.github.io/TokenLib/atlas.html#studio)
 
 Try `A👩‍🔬!` with a budget of six tokens per encoding. The longest whole-grapheme prefix keeps `A👩‍🔬` in `o200k_base` and only `A` in `cl100k_base`. Raise the budget to nine and both can keep the scientist. [See the exact byte cuts](TokenLibTest/TokenBoundaries.lean).

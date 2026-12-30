@@ -13,7 +13,7 @@ import shutil
 import sys
 from playwright.sync_api import sync_playwright, expect
 
-PAGES = ['', 'contribute.html', 'query.html', 'atlas.html', 'notation.html']
+PAGES = ['', 'contribute.html', 'query.html', 'atlas.html', 'notation.html', 'workshop.html']
 
 def check_page(page, url, path, width):
     errors = []
@@ -199,6 +199,84 @@ def check_page(page, url, path, width):
         page.locator("#text").fill("SO₄²⁻")
         page.locator("#toNotation").click()
         expect(page.locator("#source")).to_have_value("SO₄²⁻")
+    elif path == "workshop.html":
+        def choose(name):
+            page.locator("#families").get_by_role("button", name=name, exact=True).click()
+
+        def download(selector):
+            with page.expect_download() as result:
+                page.locator(selector).click()
+            return result.value.path().read_bytes()
+
+        source, ascii_box = page.locator("#source"), page.locator("#ascii")
+        expect(page.locator("#stats")).to_have_text("6 graphemes · 9 scalars · 23 bytes")
+        expect(page.locator("#pieces button")).to_have_count(6)
+        page.locator("#pieces button").last.click()
+        expect(page.locator("#facts .fact")).to_have_count(4)
+        expect(page.locator("#facts")).to_contain_text("U+200D")
+        expect(page.locator("#ids details")).to_have_count(2, timeout=30000)
+        for model in ["o200k_base", "cl100k_base"]:
+            expect(page.locator("#ids")).to_contain_text(model)
+        page.locator("#ids summary").first.click()
+        expect(page.locator("#ids details[open] p").last).to_contain_text("ASCII · ")
+        original = "\ufeffA\r\nπ\u0000👩🏽‍🔬".encode()
+        page.locator("#loadFile").set_input_files({"name":"sample.txt", "mimeType":"text/plain", "buffer":original})
+        expect(ascii_box).to_have_value(r"\u{FEFF}A\u{D}\u{A}\u{3C0}\u{0}\u{1F469}\u{1F3FD}\u{200D}\u{1F52C}")
+        assert download("#saveText") == original
+        cert = json.loads(download("#saveCert"))
+        assert cert["mode"] == "text" and cert["ascii"] == ascii_box.input_value()
+        assert cert["atoms"] == [[0, ord(c)] for c in original.decode()]
+        ascii_box.fill(r"\u{D800}")
+        page.locator("#decode").click()
+        expect(page.locator("#readError")).to_contain_text("scalar")
+        expect(page.locator("#saveCert")).to_be_disabled()
+        ascii_box.fill(r"e\u{301}")
+        page.locator("#decode").click()
+        expect(source).to_have_value("e\u0301")
+        expect(page.locator("#pieces button")).to_have_count(1)
+        expect(page.locator("#saveCert")).to_be_enabled()
+        page.locator("#clear").click()
+        choose("ASCII")
+        expect(page.locator("#count")).to_contain_text("of 128")
+        page.locator("#tray button").first.click()
+        expect(ascii_box).to_have_value(r"\u{0}")
+        choose("U+ code")
+        page.locator("#search").fill("U+DFFF")
+        expect(page.locator("#count")).to_have_text("No matches")
+        page.locator("#search").fill("10FFFF")
+        page.locator("#tray button").first.click()
+        expect(ascii_box).to_have_value(r"\u{0}\u{10FFFF}")
+        choose("Sub & super")
+        expect(page.locator("#count")).to_contain_text("of 368")
+        choose("Emoji")
+        expect(page.locator("#count")).to_contain_text("of 3,972")
+        page.locator("#search").fill("👩🏽‍🔬")
+        page.locator("#tray button").first.click()
+        expect(page.locator("#pieces button")).to_have_count(3)
+        choose("Languages")
+        expect(page.locator("#locale option")).to_have_count(656)
+        page.locator("#search").fill("ñ")
+        page.locator("#tray button").first.click()
+        expect(ascii_box).to_have_value(r"\u{0}\u{10FFFF}\u{1F469}\u{1F3FD}\u{200D}\u{1F52C}\u{F1}")
+        choose("Unicode")
+        expect(page.locator("#count")).to_contain_text("of 172,808")
+        page.locator("#next").click()
+        expect(page.locator("#count")).to_contain_text("33–64")
+        page.locator("#search").fill("cherokee letter a")
+        expect(page.locator("#tray button").first).to_have_attribute("title", "CHEROKEE LETTER A · U+13A0", timeout=15000)
+        page.locator("#reset").click()
+        page.locator("#macro").click()
+        page.locator("#literal").click()
+        packet = page.locator("#packet")
+        expect(packet).to_have_value(r"\u{E052}\\\u{E052}")
+        page.locator("#restore").click()
+        expect(page.locator("#message span")).to_have_count(2)
+        tagged = json.loads(download("#savePacket"))
+        assert tagged["atoms"] == [[1, 82], [0, 0xe052]] and tagged["mode"] == "tagged"
+        packet.fill(r"\\x")
+        page.locator("#restore").click()
+        expect(page.locator("#wireError")).to_contain_text("escape")
+        expect(page.locator("#savePacket")).to_be_disabled()
     elif path == "query.html":
         expect(page.locator("#choice")).to_have_text("B")
         expect(page.locator("#radius")).to_have_text("±5")

@@ -309,6 +309,7 @@
       return Object.hasOwn(data.sequences,s) ? data.sequences[s] : [v>>4,v&15];
     };
   }
+  globalThis.languageIndex = index;
   globalThis.initLanguages = async (root,useText,traceText) => {
     root.textContent = 'Loading language and script indexes…';
     try {
