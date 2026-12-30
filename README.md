@@ -43,3 +43,13 @@ Supply inclusive integer bounds on each interaction coefficient of an ordered su
 For three copies of a symbol with a single unknown singleton coefficient in [0, 5] and all other coefficients zero, the extrema are 0 and 15. The optimal radius is 8. A total of 1 is impossible because the same key contributes three times.
 
 The prefix example supplies scalar boundaries explicitly. The robustness result concerns independent errors on coalition values, a different uncertainty model from coefficient bounds. No learned tokenizer, empirical weight or new dictionary ID is assumed. Run `bash checks/verify.sh` for the build, named axiom audits and independent module replays.
+
+## When does adaptive measurement help?
+
+[Decision trees and fixed plans](TokenLib/Semantics/Acquisition.lean) · [Two versus three queries](TokenLib/Semantics/Correlated.lean) · [Finite checker](TokenLibTest/Acquisition.lean)
+
+Consider a deterministic policy that reads individual interaction coefficients and estimates one or many positional totals. A restriction on the sequence of keys may encode costs, ordering or availability. Every coefficient varies independently inside a supplied closed integer interval. In this setting **adaptivity cannot improve worst-case error**.
+
+For a fixed query plan, sum all unread interval widths on each requested list, counting positional multiplicity. A tolerance of t integer units is feasible exactly when the resulting width is at most 2t on that list. One plan must pass for every requested list. The theorem `adaptive_iff_fixed` proves the same test necessary for *any* successful adaptive tree. Follow the tree on the lower endpoint table and raise all unread keys to their upper bounds. Those answers lead to the very same leaf, so the two totals must both fit. Conversely, the fixed plan followed by integer midpoint decoding attains the guarantee.
+
+**Dependence changes the answer.** A four-world example has a routing bit and one active payload. Reading the route and the selected payload recovers the total exactly. Every fixed plan needs three keys, even with an arbitrary decoder. This is a deterministic worst-case statement about exact coefficient queries. It does not cover noisy measurements, randomization or expected cost.

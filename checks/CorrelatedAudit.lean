@@ -1,0 +1,21 @@
+import TokenLibTest.Correlated
+#print axioms TokenLib.Correlated.World
+#print axioms TokenLib.Correlated.Sensor
+#print axioms TokenLib.Correlated.classify
+#print axioms TokenLib.Correlated.reading
+#print axioms TokenLib.Correlated.table
+#print axioms TokenLib.Correlated.total
+#print axioms TokenLib.Correlated.realized
+#print axioms TokenLib.Correlated.first
+#print axioms TokenLib.Correlated.next
+#print axioms TokenLib.Correlated.response
+#print axioms TokenLib.Correlated.adaptive_exact
+#print axioms TokenLib.Correlated.witnesses
+#print axioms TokenLib.Correlated.pair_fails
+#print axioms TokenLib.Correlated.fixed_collision
+#print axioms TokenLib.Correlated.fixed_lower_bound
+#print axioms TokenLib.Correlated.fixed_three_exact
+#print axioms TokenLibTest.Correlated.routed
+#print axioms TokenLibTest.Correlated.two_questions
+#print axioms TokenLibTest.Correlated.route_is_real
+#print axioms TokenLibTest.Correlated.no_rectangle
