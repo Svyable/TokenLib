@@ -1,3 +1,7 @@
 import TokenLibTest.Trilock
 import TokenLibTest.OrderInvariant
 import TokenLibTest.SetPositionalSeam
+import TokenLibTest.Sparse
+import TokenLibTest.Transport
+import TokenLibTest.PrefixBudget
+import TokenLibTest.Threshold

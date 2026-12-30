@@ -1,0 +1,24 @@
+import TokenLibTest.Sparse
+#print axioms TokenLib.Sparse.Table
+#print axioms TokenLib.Sparse.sum_add
+#print axioms TokenLib.Sparse.sum_neg
+#print axioms TokenLib.Sparse.sum_mono
+#print axioms TokenLib.Sparse.retain
+#print axioms TokenLib.Sparse.omitted
+#print axioms TokenLib.Sparse.split_table
+#print axioms TokenLib.Sparse.exact_error
+#print axioms TokenLib.Sparse.Compatible
+#print axioms TokenLib.Sparse.enclosure
+#print axioms TokenLib.Sparse.extremes
+#print axioms TokenLib.Sparse.guarantee_iff
+#print axioms TokenLib.Sparse.minimax
+#print axioms TokenLib.Sparse.guaranteed_iff
+#print axioms TokenLib.Sparse.possible_iff
+#print axioms TokenLib.Sparse.sparse_bound
+#print axioms TokenLibTest.Sparse.assembled
+#print axioms TokenLibTest.Sparse.lowOrder
+#print axioms TokenLibTest.Sparse.triple_blind_spot
+#print axioms TokenLibTest.Sparse.oneKey
+#print axioms TokenLibTest.Sparse.repeated_key
+#print axioms TokenLibTest.Sparse.repeated_key_minimax
+#print axioms TokenLibTest.Sparse.gap_inside_envelope

@@ -1,0 +1,21 @@
+import TokenLibTest.Transport
+#print axioms TokenLib.Transport.pull
+#print axioms TokenLib.Transport.finiteWeight_pull
+#print axioms TokenLib.Transport.transfer_iff
+#print axioms TokenLib.Transport.Lossless
+#print axioms TokenLib.Transport.lossless_iff_decoder
+#print axioms TokenLib.Transport.lossless_iff_contexts
+#print axioms TokenLib.Transport.lossless_iff_interactions
+#print axioms TokenLib.Transport.normalForm_map
+#print axioms TokenLib.Transport.supportWeight_pull
+#print axioms TokenLib.Transport.inverse_transport
+#print axioms TokenLib.Transport.relabel
+#print axioms TokenLib.Transport.check_relabel
+#print axioms TokenLibTest.Transport.coverage
+#print axioms TokenLibTest.Transport.client
+#print axioms TokenLibTest.Transport.distinct_client
+#print axioms TokenLibTest.Transport.collision_loses_minimality
+#print axioms TokenLibTest.Transport.hit
+#print axioms TokenLibTest.Transport.collision_changes_support
+#print axioms TokenLibTest.Transport.wantsBoth
+#print axioms TokenLibTest.Transport.singletons_insufficient

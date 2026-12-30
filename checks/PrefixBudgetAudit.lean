@@ -1,0 +1,26 @@
+import TokenLibTest.PrefixBudget
+#print axioms TokenLib.PrefixBudget.longest
+#print axioms TokenLib.PrefixBudget.longest_le_iff
+#print axioms TokenLib.PrefixBudget.candidate_le
+#print axioms TokenLib.PrefixBudget.positive_attained
+#print axioms TokenLib.PrefixBudget.longest_attained
+#print axioms TokenLib.PrefixBudget.longest_mono
+#print axioms TokenLib.PrefixBudget.longest_append
+#print axioms TokenLib.PrefixBudget.frontier
+#print axioms TokenLib.PrefixBudget.mem_frontier_iff
+#print axioms TokenLib.PrefixBudget.winner_mem_frontier
+#print axioms TokenLib.PrefixBudget.lossless_iff
+#print axioms TokenLib.PrefixBudget.longest_frontier
+#print axioms TokenLib.PrefixBudget.longest_compressed_append
+#print axioms TokenLib.PrefixBudget.Compression
+#print axioms TokenLib.PrefixBudget.losslessToken
+#print axioms TokenLibTest.PrefixBudget.cuts
+#print axioms TokenLibTest.PrefixBudget.cost
+#print axioms TokenLibTest.PrefixBudget.early_stop_fails
+#print axioms TokenLibTest.PrefixBudget.illegal_scalar_cut
+#print axioms TokenLibTest.PrefixBudget.exact_frontier
+#print axioms TokenLibTest.PrefixBudget.compressed
+#print axioms TokenLibTest.PrefixBudget.missingWinner
+#print axioms TokenLibTest.PrefixBudget.accepts_compression
+#print axioms TokenLibTest.PrefixBudget.all_budgets
+#print axioms TokenLibTest.PrefixBudget.rejects_missing_winner
