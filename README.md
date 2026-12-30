@@ -55,3 +55,13 @@ For a fixed query plan, sum all unread interval widths on each requested list, c
 **Dependence changes the answer.** A four-world example has a routing bit and one active payload. Reading the route and the selected payload recovers the total exactly. Every fixed plan needs three keys, even with an arbitrary decoder. This is a deterministic worst-case statement about exact coefficient queries. It does not cover noisy measurements, randomization or expected cost.
 
 [Multiplicity](TokenLib/Semantics/Multiplicity.lean) expresses the sum for a sparse table as a dot product of increasing subsequence counts with signed coefficients. Count embeddings by skipping a position or consuming it when the next key symbol matches. This permits a dynamic program without materializing every positional subset.
+
+## Sharp binary query separation
+
+[Uniform upper bound and attaining family](TokenLib/Semantics/BinaryQueries.lean) · [Three- and twenty-question controls](TokenLibTest/BinaryQueries.lean)
+
+Assume every coefficient reply is zero or one and every read costs one. Collecting both branches of a deterministic depth-d policy yields a fixed list of at most **2ᵈ − 1** keys that reproduces every output. This is sharp even for one total.
+
+For n = 2ᵈ − 1, a hidden cutoff m ranges from 0 to n. The singleton coefficient at index i is one exactly when i < m. Every other coefficient vanishes. The positional total on the n distinct indices is m. Binary search takes d adaptive queries. Any fixed list omitting index i cannot tell cutoffs i and i+1 apart. Reading all n singleton coefficients is necessary and sufficient, even when other keys can also be queried. The converse depth bound follows by applying the same obstruction to the flattened tree.
+
+At d = 20 this gives 20 versus 1,048,575 queries. This is an exact decision-tree bound on a correlated synthetic family. The construction uses ordinary binary search and a counting argument. It makes no experimental speed claim.
