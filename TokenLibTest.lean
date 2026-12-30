@@ -17,3 +17,6 @@ import TokenLibTest.NotationCodec
 import TokenLibTest.RankedMerge
 import TokenLibTest.ScriptCodec
 import TokenLibTest.Notation
+import TokenLibTest.VerifiedBPE
+import TokenLibTest.MathCompression
+import TokenLibTest.VocabularyDesign

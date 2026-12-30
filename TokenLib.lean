@@ -18,3 +18,6 @@ import TokenLib.Semantics.NotationCodec
 import TokenLib.Semantics.RankedMerge
 import TokenLib.Semantics.ScriptCodec
 import TokenLib.Semantics.NotationBridge
+import TokenLib.Semantics.VerifiedBPE
+import TokenLib.Semantics.MathSpelling
+import TokenLib.Semantics.VocabularyDesign

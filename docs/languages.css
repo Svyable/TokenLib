@@ -1,0 +1,23 @@
+/* SPDX-License-Identifier: 0BSD */
+#languages{scroll-margin-top:1rem}
+#languages .pair{align-items:end;gap:0 1rem}
+#languages .sample{margin-bottom:.85rem}
+#languages .langChoices{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.6rem;align-items:end;margin-bottom:.75rem}
+#languages .langChoices label{margin:0}
+#languages .langChoices button,#languages .langDetail .line button{min-width:44px}
+#languages .langDetail{border-radius:12px;background:#f0f4eb;padding:clamp(.7rem,2vw,1.25rem)}
+#languages .langDetail:empty{display:none}
+#languages .langDetail label{margin-top:0}
+#languages .langTiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(4rem,100%),1fr));gap:.4rem;margin:.65rem 0}
+#languages .langTiles button{font:1.3rem/1.25 system-ui,sans-serif;overflow-wrap:anywhere;unicode-bidi:isolate;padding:.4rem .15rem}
+#languages .langFocus{margin-top:1rem;border-top:1px solid var(--line);padding-top:.8rem}
+#languages .langFocus code{display:block;font-size:.82rem;white-space:pre-wrap;overflow-wrap:anywhere}
+#languages .langFocus p{margin:.3rem 0 .5rem}
+#languages .langDetail .line{font-size:.83rem;font-variant-numeric:tabular-nums}
+@media(max-width:520px){
+ #languages .langTiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #languages .langTiles button{font-size:1.08rem}
+ #languages .langChoices{gap:.3rem}
+}
+#languages .langTiles button[aria-pressed=true]{background:var(--navy);color:white;box-shadow:inset 0 -3px #b3df7e}
+#languages .langFocus button{font-size:.88rem;margin:.3rem .4rem 0 0}

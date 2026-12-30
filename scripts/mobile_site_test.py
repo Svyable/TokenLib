@@ -160,6 +160,39 @@ def check_page(page, url, path, width):
         page.locator("#search").fill("")
         expect(page.locator("#refCount")).to_contain_text("of 29")
         assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+        page.locator("#bpeDemo").click()
+        expect(page.locator("#bpeStatus")).to_contain_text("match tiktoken", timeout=30000)
+        expect(page.locator("#bpeDetail")).to_contain_text("Index 0")
+        page.locator("#bpeModel").select_option("cl100k_base")
+        expect(page.locator("#bpeIds")).to_contain_text("IDs")
+        expect(page.locator("#mathStatus")).to_contain_text("Same labels")
+        expect(page.locator("#mathCards")).to_contain_text("Rank 105")
+        expect(page.locator("#designResult")).to_contain_text("16 → 8")
+        for name, schema in [("Bpe","BPE"), ("Math","Math"), ("Invent","Invent")]:
+            with page.expect_download() as export:
+                page.locator("#save" + name).click()
+            packet = json.loads(export.value.path().read_text())
+            assert packet["schema"] == "TokenLib." + schema + ".1"
+            if name == "Bpe":
+                assert packet["models"]["o200k_base"][0]["moves"][0] == [0,3545]
+            if name == "Invent":
+                assert packet["dictionary"] == ["aaa","aba"] and packet["count"] == 8
+        page.locator("#mathExamples").get_by_text("Scope", exact=True).click()
+        expect(page.locator("#mathStatus")).to_contain_text("Different labels")
+        page.locator("#slots").select_option("1")
+        expect(page.locator("#designResult")).to_contain_text("16 → 11")
+        page.locator("#corpus").fill("a"*65)
+        expect(page.locator("#saveInvent")).to_be_disabled()
+        expect(page.locator("#langCosts")).to_be_visible()
+        page.locator("#langMode").select_option("tags")
+        page.locator("#langCoverage").select_option("missing")
+        expect(page.locator("#langStatus")).to_contain_text("647")
+        page.locator("#languages").get_by_text("Find dzs",exact=True).click()
+        page.locator("#langDetail").get_by_text("Load exact text ↑",exact=True).click()
+        expect(source).to_have_value("dzs")
+        expect(page.locator("#saveBpe")).to_be_disabled()
+        page.locator("#langDetail").get_by_text("Trace bytes ↑",exact=True).click()
+        expect(page.locator("#bpeStatus")).to_contain_text("match tiktoken")
         source.fill("H₂O")
         page.locator("#atlas").click()
         expect(page.locator("#text")).to_have_value("H₂O")

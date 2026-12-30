@@ -4,8 +4,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8f5ee"><title>Notation Lab · TokenLib</title>
 <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./atlas.css"><link rel="stylesheet" href="./notation.css">
+<link rel="stylesheet" href="./languages.css">
 <script defer src="./unicode-data.js"></script><script defer src="./atlas-core.js"></script>
-<script defer src="./notation-data.js"></script><script defer src="./notation-core.js"></script><script defer src="./notation.js"></script>
+<script defer src="./notation-data.js"></script><script defer src="./notation-core.js"></script>
+<script defer src="./lexicon-core.js"></script><script defer src="./design-invention.js"></script>
+<script defer src="./languages.js"></script><script defer src="./lexicon.js"></script><script defer src="./notation.js"></script>
 </head>
 <body>
 <a class="skip" href="#source">Skip to input</a>
@@ -16,6 +19,9 @@
   <div><div class="kicker">CHARACTER ATLAS &nbsp; / &nbsp; SOURCE &amp; SCOPE</div><h1>Notation <em>Lab</em></h1></div>
   <p>Compare <code>x²</code>, <code>x^2</code> and <code>x^{2}</code>. Follow each spelling from Unicode characters to a token stream you can check in Lean.</p>
 </div>
+<nav class="labIndex" aria-label="Lab experiments">
+  <a href="#editor">Source</a><a href="#bpe">Trace BPE</a><a href="#compression">Compress math</a><a href="#invention">Invent tokens</a><a href="#languages">Languages</a><a href="#proof">Lean replay</a>
+</nav>
 <noscript>Enable JavaScript to use the lab.</noscript>
 <section class="panel" id="editor">
   <div class="line">
@@ -70,6 +76,64 @@
   <div class="sample"><button id="decodeIds">Decode</button><button id="copyIds">Copy IDs</button><button id="useDecoded" disabled>Load decoded text ↑</button></div>
   <p id="idMessage" role="status"></p><pre id="decoded" dir="auto"></pre>
 </details>
+<section class="panel experiment" id="bpe">
+  <div class="kicker">01 &nbsp; / &nbsp; BYTE PAIR ENCODING</div>
+  <h2>Which bytes become one token?</h2>
+  <p>Trace the source above through two ordinary-text vocabularies. A whole segment may already have an ID. Otherwise, merge the adjacent bytes or pieces with the lowest rank, taking the leftmost tie. Stop when no pair qualifies.</p>
+  <div class="sample">
+    <button class="primary" id="runBpe">Trace source</button>
+    <button id="bpeDemo">Try a tie</button><button id="bpeScript">Try xᵢ²</button><a href="#source">Edit source ↑</a>
+  </div>
+  <p id="bpeStatus" role="status"></p>
+  <div id="bpeOutput" hidden>
+    <div class="duo">
+      <div>
+        <label>Vocabulary<select id="bpeModel"><option>o200k_base</option><option>cl100k_base</option></select></label>
+        <p id="bpeTotals"></p>
+        <div id="bpeSegments" class="sample chips" role="group" aria-label="Choose a segment"></div>
+        <p id="bpeIds"></p>
+      </div>
+      <div class="paper" id="bpeDetail" aria-live="polite"></div>
+    </div>
+  </div>
+  <p>Up to 512 UTF-8 bytes. The browser compares the final IDs with tiktoken. Lean checks the supplied segment boundaries cover the source, then verifies the merges, IDs and byte recovery. The regex that chooses boundaries is outside the proof.</p>
+  <div class="line export"><button disabled id="saveBpe">Export BPE trace</button><a href="#replay">Replay both vocabularies ↓</a></div>
+</section>
+<section class="panel experiment" id="compression">
+  <div class="kicker">02 &nbsp; / &nbsp; LOSSLESS SPELLING</div>
+  <h2>One label, several spellings</h2>
+  <p>Try a convention that groups 83 symbol families and 368 script pairs. The label holds the shared reading. A mixed-radix number records which spelling you used in each position. Recover both originals from their labels and numbers.</p>
+  <div class="sample" id="mathExamples"></div>
+  <div class="duo">
+    <label>Source A<textarea id="mathA" rows="2" dir="auto" autocapitalize="off" spellcheck="false">\alpha_i^{2}\leq \mathbb{R}</textarea></label>
+    <label>Source B<textarea id="mathB" rows="2" dir="auto" autocapitalize="off" spellcheck="false">αᵢ²≤ ℝ</textarea></label>
+  </div>
+  <p id="mathStatus" class="summaryLine" role="status"></p>
+  <div class="duo" id="mathCards"></div>
+  <p>Labels are compared in order, with boundaries intact. The bit count covers all independent spelling choices for the given labels. It excludes the labels and dictionary. This convention uses the LaTeX subset and assumes these readings are appropriate in your context. It cannot infer mathematical equality or phonetic intent.</p>
+  <details><summary>Inspect the spelling menus</summary><div id="menuList" class="chips"></div></details>
+  <div class="line export"><button id="saveMath">Export spelling pair</button><a href="#replay">Replay exact recovery ↓</a></div>
+</section>
+<section class="panel experiment" id="invention">
+  <div class="kicker">03 &nbsp; / &nbsp; VOCABULARY DESIGN</div>
+  <h2>Which new tokens earn a slot?</h2>
+  <p>Spend a fixed number of slots on reusable phrases. Each Unicode scalar or chosen phrase costs one symbol. A phrase stays within its row. Compare the best joint choice with keeping the best first pick.</p>
+  <div id="inventExamples" class="sample"></div>
+  <div class="duo">
+    <div>
+      <label>Corpus · one example per line<textarea id="corpus" rows="5" spellcheck="false" autocapitalize="off" dir="auto">aaaa
+aaab
+aaba
+abaa</textarea></label>
+      <label>New slots<select id="slots"><option>0</option><option>1</option><option selected>2</option><option>3</option></select></label>
+      <p id="designStatus" role="status"></p>
+    </div>
+    <div class="paper" id="designResult" aria-live="polite"></div>
+  </div>
+  <p>The search considers every distinct substring of at least two scalars. It minimizes symbols for these rows, excluding storage for the dictionary. Up to 12 rows, 64 scalars, 96 candidates and 4,000 dictionaries. No model vocabulary changes.</p>
+  <div class="line export"><button id="saveInvent">Export optimum</button><a href="#replay">Replay the search ↓</a></div>
+</section>
+<section class="panel" id="languages"></section>
 <section id="scripts" class="panel">
   <div class="kicker">SCRIPT CONVERTER</div>
   <h2>Above and below the line</h2>
@@ -131,7 +195,13 @@
 lake env lean --run checks/ReplayNotation.lean file.json</code></pre>
   <p>Lean checks the spelling, lexical kinds, scalar and byte offsets, depth, script tags and TokenLib IDs against the source and mode in the file. Append the path to your original UTF-8 file to check those bytes independently. A successful replay does not authenticate the author or certify that an equation is valid.</p>
   <p>The browser shows script scope and structural hints. It never runs TeX, expands macros or renders your input. Clipboard and textarea handling may change line endings before scanning. All input stays in this browser.</p>
-  <p>Graphemes use the Atlas Unicode 18.0 tables. Model counts use ordinary text in two pinned vocabularies, without chat wrappers. Model IDs, diagnostics, graphemes and editorial interpretations are outside the Lean check.</p>
+  <p>Graphemes use the Atlas Unicode 18.0 tables. Model counts use ordinary text in two pinned vocabularies, without chat wrappers. The source certificate excludes model IDs, diagnostics, graphemes and editorial interpretations. Use the BPE export to check model IDs separately.</p>
+  <h3 id="replay">BPE, spelling and vocabulary exports</h3>
+  <pre><code>npm ci --ignore-scripts
+lake build TokenLib
+node checks/replay-lexicon.cjs file.json</code></pre>
+  <p>For BPE, append an optional original UTF-8 file. The runner checks rank file digests and compares ordinary IDs with tiktoken. Lean checks the supplied rank tables, trace and byte recovery. For a spelling pair it checks the labels, counts, ranks and originals. For an invention it recomputes the winning dictionary and symbol count. The JSON includes your input. Keep it private if the input is sensitive.</p>
+  <p><a href="https://github.com/Svyable/TokenLib/blob/main/TokenLib/Semantics/VerifiedBPE.lean">Ranked merges ↗</a> · <a href="https://github.com/Svyable/TokenLib/blob/main/TokenLib/Semantics/MathCompression.lean">Spelling bounds ↗</a> · <a href="https://github.com/Svyable/TokenLib/blob/main/TokenLib/Semantics/VocabularyDesign.lean">Optimality ↗</a> · <a href="https://github.com/Svyable/TokenLib/blob/main/design/lexicon.md">Proof scope and examples ↗</a></p>
   <p><a href="https://github.com/Svyable/TokenLib/blob/main/TokenLib/Semantics/Notation.lean">Lean tokenizer ↗</a> · <a href="https://github.com/Svyable/TokenLib/blob/main/TokenLib/Semantics/NotationIds.lean">Numeric IDs ↗</a> · <a href="https://github.com/Svyable/TokenLib/blob/main/checks/ReplayNotation.lean">File checker ↗</a> · <a href="https://github.com/Svyable/TokenLib/blob/main/TokenLib/Semantics/ScriptCodec.lean">Script codec ↗</a> · <a href="./atlas.html#sources">Atlas sources</a> · <a id="geekSource" href="https://github.com/Svyable/geek-to-me">Geek to Me ↗</a> · <a href="./geek-LICENSE.txt">Reference license</a> · <a href="./propose.html">Propose notation →</a></p>
 </section>
 </main>

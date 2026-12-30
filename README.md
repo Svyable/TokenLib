@@ -34,6 +34,21 @@ The reversible [script converter](TokenLib/Semantics/ScriptCodec.lean) covers 68
 
 Browse 406 contextual [Geek to Me](https://github.com/Svyable/geek-to-me/tree/ad00a85e4a35d1ca4ab0ea082b631bfab72e70f5) records, seven keyboards, 29 equations with 134 annotated parts and ten Lean input hints. These readings are editorial. The tokenizer preserves spelling without evaluating TeX. [Format, proof scope and reproduction](design/notation-v1.md) · [Propose a notation](https://svyable.github.io/TokenLib/propose.html)
 
+### [Three experiments with Lean replay](design/lexicon.md)
+
+- [Trace BPE](https://svyable.github.io/TokenLib/notation.html#bpe) follows every ranked byte merge in two pinned vocabularies. Lean checks the complete rank tables and the trace under supplied segment boundaries. The runner cross-checks ordinary IDs with tiktoken.
+- [Compress math](https://svyable.github.io/TokenLib/notation.html#compression) recovers the exact spelling using 451 shared labels and a mixed-radix index. Lean proves the sharp number of states needed when all choices are independent.
+- [Invent tokens](https://svyable.github.io/TokenLib/notation.html#invention) finds a globally optimal dictionary for a bounded corpus and slot budget. One example drops from 16 to 8 symbols. Retaining the best first choice costs at least 9. Storage for the dictionary is excluded.
+- [Languages and scripts](https://svyable.github.io/TokenLib/notation.html#languages) distinguishes 7,924 registered language subtags, 656 exemplar locales and 177 Unicode script values. Filter any inventory by single-token coverage, then inspect its bytes. [Sources, limitations and gaps](design/languages.md)
+
+Export a trace, spelling pair or optimum, then run the matching file through the checker.
+
+```sh
+npm ci --ignore-scripts
+lake build TokenLib
+node checks/replay-lexicon.cjs file.json
+```
+
 ## Character Atlas
 
 Inspect aligns graphemes, Unicode scalars, UTF-8 bytes and two token streams in your browser. Export a JSON trace or compare keeping the original tokens with re-encoding a prefix. The inspector accepts up to 4,096 UTF-16 units. To compare re-encoded prefixes, use at most 100 graphemes and 500 UTF-16 units. Counts cover ordinary text without chat formatting or special-token interpretation.
