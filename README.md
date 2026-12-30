@@ -4,6 +4,10 @@
 
 TokenLib is an open dictionary of reusable knowledge tokens. A semantic token is a stable identifier plus a precise meaning in a supplied context, not necessarily one ID in an existing LLM tokenizer. New identifiers should express testable concepts, not simply rename familiar words or claim mathematical priority.
 
+[Open Query Lab](https://svyable.github.io/TokenLib/query.html) · [Explore the sharp binary separation](https://svyable.github.io/TokenLib/query.html#cutoff)
+
+Compare up to 4,096 priced plans, recover multiple totals and export the two supporting tables. The browser uses exact integers. Its synthetic controls are separate from the Lean verification of the underlying theorems.
+
 ## Four layers
 
 1. Lexical tokens: language grammar, identifiers, operators and syntax.

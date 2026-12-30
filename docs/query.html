@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Query Lab · TokenLib</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./query.css">
+  <script src="./query.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#editor">Skip to inputs</a>
+<header>
+  <a class="brand" href="./"><img src="./mark.svg" alt="">TokenLib <small>LAB 02</small></a>
+  <nav><a href="./#dictionary">Dictionary</a><a href="./#lab">Interaction lab</a><a href="#method">How it works</a><a href="./contribute.html">Contribute</a></nav>
+</header>
+<main>
+  <section class="intro">
+    <div class="kicker">Query Lab / Integer interactions</div>
+    <h1>Which key should you read?</h1>
+    <p>Each key has an unknown integer value. Pay once to learn it wherever it occurs. Find the smallest error you can guarantee across all target words.</p>
+    <p><a href="#cutoff">Try the hidden cutoff with yes-or-no replies ↓</a></p>
+    <div class="presets">
+      <button data-case="shared">Two targets</button>
+      <button data-case="priced">Unequal prices</button>
+      <button data-case="large">100 repeated letters</button>
+    </div>
+  </section>
+  <div class="lab">
+    <section class="lab-controls" id="editor" aria-label="Query inputs">
+      <div class="kicker">01 / Set the problem</div>
+      <div class="mainFields">
+        <label>Target words<input id="targets" spellcheck="false"></label>
+        <label>Budget<input id="budget" inputmode="numeric"></label>
+      </div>
+      <p>Separate up to six words with commas. Use A–Z or ∅ for the empty word. Order matters. Each key counts once per matching subsequence, including nonadjacent matches.</p>
+      <h3>Coefficient intervals</h3>
+      <p>Each coefficient can vary independently from Low to High. Unlisted coefficients are zero. Enter signed integer bounds and a price from 1 to 50. Reply is the example value revealed if you buy that key.</p>
+      <div id="rows"></div>
+      <button id="add">+ Add a key</button>
+      <p id="message" role="alert"></p>
+      <noscript>Enable JavaScript to solve a query plan in your browser.</noscript>
+    </section>
+    <div id="results" hidden>
+      <section class="lab-result" aria-label="Selected plan">
+        <div class="kicker">02 / Best worst-case error</div>
+        <div role="status" aria-atomic="true">
+          <strong id="radius"></strong>
+          <div id="choice"></div>
+          <p id="price"></p>
+        </div>
+        <div class="label">Target / Range after replies / Estimate</div>
+        <div id="outcomes"></div>
+        <p>Changing a reply can shift an estimate. The plan depends only on widths, prices and targets. Ties favor lower spend, then the earliest subset in row order.</p>
+      </section>
+      <section class="lab-controls trade">
+        <div class="kicker">03 / Cost and error</div>
+        <p>Choose any improvement to set its budget.</p>
+        <div id="frontier"></div>
+        <p>Bars show error relative to spending zero.</p>
+        <button id="savePlan">Save plan and endpoints · JSON</button>
+        <details>
+          <summary>Inspect repeated keys</summary>
+          <ul id="ledger"></ul>
+        </details>
+      </section>
+    </div>
+  </div>
+  <section class="cutoff" id="cutoff">
+    <div class="kicker">Binary queries / Correlated coefficients</div>
+    <h2>Find the hidden cutoff.</h2>
+    <p>Imagine a row of ones followed by zeros. Each query reads one position. How many ones are there? The cutoff sets the example replies. The search sees only those replies. Adjusting depth resets the cutoff to the middle.</p>
+    <div class="lab">
+      <div class="lab-controls">
+        <label>Adaptive depth · <output id="depthText" for="depth">20</output>
+          <input id="depth" type="range" min="1" max="60" value="20">
+        </label>
+        <label>Hidden cutoff <input id="hiddenCut" value="682351" inputmode="numeric"></label>
+        <div class="presets"><button id="firstCut">All zeros</button><button id="lastCut">All ones</button><button id="middleCut">Middle</button></div>
+        <p id="cutError" role="alert"></p>
+        <p>Indices start at zero. If a fixed plan skips index i, the cutoffs i and i + 1 give identical replies. With d adaptive questions, this example needs all 2ᵈ − 1 fixed reads. No binary decision tree of depth d requires more.</p>
+      </div>
+      <div id="cutResult" class="lab-result">
+        <div class="outputs" role="status">
+          <div><span>Adaptive reads</span><strong id="adaptive"></strong></div>
+          <div><span>Required fixed reads</span><strong id="fixed"></strong></div>
+        </div>
+        <p id="cutAnswer"></p>
+        <div class="label">Replies in search order</div>
+        <div id="bits" aria-hidden="true"></div>
+        <details><summary>Inspect each binary reply</summary><ol id="cutSteps"></ol></details>
+      </div>
+    </div>
+  </section>
+  <section id="method">
+    <div class="kicker">Behind the calculation</div>
+    <h2>One reply can count twice.</h2>
+    <div class="principles">
+      <article><h3>Count the copies</h3><p>In AA, the key A appears twice. A single unknown coefficient from 0 to 5 contributes a total from 0 to 10 in steps of two. The endpoints are attainable even when intermediate values are missing.</p></article>
+      <article><h3>Bound the miss</h3><p>Multiply each unread width by its number of copies and add. Half that sum rounded up gives the optimal integer error. The lab checks all subsets of up to 12 keys and takes the smallest affordable maximum across targets.</p></article>
+      <article><h3>Know the limit</h3><p>With independent intervals, a deterministic adaptive policy cannot beat that guarantee. Correlation can change it. If a routing bit identifies the only active payload, two adaptive queries can replace three fixed ones.</p></article>
+    </div>
+    <p>This browser implementation uses exact integers and synthetic inputs. The Lean sources specify the mathematics. Browser results are separate from kernel verification.</p>
+    <p class="proofLinks"><a href="https://github.com/Svyable/TokenLib/blob/72d410b1d115ad8ef9f327ff2d490a5cf5c39135/TokenLib/Semantics/Sparse.lean">Sparse bounds ↗</a>
+      <a href="https://github.com/Svyable/TokenLib/blob/0b1848eb1fefe8163f7c0fe4e11e893cb655813f/TokenLib/Semantics/Multiplicity.lean">Repeated keys ↗</a>
+      <a href="https://github.com/Svyable/TokenLib/blob/0b1848eb1fefe8163f7c0fe4e11e893cb655813f/TokenLib/Semantics/Acquisition.lean">Adaptive policies ↗</a>
+      <a href="https://github.com/Svyable/TokenLib/blob/0b1848eb1fefe8163f7c0fe4e11e893cb655813f/TokenLib/Semantics/Correlated.lean">Four worlds ↗</a>
+      <a href="https://github.com/Svyable/TokenLib/blob/f509968950f686c5b0980f99d878d3613a1166d9/TokenLib/Semantics/BinaryQueries.lean">Sharp binary gap ↗</a>
+      <a href="https://github.com/Svyable/TokenLib/actions/runs/52693506660/job/163075669692">Verification #6 ↗</a>
+      <a href="https://github.com/Svyable/TokenLib/actions/runs/52693734545/job/163076436467">Verification #7 ↗</a>
+      <a href="https://github.com/Svyable/TokenLib/actions/runs/52694700416/job/163079592623">Verification #8 ↗</a></p>
+  </section>
+</main>
+<footer>TokenLib · Open semantic vocabulary <a href="./">Return to dictionary ↑</a><a class="liblib-link" href="https://svyable.github.io/LibLib/">Explore LibLib ↗</a></footer>
+</body>
+</html>
