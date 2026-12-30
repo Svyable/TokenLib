@@ -15,6 +15,7 @@ const reference = require('./atlas-reference.json');
 const manifest = require('../data/tokenizers.json');
 require('../atlas-core.js');
 require('../unicode-data.js');
+require('../portable-core.js');
 const {safeText, scalar, points, spans, cut, privateSlot, overlay} = globalThis.Atlas;
 const db = globalThis.UnicodeData;
 const names = ['cl100k_base', 'o200k_base'];
@@ -185,4 +186,13 @@ test('65,280 binary stream and dictionary pairs agree with exhaustive segmentati
     });
   }
   assert.equal(cases, 65280);
+});
+
+test('portable spelling preserves every emoji entry and its component order', () => {
+  const {read, spell, pack, unpack} = globalThis.Portable;
+  assert.equal(db.emoji.length, 3972);
+  for (const {text} of db.emoji) {
+    assert.equal(read(spell(text)), text);
+    assert.deepEqual(unpack(pack([82, text, 82])), [82, text, 82]);
+  }
 });
