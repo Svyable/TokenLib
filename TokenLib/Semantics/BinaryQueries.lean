@@ -162,12 +162,12 @@ theorem search_exact (d a m : Nat) (hl : a ≤ m) (hu : m < a + 2^d) :
     · have hs : stair m [a + 2^d - 1] = 0 := by
         rw [stair, ite_eq_right (by omega)]
       simp [hs]
-      exact ⟨congrArg Nat.succ (ih a hl h).1, (ih a hl h).2⟩
+      exact ih a hl h
     · have hs : stair m [a + 2^d - 1] = 1 := by
         rw [stair, ite_eq_left (by omega)]
       have step := ih (a + 2^d) (by omega) (by omega)
       simp [hs]
-      exact ⟨congrArg Nat.succ step.1, step.2⟩
+      exact step
 
 /-- Any fixed list yielding the target from all admissible heights must
 contain each singleton. The decoder is completely unrestricted. -/
