@@ -9,3 +9,6 @@ import TokenLibTest.Acquisition
 import TokenLibTest.Correlated
 import TokenLibTest.Multiplicity
 import TokenLibTest.BinaryQueries
+import TokenLibTest.ScalarAtlas
+import TokenLibTest.TokenBoundaries
+import TokenLibTest.TokenExtension
