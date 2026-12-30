@@ -65,10 +65,6 @@ def Reliable (lo hi : Table α) (allowed : List (List α) → Prop)
       answers w p xs - tol xs ≤ positionalSum xs w ∧
       positionalSum xs w ≤ answers w p xs + tol xs
 
-variable [DecidableEq α]
-
-def seen (ks : List (List α)) (s : List α) : Bool := decide (s ∈ ks)
-
 /-- Read keys in a fixed order and supply a zero-filled table to a decoder. -/
 def survey : List (List α) → (Table α → Table α) → Policy α
   | [], decode => .done (decode (fun _ => 0))
@@ -80,6 +76,10 @@ theorem survey_trace (ks : List (List α)) (decode : Table α → Table α) (w :
   induction ks generalizing decode with
   | nil => rfl
   | cons k ks ih => rw [survey, traceKeys, ih]
+
+variable [DecidableEq α]
+
+def seen (ks : List (List α)) (s : List α) : Bool := decide (s ∈ ks)
 
 theorem survey_answers (ks : List (List α)) (decode : Table α → Table α) (w : Table α) :
     answers w (survey ks decode) = decode (retain (seen ks) w) := by
@@ -112,7 +112,9 @@ theorem width_eq (lo hi w : Table α) (ks : List (List α)) (xs : List α) :
   funext s
   by_cases h : s ∈ ks
   · simp [complete, omitted, seen, h]
-  · simp [complete, omitted, seen, h] <;> omega
+  · have hf : seen ks s = false := by simp [seen, h]
+    simp only [complete, ite_eq_right h, omitted, hf, Bool.false_eq_true, ite_false]
+    omega
 
 /-- Every successful adaptive policy gives a feasible fixed plan. Take its
 trace at the single lower-endpoint table, for every requested output at once. -/
@@ -132,7 +134,7 @@ theorem necessary {lo hi : Table α} {allowed : List (List α) → Prop}
     (indistinguishable lo (complete ks lo hi) p (by
       intro k hk
       unfold complete
-      rw [if_pos (show k ∈ ks from hk)])).1
+      rw [ite_eq_left (show k ∈ ks from hk)])).1
   refine ⟨(hp lo hlow).1, ?_⟩
   intro xs hx
   have ha := ((hp lo hlow).2 xs hx).1

@@ -137,10 +137,10 @@ theorem possible_iff {xs : List α} {lo hi : Table α}
 theorem sparse_bound (xs : List α) (keep : List α → Bool) (v r : Table α)
     (h : ∀ s, s.Sublist xs → keep s = false →
       -r s ≤ finiteWeight s v ∧ finiteWeight s v ≤ r s) :
-    let err := v xs - positionalSum xs (retain keep (fun s => finiteWeight s v))
-    let radius := positionalSum xs (omitted keep r)
-    -radius ≤ err ∧ err ≤ radius := by
-  dsimp only
+    -positionalSum xs (omitted keep r) ≤
+      v xs - positionalSum xs (retain keep (fun s => finiteWeight s v)) ∧
+    v xs - positionalSum xs (retain keep (fun s => finiteWeight s v)) ≤
+      positionalSum xs (omitted keep r) := by
   rw [exact_error, ← sum_neg]
   constructor
   · apply sum_mono
