@@ -3,8 +3,8 @@
   "version":"1.0.0",
   "private":true,
   "scripts":{
-    "build":"python3 scripts/build_unicode.py && node scripts/build_tokenizers.mjs",
-    "test":"node --test scripts/catalog.test.mjs scripts/unicode.test.cjs docs/tests/math.cjs docs/tests/atlas.cjs"
+    "build":"python3 scripts/build_unicode.py && node scripts/build_tokenizers.mjs && node scripts/build_costs.mjs",
+    "test":"node --test scripts/catalog.test.mjs scripts/unicode.test.cjs docs/tests/math.cjs docs/tests/atlas.cjs docs/tests/costs.cjs"
   },
   "dependencies":{"tiktoken":"1.0.22"}
 }

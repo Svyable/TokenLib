@@ -13,3 +13,4 @@ import TokenLib.Semantics.BinaryQueries
 import TokenLib.Semantics.ScalarAtlas
 import TokenLib.Semantics.TokenBoundaries
 import TokenLib.Semantics.TokenExtension
+import TokenLib.Semantics.VocabularyCapacity

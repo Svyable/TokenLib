@@ -4,7 +4,7 @@
 
 TokenLib is an open dictionary of reusable knowledge tokens. A semantic token is a stable identifier plus a precise meaning in a supplied context, not necessarily one ID in an existing LLM tokenizer. New identifiers should express testable concepts, not simply rename familiar words or claim mathematical priority.
 
-**Character Atlas** · [Inspect text](https://svyable.github.io/TokenLib/atlas.html#inspect) · [Explore Unicode and token IDs](https://svyable.github.io/TokenLib/atlas.html#browse) · [Invent a symbol](https://svyable.github.io/TokenLib/atlas.html#studio)
+**Character Atlas** · [Inspect text](https://svyable.github.io/TokenLib/atlas.html#inspect) · [Explore Unicode and token IDs](https://svyable.github.io/TokenLib/atlas.html#browse) · [Compare token counts](https://svyable.github.io/TokenLib/atlas.html#map) · [Invent a symbol](https://svyable.github.io/TokenLib/atlas.html#studio)
 
 Try `A👩‍🔬!` with a budget of six tokens per encoding. The longest whole-grapheme prefix keeps `A👩‍🔬` in `o200k_base` and only `A` in `cl100k_base`. Raise the budget to nine and both can keep the scientist. [See the exact byte cuts](TokenLibTest/TokenBoundaries.lean).
 
@@ -19,6 +19,12 @@ Inspect aligns graphemes, Unicode scalars, UTF-8 bytes and two token streams in 
 Explore searches Unicode 18.0, emoji sequences and both vocabularies. Invent lets you sketch a glyph, choose a private-use slot, export examples and simulate replacing an exact run of IDs with one tagged symbol. Savings count symbols only. The simulation leaves deployed vocabularies unchanged and says nothing about model comprehension.
 
 Lean proves [strict UTF-16 reads and the 137,468-slot bijection](TokenLib/Semantics/ScalarAtlas.lean), [optimal shared cuts for supplied byte streams](TokenLib/Semantics/TokenBoundaries.lean) and [shortest reversible macro encodings and lossless pruning](TokenLib/Semantics/TokenExtension.lean). The browser implementation, segmentation and vocabulary data have separate tests. [Build locally and check the data pins and licenses](CONTRIBUTING.md#character-atlas).
+
+### A complete scan of isolated inputs
+
+Of the 1,112,064 Unicode scalar values, **1,353** take exactly one token in both encodings, **3,911** only in `o200k_base`, and **3** only in `cl100k_base`. Those three are `₀`, `₁` and `⟩`. The scan includes unassigned positions. Of the 3,972 Unicode emoji entries including components, 25 take a single token in `o200k_base` and zero in `cl100k_base`. These are unweighted counts of distinct inputs. Frequency in real text and meaning require separate evidence.
+
+[Open the matrix](https://svyable.github.io/TokenLib/atlas.html#map) and tap any cell to inspect the exact strings. [VocabularyCapacity](TokenLib/Semantics/VocabularyCapacity.lean) proves that for a finite collection of distinct inputs with nonempty, reversible encodings, split inputs number at least the input count minus the available singleton IDs. Equality holds exactly when every available ID is attained as a singleton. Applying the bound to real tables depends on the separately tested inventory and encoding assumptions.
 
 ## Four layers
 
