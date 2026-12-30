@@ -8,3 +8,4 @@ import TokenLibTest.Threshold
 import TokenLibTest.Acquisition
 import TokenLibTest.Correlated
 import TokenLibTest.Multiplicity
+import TokenLibTest.BinaryQueries

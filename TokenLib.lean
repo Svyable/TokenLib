@@ -9,3 +9,4 @@ import TokenLib.Semantics.Threshold
 import TokenLib.Semantics.Acquisition
 import TokenLib.Semantics.Correlated
 import TokenLib.Semantics.Multiplicity
+import TokenLib.Semantics.BinaryQueries

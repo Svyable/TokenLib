@@ -1,0 +1,27 @@
+import TokenLibTest.BinaryQueries
+#print axioms TokenLib.BinaryQueries.Binary
+#print axioms TokenLib.BinaryQueries.flatten
+#print axioms TokenLib.BinaryQueries.flatten_size
+#print axioms TokenLib.BinaryQueries.covered
+#print axioms TokenLib.BinaryQueries.fixed_simulation
+#print axioms TokenLib.BinaryQueries.indices
+#print axioms TokenLib.BinaryQueries.occurrence
+#print axioms TokenLib.BinaryQueries.stair
+#print axioms TokenLib.BinaryQueries.binary_stair
+#print axioms TokenLib.BinaryQueries.adjacent
+#print axioms TokenLib.BinaryQueries.total_stair
+#print axioms TokenLib.BinaryQueries.search
+#print axioms TokenLib.BinaryQueries.search_exact
+#print axioms TokenLib.BinaryQueries.mandatory
+#print axioms TokenLib.BinaryQueries.enough_keys
+#print axioms TokenLib.BinaryQueries.fixed_lower
+#print axioms TokenLib.BinaryQueries.scan
+#print axioms TokenLib.BinaryQueries.scan_size
+#print axioms TokenLib.BinaryQueries.scan_sum
+#print axioms TokenLib.BinaryQueries.scan_exact
+#print axioms TokenLib.BinaryQueries.sharp
+#print axioms TokenLib.BinaryQueries.depth_lower
+#print axioms TokenLibTest.BinaryQueries.branches
+#print axioms TokenLibTest.BinaryQueries.adjacent_gap
+#print axioms TokenLibTest.BinaryQueries.million_heights
+#print axioms TokenLibTest.BinaryQueries.million_fixed
