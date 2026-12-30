@@ -115,8 +115,8 @@ theorem mixedScore_lower (projects : List α) (e : α → Int) (d : ρ → α �
   | nil => simp [mass, mixedScore]
   | cons p rest ih =>
     rcases p with ⟨r,w⟩
-    have he := hw (r,w) (by simp)
-    have hr := hb (r,w) (by simp)
+    have he : 0 ≤ w := hw (r,w) (by simp)
+    have hr : best ≤ dot projects e (d r) := hb (r,w) (by simp)
     have hp := Int.mul_le_mul_of_nonneg_left hr he
     have ht := ih
       (fun p hp => hw p (List.mem_cons_of_mem _ hp))
@@ -130,7 +130,7 @@ theorem mixedScore_lower (projects : List α) (e : α → Int) (d : ρ → α �
 def IsMinimum (rows : List ρ) (score : ρ → Int) (best : Int) : Prop :=
   (∃ r ∈ rows, score r = best) ∧ ∀ r ∈ rows, best ≤ score r
 
-theorem minimum_exists (rows : List ρ) (hne : rows ≠ []) (score : ρ → Int) :
+theorem minimum_exists {ρ : Type} (rows : List ρ) (hne : rows ≠ []) (score : ρ → Int) :
     ∃ best, IsMinimum rows score best := by
   obtain ⟨r, hr, hm⟩ := TokenLib.PoolingComplex.exists_max_row rows hne (fun r => -score r)
   refine ⟨score r, ⟨r, hr, rfl⟩, ?_⟩
@@ -147,13 +147,13 @@ theorem minimum_cons {rows : List ρ} {score : ρ → Int}
   have ⟨⟨t, ht, heq⟩, hl⟩ := h
   constructor
   · by_cases hbr : best ≤ score r
-    · exact ⟨t, List.mem_cons_of_mem _ ht, by rw [min_eq_left hbr, heq]⟩
-    · exact ⟨r, by simp, by rw [min_eq_right (by omega)]⟩
+    · exact ⟨t, List.mem_cons_of_mem _ ht, by rw [Int.min_eq_left hbr, heq]⟩
+    · exact ⟨r, by simp, by rw [Int.min_eq_right (by omega)]⟩
   · intro t ht
     rcases List.mem_cons.mp ht with ht | ht
     · subst t
-      exact min_le_right _ _
-    · exact le_trans (min_le_left _ _) (hl t ht)
+      exact Int.min_le_right _ _
+    · exact Int.le_trans (Int.min_le_left _ _) (hl t ht)
 
 /-- Scaled coordinatewise dominance by a nonnegative retained mixture gives
 the exact scalar bound for every nonnegative exposure.
@@ -194,9 +194,9 @@ theorem weighted_deletion_error_bound {rows : List ρ} {projects : List α}
   have he0 := dot_mono projects e (fun _ => 0) eps he heps
   rw [dot_zero] at he0
   by_cases hle : best ≤ dot projects e (d omitRow)
-  · rw [min_eq_left hle, Int.sub_self, Int.mul_zero]
+  · rw [Int.min_eq_left hle, Int.sub_self, Int.mul_zero]
     exact he0
-  · rw [min_eq_right (by omega), Int.mul_sub]
+  · rw [Int.min_eq_right (by omega), Int.mul_sub]
     omega
 
 /-- Uniform bound under a total exposure budget. A uniform scaled per-column
@@ -217,7 +217,7 @@ theorem weighted_deletion_uniform {rows : List ρ} {projects : List α}
   have hc : dot projects e (fun _ => eps) = eps * dot projects e (fun _ => 1) := by
     simpa only [Int.mul_one] using (dot_scale projects e (fun _ => 1) eps)
   rw [hc] at h
-  exact le_trans h (Int.mul_le_mul_of_nonneg_left hbudget heps)
+  exact Int.le_trans h (Int.mul_le_mul_of_nonneg_left hbudget heps)
 
 /-- For positive mass and zero error, deletion is exactly lossless for all
 nonnegative exposures. The same retained optimum is attained. -/
@@ -240,7 +240,7 @@ theorem weighted_deletion_exact {rows : List ρ} {projects : List α}
     · have hs : dot projects e (d omitRow) < best := by omega
       have hm := Int.mul_lt_mul_of_pos_left hs hpos
       omega
-  simpa only [min_eq_left hle] using
+  simpa only [Int.min_eq_left hle] using
     (minimum_cons hbest omitRow)
 
 /-- Two Boolean columns: both systems have exactly the same four unweighted
