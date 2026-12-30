@@ -1,0 +1,49 @@
+name: Verify held pooling complex
+on:
+  push:
+    branches: [research/pooling-complex-held]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install exact official Lean
+        run: |
+          set -euxo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.36.0
+          curl -fL --retry 2 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Warning-fatal native build and standard-only named audits
+        run: |
+          set -euxo pipefail
+          lean --version
+          mkdir -p .held-proof/TokenLib/Semantics
+          lean -DwarningAsError=true -o .held-proof/TokenLib/Semantics/PoolingComplex.olean TokenLib/Semantics/PoolingComplex.lean
+          export LEAN_PATH="$PWD/.held-proof"
+          python3 - <<'PY'
+          import re,pathlib
+          source=pathlib.Path("TokenLib/Semantics/PoolingComplex.lean").read_text()
+          names=re.findall(r'^theorem (\w+)',source,re.M)
+          assert len(names) == 32
+          pathlib.Path(".held-proof/Audit.lean").write_text("import TokenLib.Semantics.PoolingComplex\n"+"\n".join("#print axioms TokenLib.PoolingComplex."+n for n in names)+"\n")
+          PY
+          lean -DwarningAsError=true .held-proof/Audit.lean | tee .held-proof/audit.log
+          python3 - <<'PY'
+          import re,pathlib
+          lines=pathlib.Path(".held-proof/audit.log").read_text().splitlines()
+          assert len(lines) == 32,lines
+          allowed={"propext","Classical.choice","Quot.sound"}
+          for line in lines:
+              if "does not depend on any axioms" in line: continue
+              m=re.search(r"depends on axioms: \[(.*?)\]",line)
+              assert m and set(map(str.strip,m.group(1).split(","))) <= allowed,line
+          PY
+      - name: Fresh independent kernel replay
+        run: |
+          set -euxo pipefail
+          export LEAN_PATH="$PWD/.held-proof"
+          leanchecker --fresh TokenLib.Semantics.PoolingComplex
