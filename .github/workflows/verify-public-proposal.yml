@@ -1,0 +1,29 @@
+name: Verify public proposal desk
+on: push
+permissions:
+  contents: read
+jobs:
+  proposals:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact source and validation
+        run: |
+          test "$(git hash-object docs/propose.html)" = 5c83fabc6869170f3a135703142cae5a33bb84cf
+          test "$(git hash-object docs/propose.css)" = 8391a8be6af3bf62c8e7ee669aac751186a7027c
+          test "$(git hash-object docs/propose.mjs)" = 2f017421d6cfa2f63c71d3a150b8ea5358a430f1
+          test "$(git hash-object docs/proposal-core.mjs)" = 5d7f0d5d963344c0f3627d7ceee1c7c4497c5e33
+          test "$(git hash-object docs/contribute.html)" = f8a4b116ff2c1bcf153dc965a6c784421ddb67b5
+          test "$(git hash-object scripts/proposal.test.mjs)" = b034079abec27caeb21a9d0a503434e3e4b8f7be
+          test "$(git hash-object docs/tests/proposal-browser.mjs)" = a1eb292d5cc9a38a79fdb027810826b3cc566d12
+          node --test scripts/proposal.test.mjs
+          node --check docs/propose.mjs
+      - name: Test offline proposal flow
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+          python -m http.server 4173 --directory docs >/tmp/proposal-desk.log 2>&1 &
+          node docs/tests/proposal-browser.mjs
