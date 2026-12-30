@@ -45,6 +45,7 @@ theorem indistinguishable (w u : Table α) (p : Policy α)
     have hk : w k = u k := h k List.mem_cons_self
     have step := ih (w k) (fun s hs => h s (List.mem_cons_of_mem k hs))
     simp only [answers, traceKeys, ← hk, step.1, step.2]
+    exact ⟨trivial, trivial⟩
 
 def Box (lo hi w : Table α) : Prop :=
   ∀ s, lo s ≤ w s ∧ w s ≤ hi s
@@ -65,6 +66,8 @@ def Reliable (lo hi : Table α) (allowed : List (List α) → Prop)
       answers w p xs - tol xs ≤ positionalSum xs w ∧
       positionalSum xs w ≤ answers w p xs + tol xs
 
+variable [DecidableEq α]
+
 /-- Read keys in a fixed order and supply a zero-filled table to a decoder. -/
 def survey : List (List α) → (Table α → Table α) → Policy α
   | [], decode => .done (decode (fun _ => 0))
@@ -77,15 +80,16 @@ theorem survey_trace (ks : List (List α)) (decode : Table α → Table α) (w :
   | nil => rfl
   | cons k ks ih => rw [survey, traceKeys, ih]
 
-variable [DecidableEq α]
-
 def seen (ks : List (List α)) (s : List α) : Bool := decide (s ∈ ks)
 
 theorem survey_answers (ks : List (List α)) (decode : Table α → Table α) (w : Table α) :
     answers w (survey ks decode) = decode (retain (seen ks) w) := by
   induction ks generalizing decode with
   | nil =>
-    simp [survey, answers, retain, seen]
+    rw [survey, answers]
+    apply congrArg decode
+    funext s
+    simp [retain, seen]
   | cons k ks ih =>
     rw [survey, answers, ih]
     apply congrArg decode
