@@ -1,0 +1,304 @@
+{
+  "schema": "https://svyable.github.io/TokenLib/symbol-candidates-v1-batch2/candidates.json",
+  "version": "1.0.0",
+  "as_of": "2026-12-30",
+  "status": "unallocated-proposal-cohort",
+  "cohort": 2,
+  "quality_ledger": {
+    "target": 100,
+    "first_review_gate": 50,
+    "prior_cohort": 5,
+    "this_cohort": 5,
+    "cumulative_distinct_candidate_proposals": 10,
+    "official_assignments": 0,
+    "excluded": "Symbols #001 is a separate lane; not counted until handoff and semantic deduplication."
+  },
+  "charter": [
+    "Mathematical provenance precedes notation; no mathematical priority claim.",
+    "These stable proposal identifiers are not font slots, Unicode assignments, or token IDs in TokenLib or an external model.",
+    "Before any private-use allocation: check collisions against Svyable Symbols #001 and the current font manifest; preserve distinct semantics and versioned font mappings; test orthographic noncollision; require native exact-head proof and a diagnostic dataset with a passing and falsifying case.",
+    "A public Unicode or model-token proposal is a separate external process. No codepoint, tokenizer ID or universal rendering claim is made here.",
+    "A nonempty cohort is not an endorsement for all use cases; labels are proposals and can be revised or rejected."
+  ],
+  "candidates": [
+    {
+      "id": "svyable.symbol.candidate.v1.shortfall-utility-gap",
+      "name": "Normalized shortfall utility gap",
+      "status": "proposal",
+      "unicode_codepoint": null,
+      "tokenizer_id": null,
+      "aliases": {
+        "ascii": "shortfall_utility_gap(d,x,e,y)",
+        "tex": "\\operatorname{sugap}(d,x;e,y)"
+      },
+      "meaning": "max_t [E_e (t−y)₊−E_d (t−x)₊]₊",
+      "inputs": [
+        "Two finite payoff laws (d,x),(e,y)"
+      ],
+      "output": "nonnegative real",
+      "hypotheses": [
+        "Utilities increasing, concave and globally 1-Lipschitz",
+        "The gap is oriented; the maximum is attained at a first-law payoff"
+      ],
+      "example": {
+        "description": "Sure payoff 1 versus equal probabilities of 0 and 2: utility gap 1/2, attained by u(z)=−max(1−z,0).",
+        "computed": "1/2",
+        "parameters": {
+          "sure": 1,
+          "lottery": [
+            0,
+            2
+          ]
+        }
+      },
+      "falsifier": {
+        "description": "With sure 1 versus sure 0, the certified gap is 1; increasing concave u(z)=2z gives 2, so removing the Lipschitz bound fails."
+      },
+      "evidence": {
+        "pull_request": "https://github.com/matheconlib/matheconlib/pull/2029",
+        "head": "30f0a98f1226524d5092812128923c2cdc52ca90",
+        "state": "upstream-draft",
+        "source": "https://github.com/Svyable/matheconlib/blob/30f0a98f1226524d5092812128923c2cdc52ca90/MathEconLib/Probability/FinDist/ShortfallUtility.lean",
+        "declarations": [
+          "MathEconLib.Probability.FinDist.shortfallSlack_isGreatest",
+          "MathEconLib.Probability.FinDist.shortfall_knots_iff_utility_gap"
+        ],
+        "prior_receipt": "https://github.com/Svyable/matheconlib/actions/runs/52224973033",
+        "current_verification": "Prior native proof receipt linked; current upstream CI success (52793872099).",
+        "current_receipt": "https://github.com/matheconlib/matheconlib/actions/runs/52793872099",
+        "credit": "Jingyuan Li’s payoff-knot observation #771 and merged #1704."
+      },
+      "sketch": "shortfall-utility-gap.svg",
+      "sketch_description": "A hinge above two payoff points; the ordinate measures utility advantage."
+    },
+    {
+      "id": "svyable.symbol.candidate.v1.rectangular-noise-radius",
+      "name": "Rectangular noise radius",
+      "status": "proposal",
+      "unicode_codepoint": null,
+      "tokenizer_id": null,
+      "aliases": {
+        "ascii": "rectangular_noise_radius(c,eps)",
+        "tex": "\\operatorname{rnoise}(c;\\epsilon)"
+      },
+      "meaning": "Σⱼ |cⱼ| εⱼ",
+      "inputs": [
+        "Finite real interpolation coefficients c",
+        "Nonnegative coordinate allowances ε"
+      ],
+      "output": "nonnegative real",
+      "hypotheses": [
+        "Simultaneous rectangular deterministic error budget |eⱼ|≤εⱼ",
+        "Each coordinate may independently take either sign; not a stochastic independence assumption",
+        "Weighted max-det basis gives a related uniform rank-times-tolerance bound (requires strictly positive allowances and a nonsingular subfamily)"
+      ],
+      "example": {
+        "description": "c=(2,−3), ε=(1/2,1/3): bound 2, attained by e=(1/2,−1/3).",
+        "computed": "2",
+        "parameters": {
+          "c": [
+            2,
+            -3
+          ],
+          "eps": [
+            "1/2",
+            "1/3"
+          ],
+          "errors": [
+            "1/2",
+            "-1/3"
+          ]
+        }
+      },
+      "falsifier": {
+        "description": "Coupled errors e₁=e₂ with c=(1,−1), ε=(1,1) have true maximum zero, not 2. Rectangular attainability cannot be applied to an arbitrary coupled uncertainty set."
+      },
+      "evidence": {
+        "pull_request": "https://github.com/matheconlib/matheconlib/pull/2030",
+        "head": "c5e127e1125533c0ac707245551c0612355aed95",
+        "state": "upstream-draft",
+        "source": "https://github.com/Svyable/matheconlib/blob/c5e127e1125533c0ac707245551c0612355aed95/MathEconLib/ForMathlib/MeasurementBasis.lean",
+        "declarations": [
+          "MathEconLib.MeasurementBasis.noise_bound",
+          "MathEconLib.MeasurementBasis.noise_attains",
+          "MathEconLib.MeasurementBasis.weighted_prediction_bound"
+        ],
+        "prior_receipt": "https://github.com/Svyable/matheconlib/actions/runs/52785030314",
+        "current_verification": "Prior native proof receipt linked; current upstream CI success (52795015576).",
+        "current_receipt": "https://github.com/matheconlib/matheconlib/actions/runs/52795015576",
+        "credit": "Anonymous GLn contributors’ determinant-basis mechanism and classical barycentric spanners; see #2030 source."
+      },
+      "sketch": "rectangular-noise-radius.svg",
+      "sketch_description": "Two signed gauges lead to one enclosing radius."
+    },
+    {
+      "id": "svyable.symbol.candidate.v1.stationary-reward-ceiling",
+      "name": "Stationary reward variance ceiling",
+      "status": "proposal",
+      "unicode_codepoint": null,
+      "tokenizer_id": null,
+      "aliases": {
+        "ascii": "stationary_reward_ceiling(mu,g)",
+        "tex": "\\operatorname{srceil}(\\mu,g)"
+      },
+      "meaning": "((2−g)/g) · max_S μ(S)(1−μ(S))",
+      "inputs": [
+        "Finite full-support stationary law μ",
+        "Positive feasible Poincaré gap g"
+      ],
+      "output": "nonnegative real per-period asymptotic variance",
+      "hypotheses": [
+        "Rewards in [0,1]",
+        "g(1−μ(i))≤1 for every state; not arbitrary g",
+        "Stationarity; no reversibility required; not every finite horizon for g>1"
+      ],
+      "example": {
+        "description": "Uniform three-state μ at gap 1/2 gives splitVariance=2/9 and long-run maximum 2/3.",
+        "computed": "2/3",
+        "parameters": {
+          "mass": [
+            "1/3",
+            "1/3",
+            "1/3"
+          ],
+          "gap": "1/2"
+        }
+      },
+      "falsifier": {
+        "description": "Uniform three-state μ and gap 2 fails feasibility, since 2(1−1/3)=4/3>1. Do not apply the attaining formula."
+      },
+      "evidence": {
+        "pull_request": "https://github.com/matheconlib/matheconlib/pull/2032",
+        "head": "a1d1b38351d25a438abd481411b31a1a2c0b6c49",
+        "state": "upstream-draft",
+        "source": "https://github.com/Svyable/matheconlib/blob/a1d1b38351d25a438abd481411b31a1a2c0b6c49/MathEconLib/Probability/FinDist/WorstRewardVariance.lean",
+        "declarations": [
+          "MathEconLib.Probability.FinDist.isGreatest_longRunVariance",
+          "MathEconLib.Probability.FinDist.exists_hasGap_iff"
+        ],
+        "prior_receipt": "https://github.com/Svyable/matheconlib/actions/runs/52583851453",
+        "current_verification": "Prior native proof receipt linked; current upstream CI success (52794323613).",
+        "current_receipt": "https://github.com/matheconlib/matheconlib/actions/runs/52794323613",
+        "credit": "León–Perron, Huang–Mao and Jiang–Sun–Fan, as credited in source."
+      },
+      "sketch": "stationary-reward-ceiling.svg",
+      "sketch_description": "A repeating chain of three nodes capped by a variance ceiling."
+    },
+    {
+      "id": "svyable.symbol.candidate.v1.supported-unit-price-set",
+      "name": "Supported unit price set",
+      "status": "proposal",
+      "unicode_codepoint": null,
+      "tokenizer_id": null,
+      "aliases": {
+        "ascii": "supported_unit_prices(bid,ask)",
+        "tex": "\\operatorname{supprice}(b,a)"
+      },
+      "meaning": "{p∈ℝ : b≤p≤a} when b≤a",
+      "inputs": [
+        "Simultaneously executable proportional bid b and ask a on real net trades"
+      ],
+      "output": "closed real interval",
+      "hypotheses": [
+        "Additive normalized valuations respecting every transaction bound",
+        "Proportional net-trade bid/ask case; no positivity or continuity of general valuations asserted"
+      ],
+      "example": {
+        "description": "Bid 3, ask 5 admits exactly prices in [3,5]; e.g. unit price 4.",
+        "computed": [
+          3,
+          5
+        ],
+        "parameters": {
+          "bid": 3,
+          "ask": 5,
+          "price": 4
+        }
+      },
+      "falsifier": {
+        "description": "Crossed bid 5 and ask 3 imply a negative round-trip cost −2 and no respecting valuation; no ordinary support interval exists."
+      },
+      "evidence": {
+        "pull_request": "https://github.com/matheconlib/matheconlib/pull/2037",
+        "head": "ab5f1fd762e7d7d6ef2104150e20a5d88c1e871a",
+        "state": "upstream-draft",
+        "source": "https://github.com/Svyable/matheconlib/blob/ab5f1fd762e7d7d6ef2104150e20a5d88c1e871a/MathEconLibExamples/AssetPricing/AdditiveTradePrices.lean",
+        "declarations": [
+          "MathEconLib.AdditiveTradePrices.unitPrice_iff",
+          "MathEconLib.AdditiveTradePrices.crossedQuotes_noPrice"
+        ],
+        "prior_receipt": "https://github.com/Svyable/matheconlib/actions/runs/52539866235",
+        "current_verification": "Prior native proof receipt linked; current upstream CI in_progress (52804339185).",
+        "current_receipt": "https://github.com/matheconlib/matheconlib/actions/runs/52804339185",
+        "credit": "Anonymous GLn contributors’ Markov–Kakutani adaptation and classical argument; see #2037."
+      },
+      "sketch": "supported-unit-price-set.svg",
+      "sketch_description": "Two opposed quote arrows bound one central admissible price."
+    },
+    {
+      "id": "svyable.symbol.candidate.v1.quadratic-moment-ambiguity",
+      "name": "Quadratic moment loss ambiguity cap",
+      "status": "proposal",
+      "unicode_codepoint": null,
+      "tokenizer_id": null,
+      "aliases": {
+        "ascii": "quadratic_moment_ambiguity_cap(M)",
+        "tex": "\\operatorname{qmac}(M)"
+      },
+      "meaning": "M/4",
+      "inputs": [
+        "Nonnegative finite spectral energy ledgers w,v; common spectral mass M",
+        "Common first and second moments",
+        "Each eigenvalue is 0 or belongs to [1/2,3/2]"
+      ],
+      "output": "nonnegative upper bound on absolute loss gap",
+      "hypotheses": [
+        "Same spectral locations and mass/moments; loss excludes the zero mode",
+        "Not an eigendecomposition algorithm or unique loss claim; bound is universally sharp"
+      ],
+      "example": {
+        "description": "Spectrum (0,1/2,1,3/2); ledgers (0,3/4,0,1/4) and (1/4,0,3/4,0): mass 1, first/second moments 3/4, losses 1 and 3/4; gap 1/4.",
+        "computed": "1/4",
+        "parameters": {
+          "spectrum": [
+            "0",
+            "1/2",
+            "1",
+            "3/2"
+          ],
+          "w": [
+            "0",
+            "3/4",
+            "0",
+            "1/4"
+          ],
+          "v": [
+            "1/4",
+            "0",
+            "3/4",
+            "0"
+          ]
+        }
+      },
+      "falsifier": {
+        "description": "The same sharp pair falsifies exact loss identification from the first two moments; equal moments do not imply equal losses."
+      },
+      "evidence": {
+        "pull_request": "https://github.com/matheconlib/matheconlib/pull/2039",
+        "head": "f96e0ddfe96c2410a30335ded61c67a948d00aad",
+        "state": "upstream-draft",
+        "source": "https://github.com/Svyable/matheconlib/blob/f96e0ddfe96c2410a30335ded61c67a948d00aad/MathEconLib/Econometrics/Identification/SpectralMomentLoss.lean",
+        "declarations": [
+          "MathEconLib.Identification.same_quadratic_moments_loss_gap_le",
+          "MathEconLib.Identification.quadratic_moment_loss_interval"
+        ],
+        "prior_receipt": "https://github.com/Svyable/matheconlib/actions/runs/52023797616",
+        "current_verification": "Prior native proof receipt linked; current upstream CI in_progress (52804475478).",
+        "current_receipt": "https://github.com/matheconlib/matheconlib/actions/runs/52804475478",
+        "credit": "Zhongpai Gao, arXiv:2612.37997v1, §§13.2–13.4, as credited in #2039."
+      },
+      "sketch": "quadratic-moment-ambiguity.svg",
+      "sketch_description": "Two aligned spectral ledgers with a visibly different zero-mode mass."
+    }
+  ]
+}
