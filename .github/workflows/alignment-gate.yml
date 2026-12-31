@@ -25,7 +25,6 @@ jobs:
           lean --version
           lake update
           python3 -c 'import json; assert not json.load(open("lake-manifest.json"))["packages"]'
-          leanchecker --help
       - name: Exact source build and warning-fatal replay inputs
         run: |
           set -euo pipefail
