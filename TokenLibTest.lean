@@ -20,3 +20,4 @@ import TokenLibTest.Notation
 import TokenLibTest.VerifiedBPE
 import TokenLibTest.MathCompression
 import TokenLibTest.VocabularyDesign
+import TokenLibTest.Alignment
