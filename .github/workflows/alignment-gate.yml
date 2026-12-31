@@ -1,0 +1,76 @@
+# SPDX-License-Identifier: 0BSD
+name: Native alignment certificate
+on:
+  push:
+    branches: ["research/finite-alignment-gate"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+      - name: Exact source build and warning-fatal replay inputs
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD:TokenLib/Semantics/Alignment.lean)" = "2c6bdf7dd3fa533a9321dd11c66b27796f0ade7c"
+          test "$(git rev-parse HEAD:TokenLibTest/Alignment.lean)" = "4b2f74602df8db5ef50a8061c6f754cbf1e56441"
+          test "$(git rev-parse HEAD:lean-toolchain)" = "00f848359b1cdaf7c12cd6b7acc5b4364752e154"
+          test "$(git rev-parse HEAD:lakefile.toml)" = "4c055e4cc1d253f3136d5e781ee5829cf3dcce92"
+          lake build TokenLibTest.Alignment
+          lake env lean -DwarningAsError=true TokenLib/Semantics/Alignment.lean
+          lake env lean -DwarningAsError=true TokenLibTest/Alignment.lean
+      - name: Named standard-only axiom audit
+        run: |
+          set -euo pipefail
+          cat >/tmp/AlignmentAudit.lean <<'EOF'
+          import TokenLib.Semantics.Alignment
+          import TokenLibTest.Alignment
+          #print axioms TokenLib.Alignment.fiber_count_eq_of_relabeling
+          #print axioms TokenLib.Alignment.replicated_countP
+          #print axioms TokenLib.Alignment.uniform_profile
+          #print axioms TokenLib.Alignment.score_ratio
+          #print axioms TokenLib.Alignment.topk_bound
+          #print axioms TokenLib.Alignment.topk_attained
+          #print axioms TokenLib.Alignment.answer_perfect_iff
+          #print axioms TokenLib.Alignment.answer_score
+          #print axioms TokenLib.Alignment.bestAnswer_bound
+          #print axioms TokenLib.Alignment.bestAnswer_attained
+          #print axioms TokenLib.Alignment.constant_answer_block
+          #print axioms TokenLibTest.Alignment.two_world_swap
+          #print axioms TokenLibTest.Alignment.two_world_topk
+          #print axioms TokenLibTest.Alignment.ten_entity_answer_block
+          #print axioms TokenLibTest.Alignment.answer_class_counts
+          #print axioms TokenLibTest.Alignment.nonuniform_hidden_falsifier
+          EOF
+          lake env lean -DwarningAsError=true /tmp/AlignmentAudit.lean | tee /tmp/alignment-audits.txt
+          python3 - <<'PY'
+          import re
+          txt = open('/tmp/alignment-audits.txt').read()
+          names = ["TokenLib.Alignment.fiber_count_eq_of_relabeling","TokenLib.Alignment.replicated_countP","TokenLib.Alignment.uniform_profile","TokenLib.Alignment.score_ratio","TokenLib.Alignment.topk_bound","TokenLib.Alignment.topk_attained","TokenLib.Alignment.answer_perfect_iff","TokenLib.Alignment.answer_score","TokenLib.Alignment.bestAnswer_bound","TokenLib.Alignment.bestAnswer_attained","TokenLib.Alignment.constant_answer_block","TokenLibTest.Alignment.two_world_swap","TokenLibTest.Alignment.two_world_topk","TokenLibTest.Alignment.ten_entity_answer_block","TokenLibTest.Alignment.answer_class_counts","TokenLibTest.Alignment.nonuniform_hidden_falsifier"]
+          allowed = {'propext','Classical.choice','Quot.sound'}
+          for name in names:
+              m = re.search(r"'" + re.escape(name) + r"' depends on axioms: \[(.*?)\]", txt, re.S)
+              if m:
+                  actual = {a.strip() for a in m.group(1).split(',') if a.strip()}
+                  assert actual <= allowed, (name, actual)
+              else:
+                  assert f"'{name}' does not depend on any axioms" in txt, name
+          print(f'{len(names)} named standard-only axiom checks passed')
+          PY
+      - name: Independent fresh kernel replay
+        run: |
+          set -euo pipefail
+          lake env leanchecker --fresh TokenLib.Semantics.Alignment
+          lake env leanchecker --fresh TokenLibTest.Alignment
