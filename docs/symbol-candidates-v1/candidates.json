@@ -1,0 +1,284 @@
+{
+  "schema": "https://svyable.github.io/TokenLib/symbol-candidates-v1/candidates.json",
+  "version": "1.0.0",
+  "as_of": "2026-12-30",
+  "status": "unallocated-proposal-cohort",
+  "charter": [
+    "Mathematical provenance precedes notation; no mathematical priority claim.",
+    "These stable proposal identifiers are not font slots, Unicode assignments, or token IDs in TokenLib or an external model.",
+    "Before any private-use allocation: check collisions against Svyable Symbols #001 and the current font manifest; preserve distinct semantics and versioned font mappings; test orthographic noncollision; require native exact-head proof and a diagnostic dataset with a passing and falsifying case.",
+    "A public Unicode or model-token proposal is a separate external process. No codepoint, tokenizer ID or universal rendering claim is made here.",
+    "A nonempty cohort is not an endorsement for all use cases; labels are proposals and can be revised or rejected."
+  ],
+  "candidates": [
+    {
+      "id": "svyable.symbol.candidate.v1.measure-deficit",
+      "name": "Measurement deficit",
+      "status": "proposal",
+      "unicode_codepoint": null,
+      "tokenizer_id": null,
+      "aliases": {
+        "ascii": "measurement_deficit(M,P)",
+        "tex": "\\operatorname{mdef}(M,P)"
+      },
+      "meaning": "dim(range(P ∘ inclusion(ker M)))",
+      "inputs": [
+        "M:B→Y linear",
+        "P:B→V linear",
+        "B finite-dimensional real vector space"
+      ],
+      "output": "nonnegative integer",
+      "hypotheses": [
+        "Unrestricted coefficient fibers; existing feasible witness for each claimed fiber",
+        "The finite-law version requires strictly positive mass for necessity; no universal boundary implication"
+      ],
+      "example": {
+        "description": "M(x,y)=x and P(x,y)=y. Exactly one scalar probe works.",
+        "computed": 1,
+        "parameters": {
+          "observed_rank": 1,
+          "target_kernel_rank": 1
+        }
+      },
+      "falsifier": {
+        "description": "For p mass-one on cell 0, measuring p₁+p₂=0 already forces p₁=0 although signed direction (0,1,−1) changes p₁. Do not use unrestricted criterion on boundary laws."
+      },
+      "evidence": {
+        "pull_request": "https://github.com/matheconlib/matheconlib/pull/2035",
+        "head": "46825d5f44a43a44d7dbadefa2e0e3c16de0ab38",
+        "state": "upstream-draft",
+        "source": "https://github.com/Svyable/matheconlib/blob/46825d5f44a43a44d7dbadefa2e0e3c16de0ab38/MathEconLib/Econometrics/Identification/LinearCompletion.lean",
+        "declarations": [
+          "MathEconLib.Identification.exists_linear_probes_iff",
+          "MathEconLib.Identification.exists_identifying_probes_iff",
+          "MathEconLib.Identification.isPointIdentified_finDist_iff"
+        ],
+        "prior_receipt": "https://github.com/Svyable/matheconlib/actions/runs/52010491977",
+        "current_verification": "Prior native build/replay passed; current upstream CI in progress (52804152354)."
+      },
+      "sketch": "measure-deficit.svg",
+      "sketch_description": "An open measuring frame missing its vertical gauge; one middle tick completes it."
+    },
+    {
+      "id": "svyable.symbol.candidate.v1.oriented-tv-slack",
+      "name": "Oriented TV slack",
+      "status": "proposal",
+      "unicode_codepoint": null,
+      "tokenizer_id": null,
+      "aliases": {
+        "ascii": "oriented_tv_slack(p,q,f,l,u)",
+        "tex": "\\operatorname{otvs}(p,q,f;l,u)"
+      },
+      "meaning": "(u−l)TV(p,q)−(Eₚ f−E_q f)",
+      "inputs": [
+        "Finite laws p,q on one space",
+        "Real payoff f",
+        "Real endpoints l,u"
+      ],
+      "output": "real, nonnegative under interval hypothesis",
+      "hypotheses": [
+        "For nonnegativity l≤f≤u pointwise",
+        "TV uses half-L1",
+        "Equality requires upper payoff at strict surplus, lower at strict deficit; equal-mass cells unrestricted"
+      ],
+      "example": {
+        "description": "p=(1,0), q=(½,½), f=(3,1), [l,u]=[1,3]: slack 0; flip f=(1,3): slack 2.",
+        "computed": [
+          0,
+          2
+        ],
+        "parameters": {
+          "p": [
+            "1",
+            "0"
+          ],
+          "q": [
+            "1/2",
+            "1/2"
+          ],
+          "payoff": [
+            "3",
+            "1"
+          ],
+          "low": 1,
+          "high": 3
+        }
+      },
+      "falsifier": {
+        "description": "If f=(4,1) exceeds the stated interval, slack is −1/2; and replacing the oriented payoff gap with an absolute gap changes the equality criterion."
+      },
+      "evidence": {
+        "pull_request": "https://github.com/matheconlib/matheconlib/pull/2036",
+        "head": "6d3b0281b6bbfb111c03a901d81e3a0c54f20f5b",
+        "state": "upstream-draft",
+        "source": "https://github.com/Svyable/matheconlib/blob/6d3b0281b6bbfb111c03a901d81e3a0c54f20f5b/MathEconLib/Probability/FinDist/TotalVariationSlack.lean",
+        "declarations": [
+          "MathEconLib.Probability.FinDist.tv_mul_sub_expect_sub_eq",
+          "MathEconLib.Probability.FinDist.expect_sub_eq_tv_mul_iff",
+          "MathEconLib.Probability.FinDist.exists_expect_sub_eq_tv_mul"
+        ],
+        "prior_receipt": "https://github.com/Svyable/matheconlib/actions/runs/51975627729",
+        "current_verification": "Prior native build/replay passed; current upstream CI in progress (52804202531)."
+      },
+      "sketch": "oriented-tv-slack.svg",
+      "sketch_description": "Two directional bars with a visible remaining segment between them."
+    },
+    {
+      "id": "svyable.symbol.candidate.v1.garbling-local-arity",
+      "name": "Rank-local certificate arity",
+      "status": "proposal",
+      "unicode_codepoint": null,
+      "tokenizer_id": null,
+      "aliases": {
+        "ascii": "garbling_local_arity(r,m)",
+        "tex": "\\operatorname{gcert}(r,m)"
+      },
+      "meaning": "r(m−1)+1",
+      "inputs": [
+        "r = real span dimension of source likelihood rows",
+        "m = finite target alphabet cardinality"
+      ],
+      "output": "positive integer",
+      "hypotheses": [
+        "Finite nonempty state space and nonempty target alphabet",
+        "One common stochastic kernel required at fixed TV tolerance",
+        "Bound is universal worst-case local test size, not the minimum size for each experiment or an alphabet size"
+      ],
+      "example": {
+        "description": "r=2,m=3 gives 5. Sharp family: all four-state restrictions feasible at 3/5, the full five require 2/3.",
+        "computed": 5,
+        "parameters": {
+          "r": 2,
+          "m": 3,
+          "local": "3/5",
+          "global": "2/3"
+        }
+      },
+      "falsifier": {
+        "description": "Four tests are not enough for all rank-two, three-target experiments; the specialist witness separates 3/5 from 2/3."
+      },
+      "evidence": {
+        "pull_request": "https://github.com/matheconlib/matheconlib/pull/2028",
+        "head": "22740911d835b00d4de14f29194db209ce9f2183",
+        "state": "upstream-draft",
+        "source": "https://github.com/Svyable/matheconlib/blob/22740911d835b00d4de14f29194db209ce9f2183/MathEconLib/Probability/FinDist/GarblingNoisyLocal.lean",
+        "declarations": [
+          "MathEconLib.Probability.FinDist.common_noisy_garbling_rank_local_iff"
+        ],
+        "prior_receipt": "https://github.com/Svyable/matheconlib/actions/runs/52789096157",
+        "current_verification": "Prior native proof/replay passed; current exact-head Lean CI successful (52791384382). Still upstream draft."
+      },
+      "sketch": "garbling-local-arity.svg",
+      "sketch_description": "A square of four test nodes with one additional witness node."
+    },
+    {
+      "id": "svyable.symbol.candidate.v1.threshold-trace-count",
+      "name": "Observed threshold trace count",
+      "status": "proposal",
+      "unicode_codepoint": null,
+      "tokenizer_id": null,
+      "aliases": {
+        "ascii": "threshold_trace_count(f)",
+        "tex": "\\operatorname{thtr}(f)"
+      },
+      "meaning": "1 + |{f(s):s∈S}|",
+      "inputs": [
+        "Finite population S",
+        "Real score function f:S→ℝ"
+      ],
+      "output": "positive integer",
+      "hypotheses": [
+        "Native theorem assumes nonempty finite population",
+        "Weak threshold t≤f(s); observed traces only",
+        "Raw cutoff fees need not preserve objective, even when trace is unchanged"
+      ],
+      "example": {
+        "description": "Scores (0,0,2,5) yield 4 distinct observed binary traces, not 5.",
+        "computed": 4,
+        "parameters": {
+          "scores": [
+            0,
+            0,
+            2,
+            5
+          ]
+        }
+      },
+      "falsifier": {
+        "description": "The empty population gives one vacuous trace but the native upper-sentinel construction requires nonemptiness. Ties cannot produce two distinct encodings; arbitrary raw-cutoff costs invalidate optimization snapping."
+      },
+      "evidence": {
+        "pull_request": "https://github.com/matheconlib/matheconlib/pull/2038",
+        "head": "bf288ff5297cc160456b29a9932570c6e8530941",
+        "state": "upstream-draft",
+        "source": "https://github.com/Svyable/matheconlib/blob/bf288ff5297cc160456b29a9932570c6e8530941/MathEconLib/Decision/ThresholdEncoding.lean",
+        "declarations": [
+          "MathEconLib.Decision.ThresholdEncoding.binaryEncoders_card",
+          "MathEconLib.Decision.ThresholdEncoding.binaryEncoders_exact"
+        ],
+        "prior_receipt": "https://github.com/Svyable/matheconlib/actions/runs/52552481801",
+        "current_verification": "Prior native proof/replay passed; current upstream CI in progress (52804368735)."
+      },
+      "sketch": "threshold-trace-count.svg",
+      "sketch_description": "Three ordered score ticks with an extra open-ended sentinel."
+    },
+    {
+      "id": "svyable.symbol.candidate.v1.least-liquidity",
+      "name": "Least liquidity line",
+      "status": "proposal",
+      "unicode_codepoint": null,
+      "tokenizer_id": null,
+      "aliases": {
+        "ascii": "least_liquidity(f,g,K,W)",
+        "tex": "\\operatorname{lcred}(f,g;K,W)"
+      },
+      "meaning": "min_{a,b,q feasible} max(0,max(f(a),f(b))−K)",
+      "inputs": [
+        "Finite plan set P",
+        "Fees f and gains g",
+        "Mean budget K",
+        "Attainable gain W"
+      ],
+      "output": "nonnegative real",
+      "hypotheses": [
+        "At least one affordable plan and W reachable at some nonnegative credit line",
+        "Feasible q∈[0,1], E f≤K and E g≥W; both endpoint fees ≤K+L",
+        "Expected budget is distinct from realized hard cap"
+      ],
+      "example": {
+        "description": "Fees 4,6; gains 3,4; mean budget 5; target 7/2. Mixture half each attains target at L=1; below L=1 only A is affordable.",
+        "computed": 1,
+        "parameters": {
+          "fees": [
+            4,
+            6
+          ],
+          "gains": [
+            3,
+            4
+          ],
+          "budget": 5,
+          "target": "7/2"
+        }
+      },
+      "falsifier": {
+        "description": "Optimal plans need not be nested. At L=1 the optimal pair is incomparable A and B; requiring nested purchases misses the optimum."
+      },
+      "evidence": {
+        "pull_request": "https://github.com/Svyable/AgriLib/pull/27",
+        "head": "361a9f1188564087beb1603bf8251bd2978598f7",
+        "state": "merged",
+        "source": "https://github.com/Svyable/AgriLib/blob/361a9f1188564087beb1603bf8251bd2978598f7/AgriLib/ReportCredit.lean",
+        "declarations": [
+          "AgriLib.Risk.least_credit",
+          "AgriLib.Risk.clears_iff",
+          "AgriLib.Risk.clears_exists"
+        ],
+        "prior_receipt": "https://github.com/Svyable/AgriLib/actions/runs/52578582095",
+        "current_verification": "Merged; exact-head native CI and fresh module replay passed."
+      },
+      "sketch": "least-liquidity.svg",
+      "sketch_description": "Two budget levels connected by a single rising credit step."
+    }
+  ]
+}
