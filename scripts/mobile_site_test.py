@@ -24,8 +24,14 @@ def check_page(page, url, path, width):
     assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "document overflow")
     footer = page.locator("footer a.liblib-link")
     expect(footer).to_be_visible()
-    expect(footer).to_have_attribute("href", "https://svyable.github.io/LibLib/")
-    expect(footer).to_have_text("Explore LibLib ↗")
+    expect(footer).to_have_attribute("href", "https://svyable.github.io/LibLib/galaxy/")
+    expect(footer).to_have_text("LibLib Galaxy ↗")
+    for target in ("https://github.com/Svyable/TokenLib", "https://github.com/Svyable"):
+        link = page.locator(f'footer a[href="{target}"]')
+        expect(link).to_have_count(1)
+        expect(link).to_be_visible()
+        if width < 500:
+            assert link.bounding_box()["height"] >= 43
     assert footer.bounding_box()["height"] >= 43
     links = page.locator("header nav a, .nav nav a")
     assert links.count() >= 3
