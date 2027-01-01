@@ -37,3 +37,10 @@ footer .liblib-link{display:inline-flex;align-items:center;min-height:44px;borde
   .atlasIntro>span{font-size:2rem}
   .atlasActions{display:flex;gap:0 1rem;flex-wrap:wrap}
 }
+
+.semantic-motif{display:block;width:min(100%,170px);height:auto;pointer-events:none}
+
+/* Conceptual decorative trace; never substitutes for the actual research record. */
+.semantic-trace{opacity:0;stroke-dasharray:16 100;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.semantic-trace{animation:semantic-trace 4.2s ease-in-out 1}@keyframes semantic-trace{0%{opacity:0;stroke-dashoffset:16}20%{opacity:.85}80%{opacity:.75}100%{opacity:0;stroke-dashoffset:-100}}}
+@media(prefers-reduced-motion:reduce){.semantic-trace{animation:none;opacity:0}}
