@@ -14,14 +14,22 @@
       "type": "Nat → Nat → Nat",
       "definition": "regenerate x e = min 128 (floor(128 Φ(x/128)) + e − 1), e ∈ {0,1,2}; left end clips at zero",
       "source": "ComputeLib.WaveRegeneration.regenerate",
-      "status": "SOURCE_STAGED",
+      "status": "CORE_KERNEL_VERIFIED",
       "falsifier": "Noise radius 2 can leave the upper invariant at x=125.",
       "unicode_codepoints": [
         "U+27F2",
         "U+2091"
       ],
       "utf8_hex": "e2 9f b2 e2 82 91",
-      "tokenizer_id": null
+      "tokenizer_id": null,
+      "receipt": {
+        "source": "45ad12afd1bf5c6545b0605792ee2a1f670b4352",
+        "source_blob": "fa08f72a4ee73eb048ce25b7f2bcce00f2225e94",
+        "lean": "4.36.0",
+        "workflow": "https://github.com/Svyable/ComputeLib/actions/runs/53228665065/job/164836256988",
+        "named_audits": 19,
+        "fresh_replay": "passed"
+      }
     },
     {
       "id": "SVY-WAVE-READ",
@@ -31,14 +39,22 @@
       "type": "Nat → Bool",
       "definition": "readBit x = (x ≥ 64), with certified-target invariant bands [0,3] and [125,128]",
       "source": "ComputeLib.WaveRegeneration.readBit",
-      "status": "SOURCE_STAGED",
+      "status": "CORE_KERNEL_VERIFIED",
       "falsifier": "Visibility of a signal alone does not imply a readable bit.",
       "unicode_codepoints": [
         "U+27D0",
         "U+1D63"
       ],
       "utf8_hex": "e2 9f 90 e1 b5 a3",
-      "tokenizer_id": null
+      "tokenizer_id": null,
+      "receipt": {
+        "source": "45ad12afd1bf5c6545b0605792ee2a1f670b4352",
+        "source_blob": "fa08f72a4ee73eb048ce25b7f2bcce00f2225e94",
+        "lean": "4.36.0",
+        "workflow": "https://github.com/Svyable/ComputeLib/actions/runs/53228665065/job/164836256988",
+        "named_audits": 19,
+        "fresh_replay": "passed"
+      }
     },
     {
       "id": "SVY-WAVE-CLOCK",
@@ -48,14 +64,22 @@
       "type": "Nat → Nat",
       "definition": "clockTicks n = 2^n − 1; denominator 2^n yields normalized total prefix duration",
       "source": "ComputeLib.WaveRegeneration.clockTicks",
-      "status": "SOURCE_STAGED",
+      "status": "CORE_KERNEL_VERIFIED",
       "falsifier": "A finite total time alone does not establish physical operations at vanishing duration.",
       "unicode_codepoints": [
         "U+29D6",
         "U+03A3"
       ],
       "utf8_hex": "e2 a7 96 ce a3",
-      "tokenizer_id": null
+      "tokenizer_id": null,
+      "receipt": {
+        "source": "45ad12afd1bf5c6545b0605792ee2a1f670b4352",
+        "source_blob": "fa08f72a4ee73eb048ce25b7f2bcce00f2225e94",
+        "lean": "4.36.0",
+        "workflow": "https://github.com/Svyable/ComputeLib/actions/runs/53228665065/job/164836256988",
+        "named_audits": 19,
+        "fresh_replay": "passed"
+      }
     },
     {
       "id": "SVY-WAVE-POWER",

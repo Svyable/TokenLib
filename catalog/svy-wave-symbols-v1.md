@@ -2,7 +2,7 @@
 
 A set of four **proposed semantic signs** for regenerative physical computation. Sven Hardy Benson (Svyable); AI-assisted notation study.
 
-These are composed Unicode strings for convenient typing, plus original visual glyph prototypes. They are not official new Unicode characters, tokenizer vocabulary IDs, or proof of model adoption. The SVG art is CC0-1.0 consistent with TokenLib documentation/artwork policy. The three core references are source-only until actual Lean gate results exist; the fourth is a proposed energy constraint.
+These are composed Unicode strings for convenient typing, plus original visual glyph prototypes. They are not official new Unicode characters, tokenizer vocabulary IDs, or proof of model adoption. The SVG art is CC0-1.0 consistent with TokenLib documentation/artwork policy. The first three are backed by the actual strict Lean 4.36 source, 19 named standard-only audits and fresh kernel replay ([verification](https://github.com/Svyable/ComputeLib/actions/runs/53228665065/job/164836256988)). The fourth is a proposed energy constraint. The physical implementation and cross-library imports are not certified.
 
 | Glyph | Name | Exact reading |
 |---|---|---|
