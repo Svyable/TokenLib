@@ -88,15 +88,25 @@
       "ascii": "P*dt-E",
       "type": "ℝ → ℝ → ℝ → ℝ",
       "definition": "Margin P Δt − E for nonnegative P, Δt, E; feasible interval transfer only if margin ≥0",
-      "source": null,
-      "status": "PROPOSED",
+      "source": "ComputeLib.CascadePower.feasibleDepth",
+      "status": "CORE_DYADIC_SPECIALIZATION_VERIFIED",
       "falsifier": "Halving Δt twice while energy stays unchanged quadruples required average power.",
       "unicode_codepoints": [
         "U+03DF",
         "U+209A"
       ],
       "utf8_hex": "cf 9f e2 82 9a",
-      "tokenizer_id": null
+      "tokenizer_id": null,
+      "receipt": {
+        "source": "39d11a12340624555a4de87d44de1283297ce0e7",
+        "source_blob": "0697ad0c4e9d221dce2daeb60464f0aedb9d3986",
+        "lean": "4.36.0",
+        "workflow": "https://github.com/Svyable/ComputeLib/actions/runs/53229260177/job/164838175806",
+        "named_audits": 7,
+        "fresh_replay": "passed",
+        "dependency_withdrawal": "WaveRegeneration.clock_exact removed, unchanged consumer failed at exact reference; restored consumer compiled",
+        "verified_scope": "Natural-number fixed units, stage duration T/2^i, E*2^i≤PT, exact shortest-stage criterion. General real instantaneous power margin remains proposed."
+      }
     }
   ]
 }
