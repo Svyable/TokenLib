@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "owner": "Sven Hardy Benson (Svyable)",
+  "collection": "Wave & Energy 001",
+  "license": "CC0-1.0",
+  "source_pin": "45ad12afd1bf5c6545b0605792ee2a1f670b4352",
+  "scope": "Proposed semantic identifiers; no official Unicode or model tokenizer ID, no implied verified native source.",
+  "symbols": [
+    {
+      "id": "SVY-WAVE-REG",
+      "glyph": "⟲ₑ",
+      "name": "Regenerative step",
+      "ascii": "regen(x,e)",
+      "type": "Nat → Nat → Nat",
+      "definition": "regenerate x e = min 128 (floor(128 Φ(x/128)) + e − 1), e ∈ {0,1,2}; left end clips at zero",
+      "source": "ComputeLib.WaveRegeneration.regenerate",
+      "status": "SOURCE_STAGED",
+      "falsifier": "Noise radius 2 can leave the upper invariant at x=125.",
+      "unicode_codepoints": [
+        "U+27F2",
+        "U+2091"
+      ],
+      "utf8_hex": "e2 9f b2 e2 82 91",
+      "tokenizer_id": null
+    },
+    {
+      "id": "SVY-WAVE-READ",
+      "glyph": "⟐ᵣ",
+      "name": "Certified readout",
+      "ascii": "readBit(x)",
+      "type": "Nat → Bool",
+      "definition": "readBit x = (x ≥ 64), with certified-target invariant bands [0,3] and [125,128]",
+      "source": "ComputeLib.WaveRegeneration.readBit",
+      "status": "SOURCE_STAGED",
+      "falsifier": "Visibility of a signal alone does not imply a readable bit.",
+      "unicode_codepoints": [
+        "U+27D0",
+        "U+1D63"
+      ],
+      "utf8_hex": "e2 9f 90 e1 b5 a3",
+      "tokenizer_id": null
+    },
+    {
+      "id": "SVY-WAVE-CLOCK",
+      "glyph": "⧖Σ",
+      "name": "Bounded cascade clock",
+      "ascii": "clockTicks(n)",
+      "type": "Nat → Nat",
+      "definition": "clockTicks n = 2^n − 1; denominator 2^n yields normalized total prefix duration",
+      "source": "ComputeLib.WaveRegeneration.clockTicks",
+      "status": "SOURCE_STAGED",
+      "falsifier": "A finite total time alone does not establish physical operations at vanishing duration.",
+      "unicode_codepoints": [
+        "U+29D6",
+        "U+03A3"
+      ],
+      "utf8_hex": "e2 a7 96 ce a3",
+      "tokenizer_id": null
+    },
+    {
+      "id": "SVY-WAVE-POWER",
+      "glyph": "ϟₚ",
+      "name": "Power-feasibility margin",
+      "ascii": "P*dt-E",
+      "type": "ℝ → ℝ → ℝ → ℝ",
+      "definition": "Margin P Δt − E for nonnegative P, Δt, E; feasible interval transfer only if margin ≥0",
+      "source": null,
+      "status": "PROPOSED",
+      "falsifier": "Halving Δt twice while energy stays unchanged quadruples required average power.",
+      "unicode_codepoints": [
+        "U+03DF",
+        "U+209A"
+      ],
+      "utf8_hex": "cf 9f e2 82 9a",
+      "tokenizer_id": null
+    }
+  ]
+}
